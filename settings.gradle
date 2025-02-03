@@ -1,0 +1,101 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+
+        maven { url "https://jitpack.io" }
+
+//        maven { url 'https://android-sdk.is.com/' }
+//        maven { url "https://artifactory.appodeal.com/appodeal" }
+//        maven { url 'https://chartboostmobile.bintray.com/Chartboost' }
+//        maven { url 'https://artifact.bytedance.com/repository/pangle' }
+//        maven { url 'https://maven.unity3d.com/com/unity/ads/ads-sdk' }
+
+//        maven { url 'https://sdk.tapjoy.com/' }
+//        maven { url 'https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea' }
+//        maven { url 'https://cboost.jfrog.io/artifactory/chartboost-ads/' }
+//        maven { url 'https://dl.appnext.com/' }
+
+        maven {
+            name = "IronSourceAdsRepo"
+            url = "https://android-sdk.is.com/"
+            content { it.includeGroup("com.ironsource.sdk") }
+        }
+        maven {
+            name = "MintegralAdsRepo"
+            url = "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea"
+            content { it.includeGroup("com.mbridge.msdk.oversea") }
+        }
+        maven {
+            name = "PangleAdsRepo"
+            url = "https://artifact.bytedance.com/repository/pangle"
+            content { it.includeGroup("com.pangle.global") }
+        }
+        maven {
+            name = "SuperAwesomeAdsRepo"
+            url = "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo"
+            content { it.includeGroup("tv.superawesome.sdk.publisher") }
+        }
+        maven {
+            name = "ChartboostAdsRepo"
+            url = "https://cboost.jfrog.io/artifactory/chartboost-ads/"
+            content { it.includeGroup("com.chartboost") }
+        }
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+
+        maven { url "https://jitpack.io" }
+
+//        maven { url 'https://android-sdk.is.com/' }
+//        maven { url "https://artifactory.appodeal.com/appodeal" }
+//        maven { url 'https://chartboostmobile.bintray.com/Chartboost' }
+//        maven { url 'https://artifact.bytedance.com/repository/pangle' }
+//        maven { url 'https://maven.unity3d.com/com/unity/ads/ads-sdk' }
+
+//        maven { url 'https://sdk.tapjoy.com/' }
+//        maven { url 'https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea' }
+//        maven { url 'https://cboost.jfrog.io/artifactory/chartboost-ads/' }
+//        maven { url 'https://dl.appnext.com/' }
+
+        maven {
+            name = "IronSourceAdsRepo"
+            url = "https://android-sdk.is.com/"
+            content { it.includeGroup("com.ironsource.sdk") }
+        }
+        maven {
+            name = "MintegralAdsRepo"
+            url = "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea"
+            content { it.includeGroup("com.mbridge.msdk.oversea") }
+        }
+        maven {
+            name = "PangleAdsRepo"
+            url = "https://artifact.bytedance.com/repository/pangle"
+            content { it.includeGroup("com.pangle.global") }
+        }
+        maven {
+            name = "SuperAwesomeAdsRepo"
+            url = "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo"
+            content { it.includeGroup("tv.superawesome.sdk.publisher") }
+        }
+        maven {
+            name = "ChartboostAdsRepo"
+            url = "https://cboost.jfrog.io/artifactory/chartboost-ads/"
+            content { it.includeGroup("com.chartboost") }
+        }
+    }
+}
+
+rootProject.name = "HermanProject"
+include ':app'

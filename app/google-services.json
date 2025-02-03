@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "171829745476",
+    "firebase_url": "https://herman-project-62540-default-rtdb.firebaseio.com",
+    "project_id": "herman-project-62540",
+    "storage_bucket": "herman-project-62540.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:171829745476:android:8e9e211a521e030bfa6911",
+        "android_client_info": {
+          "package_name": "ru.herman.project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAop4nLc7sRrqaJc90-bvVw7Z27HjLYxc4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:171829745476:android:8730c7884221cff8fa6911",
+        "android_client_info": {
+          "package_name": "ru.herman.project.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAop4nLc7sRrqaJc90-bvVw7Z27HjLYxc4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

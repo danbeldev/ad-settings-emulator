@@ -1,0 +1,291 @@
+package ru.herman.project.data.network.main
+
+import androidx.annotation.DrawableRes
+import androidx.compose.ui.graphics.Color
+import com.vungle.ads.internal.omsdk.Res
+import retrofit2.Response
+import retrofit2.http.*
+import ru.herman.project.R
+import ru.herman.project.ui.screens.greenMoney.Field
+
+interface MainApiService {
+
+    @POST("/main/users/watch-ad")
+    suspend fun watchAd(
+        @Query("type") type: WatchAdType,
+        @Query("adClickedDate") adClickedDate: String?,
+        @Query("returnedToDate") returnedToDate: String?,
+        @Header("Authorization") token: String
+    ): Response<Double>
+
+    @POST("/main/users/increment-ad-captcha-count")
+    suspend fun incrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
+
+    @POST("/main/users/decrement-ad-captcha-count")
+    suspend fun decrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
+
+    @POST("/main/users/auth")
+    suspend fun authenticate(
+        @Query("deviceId") deviceId: String
+    ): Response<JwtResponseDto>
+
+    @GET("/main/payment")
+    suspend fun getAllPayments(
+        @Query("offset") offset: Int? = 0,
+        @Query("limit") limit: Int? = 20,
+        @Header("Authorization") token: String
+    ): Response<List<PaymentShortEntityDto>>
+
+    @GET("/main/payment/admin")
+    suspend fun getAllPaymentsAdmin(
+        @Query("status") status: PaymentStatus,
+        @Query("offset") offset: Int? = 0,
+        @Query("limit") limit: Int? = 20,
+        @Header("Authorization") token: String
+    ): Response<List<PaymentEntityDto>>
+
+    @POST("/main/payment")
+    suspend fun createPayment(
+        @Body params: CreatePaymentParams,
+        @Header("Authorization") token: String
+    ): Response<Void>
+
+    @GET("/main/users/info")
+    suspend fun getUserInfo(@Header("Authorization") token: String): Response<UserEntityDto>
+
+    @GET("/main/settings")
+    suspend fun getAppSettings(): Response<AppSettingEntityDto>
+
+    @POST("/main/users/update-daily-ad-view-count")
+    suspend fun updateDailyAdViewCount(
+        @Query("count") count: Long,
+        @Header("Authorization") token: String
+    ): Response<Unit?>
+
+    @POST("/main/users/reset-ad-captcha-count")
+    suspend fun resetAdCaptchaCount(@Header("Authorization") token: String): Response<Unit?>
+
+    @GET("/main/users")
+    suspend fun getAllUsers(
+        @Query("offset") offset: Int? = 0,
+        @Query("limit") limit: Int? = 20,
+        @Query("search") search: String?,
+        @Header("Authorization") token: String
+    ): Response<List<UserAdminEntityDto>>
+
+    @POST("/main/users/update-daily-ad-view-limit")
+    suspend fun updateDailyAdLimit(
+        @Query("limit") limit: Long,
+        @Query("userId") userId: Int,
+    ): Response<Unit?>
+
+    @POST("/main/payment/{id}/update-status")
+    suspend fun updatePaymentStatus(
+        @Path("id") id: Int,
+        @Query("status") status: PaymentStatus,
+        @Query("message") message: String?,
+        @Header("Authorization") token: String
+    ): Response<Unit?>
+
+    @GET("/main/settings/admin")
+    suspend fun getAdminSettings(
+        @Header("Authorization") token: String
+    ): Response<SettingDetailsAdminDto>
+
+    @PUT("/main/settings")
+    suspend fun updateAdminSettings(
+        @Query("adChanceUpdate") adChanceUpdate: Boolean,
+        @Body body: SettingDetailsAdminDto,
+        @Header("Authorization") token: String
+    ): Response<Unit?>
+}
+
+data class JwtResponseDto(
+    val userId: Int,
+    val accessToken: String,
+    val refreshToken: String
+)
+
+data class CreatePaymentParams(
+    val androidOsVersion: String?,
+    val isEmulator: Boolean,
+    val isVpnUsed: Boolean,
+    val cpuModel: String?,
+    val deviceModel: String?,
+    val isDeviceRooted: Boolean,
+    val ipv4Address: String?,
+    val ipv6Address: String?,
+    val transactionNumber: String,
+    val paymentDetails: String,
+    val cpuCoreCount: Int?,
+    val totalRamSize: String,
+    val paymentType: PaymentType
+)
+
+// balance
+// adCaptchaCount
+// dailyAdViewCount - ?
+// lastAdCountResetDay - ?
+data class UserEntityDto(
+    val id: Int,
+    val deviceId: String,
+    val balance: Double,
+    val referralEarnings: Double,
+    val adCaptchaCount: Int,
+    val countReferral: Int,
+    val dailyAdViewCount: Long,
+    val dailyAdLimit: Long,
+    val lastAdCountResetDay: Int,
+    val referralCode: String,
+    val isReferred: Boolean
+)
+
+data class AppSettingEntityDto(
+    val supportUrl: String,
+    val referralPercent: Int,
+    val isCaptchaEnabled: Boolean,
+    val isIpBlockingEnabled: Boolean,
+    val adViewDaysCount: Int,
+    val hintDelayMs: Long,
+    val banDurationMs: Long,
+    val virtualCurrencyRate: Double,
+    val timerMs: Long,
+    val appInfo: AppInfoEntityDto,
+    val withdrawalLimits: List<WithdrawalLimitEntityDto>
+)
+
+data class AppInfoEntityDto(
+    val applicationId: String,
+    val version: Int,
+    val downloadUrl: String,
+    val telegramChannel: String
+)
+
+data class WithdrawalLimitEntityDto(
+    val id: Int,
+    val withdrawalMethod: PaymentType,
+    val minWithdrawalAmount: Double
+)
+
+data class PaymentEntityDto(
+    val id: Int,
+    val user: UserEntityDto,
+    val androidOsVersion: String,
+    val isEmulator: Boolean,
+    val isVpnUsed: Boolean,
+    val adViewCount: Int,
+    val cpuModel: String,
+    val deviceModel: String,
+    val isDeviceRooted: Boolean,
+    val ipv4Address: String,
+    val ipv6Address: String,
+    val isFraudSuspected: Boolean,
+    val transactionNumber: String,
+    val paymentDetails: String,
+    val cpuCoreCount: Int,
+    val questionBalance: Double,
+    val referralBonus: Double,
+    val paymentStatus: PaymentStatus,
+    val paymentAmount: Double,
+    val totalRamSize: String,
+    val isAutoWithdrawal: Boolean,
+    val paymentType: PaymentType,
+    val createdAt: String,
+    val message: String?
+)
+
+data class PaymentShortEntityDto(
+    val id: Int,
+    val paymentStatus: PaymentStatus,
+    val paymentAmount: Double,
+    val paymentType: PaymentType,
+    val createdAt: String,
+    val message: String?
+)
+
+data class UserAdminEntityDto(
+    val id: Int,
+    val deviceId: String,
+    val balance: Double,
+    val dailyAdLimit: Long,
+    val dailyAdViewCount: Long
+)
+
+data class SettingDetailsAdminDto(
+    val main: AppSettingDetailsAdminEntityDto? = null,
+    val appInfo: AppInfoEntityDto? = null,
+    val withdrawalLimits: List<WithdrawalLimitEntityDto> = emptyList(),
+    val adChances: List<AdChanceEntityDto> = emptyList()
+)
+
+data class AppSettingDetailsAdminEntityDto(
+    val rewardedAdPrice: Double,
+    val rewardedAdPriceNext: Double,
+    val supportUrl: String,
+    val referralPercent: Int,
+    val referralReward: Double,
+    val exchangeRate: Double,
+    val payeerTransferEnabled: Boolean,
+    val isCaptchaEnabled: Boolean,
+    val isIpBlockingEnabled: Boolean,
+    val maxDailyRequestSum: Double,
+    val maxAutoRequestSum: Double,
+    val adViewDaysCount: Int,
+    val hintDelayMs: Long,
+    val banDurationMs: Long,
+    val virtualCurrencyRate: Double,
+    val timerMs: Long
+)
+
+data class AdChanceEntityDto(
+    val id: Int?,
+    val eventType: AdChanceEventType,
+    val chanceValue: Double,
+    val probability: Double
+)
+
+enum class AdChanceEventType {
+    AD_BY_NEXT_CLICK_CHANCES,
+    AT_BT_NEXT_CHANCES,
+    REWARD_60_SECONDS,
+    CHANCES,
+    AD_CLICK_CHANCES
+}
+
+enum class WatchAdType {
+    DEFAULT,
+    AD_BY_NEXT_CLICK_CHANCES,
+    AT_BT_NEXT_CHANCES
+}
+
+enum class PaymentType(
+    val title: String,
+    @DrawableRes val icon: Int,
+    val tintColor: Color,
+    val fields: List<Field> = listOf(Field(label = "Номер"))
+) {
+    AlfaBank("Альфа-банк", R.drawable.alfa_bank, Color(0xFFE5381E)),
+    SberBank("Сбербанк", R.drawable.sber_bank, Color(0xFF339743)),
+    Yoomoney("ЮMoney", R.drawable.yoomoney, Color(0xFF8942F9)),
+    Payeer("Payeer", R.drawable.payeer, Color(0xFF02A0DD)),
+    PerfectMoney("PerfectMoney", R.drawable.payeer, Color.Transparent),
+
+    SBP(
+        "СБП",
+        R.drawable.sbp,
+        Color(0xFFE5951E),
+        listOf(Field(label = "Банк"), Field(label = "Номер"))
+    ),
+    PhoneNumber(
+        "Номер телефона",
+        R.drawable.phone_number,
+        Color(0xFF339743),
+        listOf(Field(label = "Оператор"), Field(label = "Номер"))
+    ),
+}
+
+enum class PaymentStatus(val title: String) {
+    WAITING("В процессе"),
+    PAID("Оплачено"),
+    BLOCK("Отказано")
+}

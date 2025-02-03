@@ -1,0 +1,2497 @@
+[
+    {
+        "english": "global",
+        "russian": "глобальный",
+        "image": "words/global.jpg"
+    },
+    {
+        "english": "govern",
+        "russian": "править",
+        "image": "words/govern.jpg"
+    },
+    {
+        "english": "gradually",
+        "russian": "постепенно",
+        "image": "words/gradually.jpg"
+    },
+    {
+        "english": "grammar",
+        "russian": "грамматика",
+        "image": "words/grammar.jpg"
+    },
+    {
+        "english": "graph",
+        "russian": "диаграмма",
+        "image": "words/graph.jpg"
+    },
+    {
+        "english": "grass",
+        "russian": "трава",
+        "image": "words/grass.jpg"
+    },
+    {
+        "english": "grocery",
+        "russian": "бакалея",
+        "image": "words/grocery.jpg"
+    },
+    {
+        "english": "halfway",
+        "russian": "на полпути",
+        "image": "words/halfway.jpg"
+    },
+    {
+        "english": "handbag",
+        "russian": "дамская сумочка",
+        "image": "words/handbag.jpg"
+    },
+    {
+        "english": "headquarter",
+        "russian": "головной офис",
+        "image": "words/headquarter.jpg"
+    },
+    {
+        "english": "height",
+        "russian": "высота",
+        "image": "words/height.jpg"
+    },
+    {
+        "english": "hence",
+        "russian": "следовательно",
+        "image": "words/hence.jpg"
+    },
+    {
+        "english": "hesitate",
+        "russian": "колебаться",
+        "image": "words/hesitate.jpg"
+    },
+    {
+        "english": "highlight",
+        "russian": "выделить",
+        "image": "words/highlight.jpg"
+    },
+    {
+        "english": "highway",
+        "russian": "шоссе",
+        "image": "words/highway.jpg"
+    },
+    {
+        "english": "historian",
+        "russian": "историк",
+        "image": "words/historian.jpg"
+    },
+    {
+        "english": "historical",
+        "russian": "исторический",
+        "image": "words/historical.jpg"
+    },
+    {
+        "english": "hold",
+        "russian": "держать",
+        "image": "words/hold.jpg"
+    },
+    {
+        "english": "holder",
+        "russian": "держатель",
+        "image": "words/holder.jpg"
+    },
+    {
+        "english": "holding",
+        "russian": "удерживание",
+        "image": "words/holding.jpg"
+    },
+    {
+        "english": "household",
+        "russian": "домашнее хозяйство",
+        "image": "words/household.jpg"
+    },
+    {
+        "english": "housing",
+        "russian": "жилье",
+        "image": "words/housing.jpg"
+    },
+    {
+        "english": "heavily",
+        "russian": "тяжело",
+        "image": "words/heavily.jpg"
+    },
+    {
+        "english": "ice cream",
+        "russian": "мороженое",
+        "image": "words/ice cream.jpg"
+    },
+    {
+        "english": "ideal",
+        "russian": "идеал",
+        "image": "words/ideal.jpg"
+    },
+    {
+        "english": "identify",
+        "russian": "идентифицировать",
+        "image": "words/identify.jpg"
+    },
+    {
+        "english": "illness",
+        "russian": "болезнь",
+        "image": "words/illness.jpg"
+    },
+    {
+        "english": "illustrate",
+        "russian": "иллюстрировать",
+        "image": "words/illustrate.jpg"
+    },
+    {
+        "english": "impact",
+        "russian": "влияние",
+        "image": "words/impact.jpg"
+    },
+    {
+        "english": "implement",
+        "russian": "осуществлять",
+        "image": "words/implement.jpg"
+    },
+    {
+        "english": "implication",
+        "russian": "вовлечение",
+        "image": "words/implication.jpg"
+    },
+    {
+        "english": "imply",
+        "russian": "подразумевать",
+        "image": "words/imply.jpg"
+    },
+    {
+        "english": "import",
+        "russian": "импортировать",
+        "image": "words/import.jpg"
+    },
+    {
+        "english": "impose",
+        "russian": "облагать",
+        "image": "words/impose.jpg"
+    },
+    {
+        "english": "improvement",
+        "russian": "улучшение",
+        "image": "words/improvement.jpg"
+    },
+    {
+        "english": "improve",
+        "russian": "улучшать",
+        "image": "words/improve.jpg"
+    },
+    {
+        "english": "income",
+        "russian": "доход",
+        "image": "words/income.jpg"
+    },
+    {
+        "english": "independence",
+        "russian": "независимость",
+        "image": "words/independence.jpg"
+    },
+    {
+        "english": "independent",
+        "russian": "независимый",
+        "image": "words/independent.jpg"
+    },
+    {
+        "english": "index",
+        "russian": "индекс",
+        "image": "words/index.jpg"
+    },
+    {
+        "english": "individual",
+        "russian": "индивидуальный",
+        "image": "words/individual.jpg"
+    },
+    {
+        "english": "inevitably",
+        "russian": "неизбежно",
+        "image": "words/inevitably.jpg"
+    },
+    {
+        "english": "infant",
+        "russian": "младенец",
+        "image": "words/infant.jpg"
+    },
+    {
+        "english": "infection",
+        "russian": "инфекция",
+        "image": "words/infection.jpg"
+    },
+    {
+        "english": "inflation",
+        "russian": "инфляция",
+        "image": "words/inflation.jpg"
+    },
+    {
+        "english": "initial",
+        "russian": "первоначальный",
+        "image": "words/initial.jpg"
+    },
+    {
+        "english": "initiative",
+        "russian": "инициатива",
+        "image": "words/initiative.jpg"
+    },
+    {
+        "english": "innovation",
+        "russian": "инновация",
+        "image": "words/innovation.jpg"
+    },
+    {
+        "english": "input",
+        "russian": "вход",
+        "image": "words/input.jpg"
+    },
+    {
+        "english": "inquiry",
+        "russian": "расследование",
+        "image": "words/inquiry.jpg"
+    },
+    {
+        "english": "install",
+        "russian": "устанавливать",
+        "image": "words/install.jpg"
+    },
+    {
+        "english": "instance",
+        "russian": "пример",
+        "image": "words/instance.jpg"
+    },
+    {
+        "english": "instant",
+        "russian": "мгновенный",
+        "image": "words/instant.jpg"
+    },
+    {
+        "english": "instruction",
+        "russian": "инструкция",
+        "image": "words/instruction.jpg"
+    },
+    {
+        "english": "investment",
+        "russian": "инвестиции",
+        "image": "words/investment.jpg"
+    },
+    {
+        "english": "involvement",
+        "russian": "участие",
+        "image": "words/involvement.jpg"
+    },
+    {
+        "english": "jumper",
+        "russian": "прыгун",
+        "image": "words/jumper.jpg"
+    },
+    {
+        "english": "justify",
+        "russian": "оправдывать",
+        "image": "words/justify.jpg"
+    },
+    {
+        "english": "luckily",
+        "russian": "к счастью",
+        "image": "words/luckily.jpg"
+    },
+    {
+        "english": "lounge",
+        "russian": "гостиная",
+        "image": "words/lounge.jpg"
+    },
+    {
+        "english": "limitation",
+        "russian": "ограничение",
+        "image": "words/limitation.jpg"
+    },
+    {
+        "english": "lighting",
+        "russian": "освещение",
+        "image": "words/lighting.jpg"
+    },
+    {
+        "english": "locate",
+        "russian": "разместить",
+        "image": "words/locate.jpg"
+    },
+    {
+        "english": "mud",
+        "russian": "грязь",
+        "image": "words/mud.jpg"
+    },
+    {
+        "english": "motorway",
+        "russian": "автомагистраль",
+        "image": "words/motorway.jpg"
+    },
+    {
+        "english": "mortgage",
+        "russian": "ипотечный кредит",
+        "image": "words/mortgage.jpg"
+    },
+    {
+        "english": "moreover",
+        "russian": "более того",
+        "image": "words/moreover.jpg"
+    },
+    {
+        "english": "mobile phone",
+        "russian": "мобильный телефон",
+        "image": "words/mobile phone.jpg"
+    },
+    {
+        "english": "mixture",
+        "russian": "смесь",
+        "image": "words/mixture.jpg"
+    },
+    {
+        "english": "numerous",
+        "russian": "многочисленный",
+        "image": "words/numerous.jpg"
+    },
+    {
+        "english": "nuisance",
+        "russian": "неприятность",
+        "image": "words/nuisance.jpg"
+    },
+    {
+        "english": "nuclear",
+        "russian": "ядерный",
+        "image": "words/nuclear.jpg"
+    },
+    {
+        "english": "nowadays",
+        "russian": "в наше время",
+        "image": "words/nowadays.jpg"
+    },
+    {
+        "english": "novel",
+        "russian": "роман",
+        "image": "words/novel.jpg"
+    },
+    {
+        "english": "notion",
+        "russian": "понятие",
+        "image": "words/notion.jpg"
+    },
+    {
+        "english": "notably",
+        "russian": "особенно",
+        "image": "words/notably.jpg"
+    },
+    {
+        "english": "noisy",
+        "russian": "шумный",
+        "image": "words/noisy.jpg"
+    },
+    {
+        "english": "newly",
+        "russian": "вновь",
+        "image": "words/newly.jpg"
+    },
+    {
+        "english": "nevertheless",
+        "russian": "однако",
+        "image": "words/nevertheless.jpg"
+    },
+    {
+        "english": "objective",
+        "russian": "цель",
+        "image": "words/objective.jpg"
+    },
+    {
+        "english": "occasionally",
+        "russian": "периодически",
+        "image": "words/occasionally.jpg"
+    },
+    {
+        "english": "occupation",
+        "russian": "занятость",
+        "image": "words/occupation.jpg"
+    },
+    {
+        "english": "opponent",
+        "russian": "противник",
+        "image": "words/opponent.jpg"
+    },
+    {
+        "english": "opposition",
+        "russian": "оппозиционный",
+        "image": "words/opposition.jpg"
+    },
+    {
+        "english": "ordinary",
+        "russian": "обычный",
+        "image": "words/ordinary.jpg"
+    },
+    {
+        "english": "organ",
+        "russian": "орган",
+        "image": "words/organ.jpg"
+    },
+    {
+        "english": "organic",
+        "russian": "органический",
+        "image": "words/organic.jpg"
+    },
+    {
+        "english": "organization",
+        "russian": "организация",
+        "image": "words/organization.jpg"
+    },
+    {
+        "english": "organize",
+        "russian": "организовать",
+        "image": "words/organize.jpg"
+    },
+    {
+        "english": "origin",
+        "russian": "происхождение",
+        "image": "words/origin.jpg"
+    },
+    {
+        "english": "originally",
+        "russian": "первоначально",
+        "image": "words/originally.jpg"
+    },
+    {
+        "english": "outcome",
+        "russian": "исход",
+        "image": "words/outcome.jpg"
+    },
+    {
+        "english": "output",
+        "russian": "выход",
+        "image": "words/output.jpg"
+    },
+    {
+        "english": "outstanding",
+        "russian": "выдающийся",
+        "image": "words/outstanding.jpg"
+    },
+    {
+        "english": "oven",
+        "russian": "духовка",
+        "image": "words/oven.jpg"
+    },
+    {
+        "english": "overall",
+        "russian": "общий",
+        "image": "words/overall.jpg"
+    },
+    {
+        "english": "overcome",
+        "russian": "преодолеть",
+        "image": "words/overcome.jpg"
+    },
+    {
+        "english": "overtime",
+        "russian": "овертайм",
+        "image": "words/overtime.jpg"
+    },
+    {
+        "english": "owe",
+        "russian": "быть должным",
+        "image": "words/owe.jpg"
+    },
+    {
+        "english": "pursue",
+        "russian": "преследовать",
+        "image": "words/pursue.jpg"
+    },
+    {
+        "english": "purple",
+        "russian": "фиолетовый",
+        "image": "words/purple.jpg"
+    },
+    {
+        "english": "purely",
+        "russian": "чисто",
+        "image": "words/purely.jpg"
+    },
+    {
+        "english": "purchase",
+        "russian": "покупка",
+        "image": "words/purchase.jpg"
+    },
+    {
+        "english": "pudding",
+        "russian": "пудинг",
+        "image": "words/pudding.jpg"
+    },
+    {
+        "english": "publish",
+        "russian": "публиковать",
+        "image": "words/publish.jpg"
+    },
+    {
+        "english": "publicity",
+        "russian": "публичность",
+        "image": "words/publicity.jpg"
+    },
+    {
+        "english": "publication",
+        "russian": "публикация",
+        "image": "words/publication.jpg"
+    },
+    {
+        "english": "psychology",
+        "russian": "психология",
+        "image": "words/psychology.jpg"
+    },
+    {
+        "english": "psychological",
+        "russian": "психологический",
+        "image": "words/psychological.jpg"
+    },
+    {
+        "english": "provision",
+        "russian": "обеспечение",
+        "image": "words/provision.jpg"
+    },
+    {
+        "english": "providing",
+        "russian": "обеспечение",
+        "image": "words/providing.jpg"
+    },
+    {
+        "english": "protest",
+        "russian": "возразить",
+        "image": "words/protest.jpg"
+    },
+    {
+        "english": "prosecution",
+        "russian": "обвинение",
+        "image": "words/prosecution.jpg"
+    },
+    {
+        "english": "proportion",
+        "russian": "пропорция",
+        "image": "words/proportion.jpg"
+    },
+    {
+        "english": "properly",
+        "russian": "должным образом",
+        "image": "words/properly.jpg"
+    },
+    {
+        "english": "prompt",
+        "russian": "срочный",
+        "image": "words/prompt.jpg"
+    },
+    {
+        "english": "promotion",
+        "russian": "продвижение",
+        "image": "words/promotion.jpg"
+    },
+    {
+        "english": "promote",
+        "russian": "способствовать",
+        "image": "words/promote.jpg"
+    },
+    {
+        "english": "profit",
+        "russian": "прибыль",
+        "image": "words/profit.jpg"
+    },
+    {
+        "english": "profession",
+        "russian": "профессия",
+        "image": "words/profession.jpg"
+    },
+    {
+        "english": "producer",
+        "russian": "производитель",
+        "image": "words/producer.jpg"
+    },
+    {
+        "english": "produce",
+        "russian": "производить",
+        "image": "words/produce.jpg"
+    },
+    {
+        "english": "privilege",
+        "russian": "привилегия",
+        "image": "words/privilege.jpg"
+    },
+    {
+        "english": "prior",
+        "russian": "прежде",
+        "image": "words/prior.jpg"
+    },
+    {
+        "english": "printer",
+        "russian": "принтер",
+        "image": "words/printer.jpg"
+    },
+    {
+        "english": "principle",
+        "russian": "основа",
+        "image": "words/principle.jpg"
+    },
+    {
+        "english": "principal",
+        "russian": "главный",
+        "image": "words/principal.jpg"
+    },
+    {
+        "english": "primary",
+        "russian": "первичный",
+        "image": "words/primary.jpg"
+    },
+    {
+        "english": "previously",
+        "russian": "ранее",
+        "image": "words/previously.jpg"
+    },
+    {
+        "english": "previous",
+        "russian": "предыдущий",
+        "image": "words/previous.jpg"
+    },
+    {
+        "english": "prevent",
+        "russian": "предотвращать",
+        "image": "words/prevent.jpg"
+    },
+    {
+        "english": "presumably",
+        "russian": "предположительно",
+        "image": "words/presumably.jpg"
+    },
+    {
+        "english": "preserve",
+        "russian": "сохранять",
+        "image": "words/preserve.jpg"
+    },
+    {
+        "english": "presentation",
+        "russian": "демонстрация",
+        "image": "words/presentation.jpg"
+    },
+    {
+        "english": "preference",
+        "russian": "предпочтение",
+        "image": "words/preference.jpg"
+    },
+    {
+        "english": "precisely",
+        "russian": "точно",
+        "image": "words/precisely.jpg"
+    },
+    {
+        "english": "precise",
+        "russian": "точный",
+        "image": "words/precise.jpg"
+    },
+    {
+        "english": "prayer",
+        "russian": "молитва",
+        "image": "words/prayer.jpg"
+    },
+    {
+        "english": "practical",
+        "russian": "практичный",
+        "image": "words/practical.jpg"
+    },
+    {
+        "english": "poverty",
+        "russian": "бедность",
+        "image": "words/poverty.jpg"
+    },
+    {
+        "english": "pour",
+        "russian": "наливать",
+        "image": "words/pour.jpg"
+    },
+    {
+        "english": "poster",
+        "russian": "плакат",
+        "image": "words/poster.jpg"
+    },
+    {
+        "english": "possession",
+        "russian": "владение",
+        "image": "words/possession.jpg"
+    },
+    {
+        "english": "possess",
+        "russian": "обладать",
+        "image": "words/possess.jpg"
+    },
+    {
+        "english": "pond",
+        "russian": "пруд",
+        "image": "words/pond.jpg"
+    },
+    {
+        "english": "pollution",
+        "russian": "загрязнение",
+        "image": "words/pollution.jpg"
+    },
+    {
+        "english": "poll",
+        "russian": "опрос",
+        "image": "words/poll.jpg"
+    },
+    {
+        "english": "politics",
+        "russian": "политика",
+        "image": "words/politics.jpg"
+    },
+    {
+        "english": "pole",
+        "russian": "полюс",
+        "image": "words/pole.jpg"
+    },
+    {
+        "english": "poetry",
+        "russian": "поэзия",
+        "image": "words/poetry.jpg"
+    },
+    {
+        "english": "poet",
+        "russian": "поэт",
+        "image": "words/poet.jpg"
+    },
+    {
+        "english": "plot",
+        "russian": "сюжет",
+        "image": "words/plot.jpg"
+    },
+    {
+        "english": "platform",
+        "russian": "платформа",
+        "image": "words/platform.jpg"
+    },
+    {
+        "english": "pitch",
+        "russian": "подача",
+        "image": "words/pitch.jpg"
+    },
+    {
+        "english": "pipe",
+        "russian": "труба",
+        "image": "words/pipe.jpg"
+    },
+    {
+        "english": "pint",
+        "russian": "пинта",
+        "image": "words/pint.jpg"
+    },
+    {
+        "english": "pile",
+        "russian": "куча",
+        "image": "words/pile.jpg"
+    },
+    {
+        "english": "pill",
+        "russian": "таблетка",
+        "image": "words/pill.jpg"
+    },
+    {
+        "english": "physics",
+        "russian": "физика",
+        "image": "words/physics.jpg"
+    },
+    {
+        "english": "physically",
+        "russian": "физически",
+        "image": "words/physically.jpg"
+    },
+    {
+        "english": "phrase",
+        "russian": "фраза",
+        "image": "words/phrase.jpg"
+    },
+    {
+        "english": "photograph",
+        "russian": "фотография",
+        "image": "words/photograph.jpg"
+    },
+    {
+        "english": "photocopy",
+        "russian": "фотокопия",
+        "image": "words/photocopy.jpg"
+    },
+    {
+        "english": "philosophy",
+        "russian": "философия",
+        "image": "words/philosophy.jpg"
+    },
+    {
+        "english": "phase",
+        "russian": "фаза",
+        "image": "words/phase.jpg"
+    },
+    {
+        "english": "persuade",
+        "russian": "убеждать",
+        "image": "words/persuade.jpg"
+    },
+    {
+        "english": "permit",
+        "russian": "разрешать",
+        "image": "words/permit.jpg"
+    },
+    {
+        "english": "percentage",
+        "russian": "процент",
+        "image": "words/percentage.jpg"
+    },
+    {
+        "english": "perceive",
+        "russian": "воспринимать",
+        "image": "words/perceive.jpg"
+    },
+    {
+        "english": "peak",
+        "russian": "пик",
+        "image": "words/peak.jpg"
+    },
+    {
+        "english": "peaceful",
+        "russian": "мирный",
+        "image": "words/peaceful.jpg"
+    },
+    {
+        "english": "quote",
+        "russian": "цитата",
+        "image": "words/quote.jpg"
+    },
+    {
+        "english": "racing",
+        "russian": "гоночный",
+        "image": "words/racing.jpg"
+    },
+    {
+        "english": "radical",
+        "russian": "радикальный",
+        "image": "words/radical.jpg"
+    },
+    {
+        "english": "rapidly",
+        "russian": "быстро",
+        "image": "words/rapidly.jpg"
+    },
+    {
+        "english": "ratio",
+        "russian": "соотношение",
+        "image": "words/ratio.jpg"
+    },
+    {
+        "english": "raw",
+        "russian": "вид сырья",
+        "image": "words/raw.jpg"
+    },
+    {
+        "english": "reader",
+        "russian": "читатель",
+        "image": "words/reader.jpg"
+    },
+    {
+        "english": "readily",
+        "russian": "без труда",
+        "image": "words/readily.jpg"
+    },
+    {
+        "english": "realistic",
+        "russian": "реалистичный",
+        "image": "words/realistic.jpg"
+    },
+    {
+        "english": "recipe",
+        "russian": "рецепт",
+        "image": "words/recipe.jpg"
+    },
+    {
+        "english": "reckon",
+        "russian": "рассчитывать",
+        "image": "words/reckon.jpg"
+    },
+    {
+        "english": "recommend",
+        "russian": "рекомендовать",
+        "image": "words/recommend.jpg"
+    },
+    {
+        "english": "recover",
+        "russian": "восстановиться",
+        "image": "words/recover.jpg"
+    },
+    {
+        "english": "reduction",
+        "russian": "сокращение",
+        "image": "words/reduction.jpg"
+    },
+    {
+        "english": "refer",
+        "russian": "относиться",
+        "image": "words/refer.jpg"
+    },
+    {
+        "english": "reflect",
+        "russian": "отражать",
+        "image": "words/reflect.jpg"
+    },
+    {
+        "english": "reform",
+        "russian": "реформа",
+        "image": "words/reform.jpg"
+    },
+    {
+        "english": "regard",
+        "russian": "уважение",
+        "image": "words/regard.jpg"
+    },
+    {
+        "english": "regime",
+        "russian": "режим",
+        "image": "words/regime.jpg"
+    },
+    {
+        "english": "regularly",
+        "russian": "регулярно",
+        "image": "words/regularly.jpg"
+    },
+    {
+        "english": "reject",
+        "russian": "отклонять",
+        "image": "words/reject.jpg"
+    },
+    {
+        "english": "relate",
+        "russian": "относиться",
+        "image": "words/relate.jpg"
+    },
+    {
+        "english": "relation",
+        "russian": "отношение",
+        "image": "words/relation.jpg"
+    },
+    {
+        "english": "relative",
+        "russian": "родственник",
+        "image": "words/relative.jpg"
+    },
+    {
+        "english": "relieve",
+        "russian": "освобождать",
+        "image": "words/relieve.jpg"
+    },
+    {
+        "english": "religion",
+        "russian": "религия",
+        "image": "words/religion.jpg"
+    },
+    {
+        "english": "remark",
+        "russian": "замечание",
+        "image": "words/remark.jpg"
+    },
+    {
+        "english": "reserve",
+        "russian": "резервный",
+        "image": "words/reserve.jpg"
+    },
+    {
+        "english": "resort",
+        "russian": "курорт",
+        "image": "words/resort.jpg"
+    },
+    {
+        "english": "resource",
+        "russian": "ресурс",
+        "image": "words/resource.jpg"
+    },
+    {
+        "english": "respond",
+        "russian": "откликнуться",
+        "image": "words/respond.jpg"
+    },
+    {
+        "english": "restore",
+        "russian": "восстановить",
+        "image": "words/restore.jpg"
+    },
+    {
+        "english": "restrict",
+        "russian": "ограничивать",
+        "image": "words/restrict.jpg"
+    },
+    {
+        "english": "restriction",
+        "russian": "ограничение",
+        "image": "words/restriction.jpg"
+    },
+    {
+        "english": "retire",
+        "russian": "уходить в отставку",
+        "image": "words/retire.jpg"
+    },
+    {
+        "english": "reveal",
+        "russian": "раскрыть",
+        "image": "words/reveal.jpg"
+    },
+    {
+        "english": "revolution",
+        "russian": "революция",
+        "image": "words/revolution.jpg"
+    },
+    {
+        "english": "sack",
+        "russian": "мешок",
+        "image": "words/sack.jpg"
+    },
+    {
+        "english": "scientific",
+        "russian": "научный",
+        "image": "words/scientific.jpg"
+    },
+    {
+        "english": "scope",
+        "russian": "масштаб",
+        "image": "words/scope.jpg"
+    },
+    {
+        "english": "secondly",
+        "russian": "во вторых",
+        "image": "words/secondly.jpg"
+    },
+    {
+        "english": "seize",
+        "russian": "схватить",
+        "image": "words/seize.jpg"
+    },
+    {
+        "english": "selection",
+        "russian": "выбор",
+        "image": "words/selection.jpg"
+    },
+    {
+        "english": "sharply",
+        "russian": "резко",
+        "image": "words/sharply.jpg"
+    },
+    {
+        "english": "shave",
+        "russian": "брить",
+        "image": "words/shave.jpg"
+    },
+    {
+        "english": "shell",
+        "russian": "ракушка",
+        "image": "words/shell.jpg"
+    },
+    {
+        "english": "shelter",
+        "russian": "укрытие",
+        "image": "words/shelter.jpg"
+    },
+    {
+        "english": "shine",
+        "russian": "сиять",
+        "image": "words/shine.jpg"
+    },
+    {
+        "english": "shortly",
+        "russian": "вкратце",
+        "image": "words/shortly.jpg"
+    },
+    {
+        "english": "should",
+        "russian": "должны",
+        "image": "words/should.jpg"
+    },
+    {
+        "english": "shove",
+        "russian": "совать",
+        "image": "words/shove.jpg"
+    },
+    {
+        "english": "shrug",
+        "russian": "пожимать",
+        "image": "words/shrug.jpg"
+    },
+    {
+        "english": "similarly",
+        "russian": "аналогично",
+        "image": "words/similarly.jpg"
+    },
+    {
+        "english": "sin",
+        "russian": "грех",
+        "image": "words/sin.jpg"
+    },
+    {
+        "english": "skirt",
+        "russian": "юбка",
+        "image": "words/skirt.jpg"
+    },
+    {
+        "english": "slide",
+        "russian": "горка",
+        "image": "words/slide.jpg"
+    },
+    {
+        "english": "slight",
+        "russian": "незначительный",
+        "image": "words/slight.jpg"
+    },
+    {
+        "english": "slightly",
+        "russian": "слегка",
+        "image": "words/slightly.jpg"
+    },
+    {
+        "english": "slope",
+        "russian": "склон",
+        "image": "words/slope.jpg"
+    },
+    {
+        "english": "sock",
+        "russian": "носок",
+        "image": "words/sock.jpg"
+    },
+    {
+        "english": "soil",
+        "russian": "почва",
+        "image": "words/soil.jpg"
+    },
+    {
+        "english": "spray",
+        "russian": "спрей",
+        "image": "words/spray.jpg"
+    },
+    {
+        "english": "starve",
+        "russian": "голодать",
+        "image": "words/starve.jpg"
+    },
+    {
+        "english": "status",
+        "russian": "статус",
+        "image": "words/status.jpg"
+    },
+    {
+        "english": "steel",
+        "russian": "сталь",
+        "image": "words/steel.jpg"
+    },
+    {
+        "english": "storage",
+        "russian": "хранение",
+        "image": "words/storage.jpg"
+    },
+    {
+        "english": "strain",
+        "russian": "напряжение",
+        "image": "words/strain.jpg"
+    },
+    {
+        "english": "straw",
+        "russian": "солома",
+        "image": "words/straw.jpg"
+    },
+    {
+        "english": "stream",
+        "russian": "поток",
+        "image": "words/stream.jpg"
+    },
+    {
+        "english": "strongly",
+        "russian": "сильно",
+        "image": "words/strongly.jpg"
+    },
+    {
+        "english": "structure",
+        "russian": "структура",
+        "image": "words/structure.jpg"
+    },
+    {
+        "english": "substance",
+        "russian": "вещество",
+        "image": "words/substance.jpg"
+    },
+    {
+        "english": "succeed",
+        "russian": "успешный",
+        "image": "words/succeed.jpg"
+    },
+    {
+        "english": "sufficient",
+        "russian": "достаточный",
+        "image": "words/sufficient.jpg"
+    },
+    {
+        "english": "surprising",
+        "russian": "удивительный",
+        "image": "words/surprising.jpg"
+    },
+    {
+        "english": "surround",
+        "russian": "окружать",
+        "image": "words/surround.jpg"
+    },
+    {
+        "english": "survey",
+        "russian": "опрос",
+        "image": "words/survey.jpg"
+    },
+    {
+        "english": "survival",
+        "russian": "выживание",
+        "image": "words/survival.jpg"
+    },
+    {
+        "english": "suspicion",
+        "russian": "подозрение",
+        "image": "words/suspicion.jpg"
+    },
+    {
+        "english": "swap",
+        "russian": "менять",
+        "image": "words/swap.jpg"
+    },
+    {
+        "english": "sympathy",
+        "russian": "симпатия",
+        "image": "words/sympathy.jpg"
+    },
+    {
+        "english": "tendency",
+        "russian": "тенденция",
+        "image": "words/tendency.jpg"
+    },
+    {
+        "english": "tent",
+        "russian": "палатка",
+        "image": "words/tent.jpg"
+    },
+    {
+        "english": "tidy",
+        "russian": "аккуратный",
+        "image": "words/tidy.jpg"
+    },
+    {
+        "english": "tin",
+        "russian": "олово",
+        "image": "words/tin.jpg"
+    },
+    {
+        "english": "ton",
+        "russian": "тонна",
+        "image": "words/ton.jpg"
+    },
+    {
+        "english": "trend",
+        "russian": "тенденция",
+        "image": "words/trend.jpg"
+    },
+    {
+        "english": "tricky",
+        "russian": "хитрый",
+        "image": "words/tricky.jpg"
+    },
+    {
+        "english": "tune",
+        "russian": "мелодия",
+        "image": "words/tune.jpg"
+    },
+    {
+        "english": "tunnel",
+        "russian": "туннель",
+        "image": "words/tunnel.jpg"
+    },
+    {
+        "english": "tyre",
+        "russian": "шина",
+        "image": "words/tyre.jpg"
+    },
+    {
+        "english": "ultimate",
+        "russian": "конечный",
+        "image": "words/ultimate.jpg"
+    },
+    {
+        "english": "understanding",
+        "russian": "понимание",
+        "image": "words/understanding.jpg"
+    },
+    {
+        "english": "unemployed",
+        "russian": "безработный",
+        "image": "words/unemployed.jpg"
+    },
+    {
+        "english": "unfortunate",
+        "russian": "несчастный",
+        "image": "words/unfortunate.jpg"
+    },
+    {
+        "english": "unique",
+        "russian": "уникальный",
+        "image": "words/unique.jpg"
+    },
+    {
+        "english": "unknown",
+        "russian": "неизвестный",
+        "image": "words/unknown.jpg"
+    },
+    {
+        "english": "upper",
+        "russian": "верхний",
+        "image": "words/upper.jpg"
+    },
+    {
+        "english": "urban",
+        "russian": "городской",
+        "image": "words/urban.jpg"
+    },
+    {
+        "english": "urge",
+        "russian": "побуждать",
+        "image": "words/urge.jpg"
+    },
+    {
+        "english": "urgent",
+        "russian": "срочный",
+        "image": "words/urgent.jpg"
+    },
+    {
+        "english": "used",
+        "russian": "используемый",
+        "image": "words/used.jpg"
+    },
+    {
+        "english": "valuable",
+        "russian": "ценный",
+        "image": "words/valuable.jpg"
+    },
+    {
+        "english": "various",
+        "russian": "различный",
+        "image": "words/various.jpg"
+    },
+    {
+        "english": "vehicle",
+        "russian": "транспортное средство",
+        "image": "words/vehicle.jpg"
+    },
+    {
+        "english": "virtually",
+        "russian": "практически",
+        "image": "words/virtually.jpg"
+    },
+    {
+        "english": "virtue",
+        "russian": "добродетель",
+        "image": "words/virtue.jpg"
+    },
+    {
+        "english": "visible",
+        "russian": "видимый",
+        "image": "words/visible.jpg"
+    },
+    {
+        "english": "visitor",
+        "russian": "посетитель",
+        "image": "words/visitor.jpg"
+    },
+    {
+        "english": "vital",
+        "russian": "жизненно важный",
+        "image": "words/vital.jpg"
+    },
+    {
+        "english": "voluntary",
+        "russian": "добровольный",
+        "image": "words/voluntary.jpg"
+    },
+    {
+        "english": "withdraw",
+        "russian": "вывести",
+        "image": "words/withdraw.jpg"
+    },
+    {
+        "english": "widespread",
+        "russian": "широко распространенный",
+        "image": "words/widespread.jpg"
+    },
+    {
+        "english": "widely",
+        "russian": "широко",
+        "image": "words/widely.jpg"
+    },
+    {
+        "english": "whisper",
+        "russian": "шепот",
+        "image": "words/whisper.jpg"
+    },
+    {
+        "english": "youngster",
+        "russian": "юноша",
+        "image": "words/youngster.jpg"
+    },
+    {
+        "english": "gut",
+        "russian": "кишка",
+        "image": "words/gut.jpg"
+    },
+    {
+        "english": "crocodile",
+        "russian": "крокодил",
+        "image": "words/crocodile.jpg"
+    },
+    {
+        "english": "dialect",
+        "russian": "диалект",
+        "image": "words/dialect.jpg"
+    },
+    {
+        "english": "e-book",
+        "russian": "электронная книга",
+        "image": "words/e-book.jpg"
+    },
+    {
+        "english": "hearty",
+        "russian": "здоровый",
+        "image": "words/hearty.jpg"
+    },
+    {
+        "english": "incurable",
+        "russian": "неизлечимый",
+        "image": "words/incurable.jpg"
+    },
+    {
+        "english": "jockey",
+        "russian": "жокей",
+        "image": "words/jockey.jpg"
+    },
+    {
+        "english": "junk food",
+        "russian": "вредная пища",
+        "image": "words/junk food.jpg"
+    },
+    {
+        "english": "mania",
+        "russian": "мания",
+        "image": "words/mania.jpg"
+    },
+    {
+        "english": "margarine",
+        "russian": "маргарин",
+        "image": "words/margarine.jpg"
+    },
+    {
+        "english": "mosque",
+        "russian": "мечеть",
+        "image": "words/mosque.jpg"
+    },
+    {
+        "english": "preposition",
+        "russian": "предлог",
+        "image": "words/preposition.jpg"
+    },
+    {
+        "english": "proclaim",
+        "russian": "провозглашать",
+        "image": "words/proclaim.jpg"
+    },
+    {
+        "english": "shiver",
+        "russian": "дрожать",
+        "image": "words/shiver.jpg"
+    },
+    {
+        "english": "skilful",
+        "russian": "искусный",
+        "image": "words/skilful.jpg"
+    },
+    {
+        "english": "socket",
+        "russian": "разъем",
+        "image": "words/socket.jpg"
+    },
+    {
+        "english": "sportsman",
+        "russian": "спортсмен",
+        "image": "words/sportsman.jpg"
+    },
+    {
+        "english": "decent",
+        "russian": "порядочный",
+        "image": "words/decent.jpg"
+    },
+    {
+        "english": "spring",
+        "russian": "весна",
+        "image": "words/spring.jpg"
+    },
+    {
+        "english": "avoid",
+        "russian": "избегать",
+        "image": "words/avoid.jpg"
+    },
+    {
+        "english": "united",
+        "russian": "объединенный",
+        "image": "words/united.jpg"
+    },
+    {
+        "english": "score",
+        "russian": "счет",
+        "image": "words/score.jpg"
+    },
+    {
+        "english": "disappear",
+        "russian": "исчезнуть",
+        "image": "words/disappear.jpg"
+    },
+    {
+        "english": "stranger",
+        "russian": "незнакомец",
+        "image": "words/stranger.jpg"
+    },
+    {
+        "english": "exact",
+        "russian": "точное",
+        "image": "words/exact.jpg"
+    },
+    {
+        "english": "harm",
+        "russian": "вред",
+        "image": "words/harm.jpg"
+    },
+    {
+        "english": "recently",
+        "russian": "недавно",
+        "image": "words/recently.jpg"
+    },
+    {
+        "english": "snow",
+        "russian": "снег",
+        "image": "words/snow.jpg"
+    },
+    {
+        "english": "fortune",
+        "russian": "состояние",
+        "image": "words/fortune.jpg"
+    },
+    {
+        "english": "strike",
+        "russian": "удар",
+        "image": "words/strike.jpg"
+    },
+    {
+        "english": "insurance",
+        "russian": "страхование",
+        "image": "words/insurance.jpg"
+    },
+    {
+        "english": "fancy",
+        "russian": "маскарадный",
+        "image": "words/fancy.jpg"
+    },
+    {
+        "english": "drove",
+        "russian": "стадо",
+        "image": "words/drove.jpg"
+    },
+    {
+        "english": "career",
+        "russian": "карьера",
+        "image": "words/career.jpg"
+    },
+    {
+        "english": "shape",
+        "russian": "форма",
+        "image": "words/shape.jpg"
+    },
+    {
+        "english": "stock",
+        "russian": "склад",
+        "image": "words/stock.jpg"
+    },
+    {
+        "english": "fashion",
+        "russian": "мода",
+        "image": "words/fashion.jpg"
+    },
+    {
+        "english": "freedom",
+        "russian": "свобода",
+        "image": "words/freedom.jpg"
+    },
+    {
+        "english": "timing",
+        "russian": "синхронизация",
+        "image": "words/timing.jpg"
+    },
+    {
+        "english": "guarantee",
+        "russian": "гарантия",
+        "image": "words/guarantee.jpg"
+    },
+    {
+        "english": "chest",
+        "russian": "грудная клетка",
+        "image": "words/chest.jpg"
+    },
+    {
+        "english": "bridge",
+        "russian": "мост",
+        "image": "words/bridge.jpg"
+    },
+    {
+        "english": "woke",
+        "russian": "проснулся",
+        "image": "words/woke.jpg"
+    },
+    {
+        "english": "source",
+        "russian": "источник",
+        "image": "words/source.jpg"
+    },
+    {
+        "english": "theory",
+        "russian": "теория",
+        "image": "words/theory.jpg"
+    },
+    {
+        "english": "camp",
+        "russian": "лагерь",
+        "image": "words/camp.jpg"
+    },
+    {
+        "english": "original",
+        "russian": "оригинал",
+        "image": "words/original.jpg"
+    },
+    {
+        "english": "juice",
+        "russian": "сок",
+        "image": "words/juice.jpg"
+    },
+    {
+        "english": "access",
+        "russian": "доступ",
+        "image": "words/access.jpg"
+    },
+    {
+        "english": "watch",
+        "russian": "часы",
+        "image": "words/watch.jpg"
+    },
+    {
+        "english": "heading",
+        "russian": "заголовок",
+        "image": "words/heading.jpg"
+    },
+    {
+        "english": "selfish",
+        "russian": "эгоистичный",
+        "image": "words/selfish.jpg"
+    },
+    {
+        "english": "oil",
+        "russian": "масло",
+        "image": "words/oil.jpg"
+    },
+    {
+        "english": "wise",
+        "russian": "мудрый",
+        "image": "words/wise.jpg"
+    },
+    {
+        "english": "period",
+        "russian": "период",
+        "image": "words/period.jpg"
+    },
+    {
+        "english": "doll",
+        "russian": "кукла",
+        "image": "words/doll.jpg"
+    },
+    {
+        "english": "committed",
+        "russian": "преданный",
+        "image": "words/committed.jpg"
+    },
+    {
+        "english": "freeze",
+        "russian": "замерзать",
+        "image": "words/freeze.jpg"
+    },
+    {
+        "english": "noise",
+        "russian": "шум",
+        "image": "words/noise.jpg"
+    },
+    {
+        "english": "exist",
+        "russian": "существовать",
+        "image": "words/exist.jpg"
+    },
+    {
+        "english": "science",
+        "russian": "наука",
+        "image": "words/science.jpg"
+    },
+    {
+        "english": "pair",
+        "russian": "пара",
+        "image": "words/pair.jpg"
+    },
+    {
+        "english": "sat",
+        "russian": "севший",
+        "image": "words/sat.jpg"
+    },
+    {
+        "english": "player",
+        "russian": "игрок",
+        "image": "words/player.jpg"
+    },
+    {
+        "english": "uncomfortable",
+        "russian": "неудобный",
+        "image": "words/uncomfortable.jpg"
+    },
+    {
+        "english": "peg",
+        "russian": "вешалка",
+        "image": "words/peg.jpg"
+    },
+    {
+        "english": "bike",
+        "russian": "велосипед",
+        "image": "words/bike.jpg"
+    },
+    {
+        "english": "weather",
+        "russian": "погода",
+        "image": "words/weather.jpg"
+    },
+    {
+        "english": "mostly",
+        "russian": "в основном",
+        "image": "words/mostly.jpg"
+    },
+    {
+        "english": "stress",
+        "russian": "стресс",
+        "image": "words/stress.jpg"
+    },
+    {
+        "english": "permission",
+        "russian": "разрешение",
+        "image": "words/permission.jpg"
+    },
+    {
+        "english": "possibility",
+        "russian": "возможность",
+        "image": "words/possibility.jpg"
+    },
+    {
+        "english": "faster",
+        "russian": "более быстрый",
+        "image": "words/faster.jpg"
+    },
+    {
+        "english": "borrow",
+        "russian": "одолжить",
+        "image": "words/borrow.jpg"
+    },
+    {
+        "english": "release",
+        "russian": "освобождать",
+        "image": "words/release.jpg"
+    },
+    {
+        "english": "ate",
+        "russian": "Ате",
+        "image": "words/ate.jpg"
+    },
+    {
+        "english": "joy",
+        "russian": "радость",
+        "image": "words/joy.jpg"
+    },
+    {
+        "english": "junior",
+        "russian": "младший",
+        "image": "words/junior.jpg"
+    },
+    {
+        "english": "property",
+        "russian": "собственность",
+        "image": "words/property.jpg"
+    },
+    {
+        "english": "negative",
+        "russian": "отрицательный",
+        "image": "words/negative.jpg"
+    },
+    {
+        "english": "fabulous",
+        "russian": "потрясающий",
+        "image": "words/fabulous.jpg"
+    },
+    {
+        "english": "vision",
+        "russian": "видение",
+        "image": "words/vision.jpg"
+    },
+    {
+        "english": "member",
+        "russian": "участник",
+        "image": "words/member.jpg"
+    },
+    {
+        "english": "battle",
+        "russian": "битва",
+        "image": "words/battle.jpg"
+    },
+    {
+        "english": "term",
+        "russian": "срок",
+        "image": "words/term.jpg"
+    },
+    {
+        "english": "devil",
+        "russian": "дьявол",
+        "image": "words/devil.jpg"
+    },
+    {
+        "english": "what",
+        "russian": "что",
+        "image": "words/what.jpg"
+    },
+    {
+        "english": "meal",
+        "russian": "еда",
+        "image": "words/meal.jpg"
+    },
+    {
+        "english": "fellow",
+        "russian": "товарищ",
+        "image": "words/fellow.jpg"
+    },
+    {
+        "english": "apology",
+        "russian": "извинение",
+        "image": "words/apology.jpg"
+    },
+    {
+        "english": "anger",
+        "russian": "гнев",
+        "image": "words/anger.jpg"
+    },
+    {
+        "english": "honeymoon",
+        "russian": "медовый месяц",
+        "image": "words/honeymoon.jpg"
+    },
+    {
+        "english": "wet",
+        "russian": "мокрый",
+        "image": "words/wet.jpg"
+    },
+    {
+        "english": "bail",
+        "russian": "залог",
+        "image": "words/bail.jpg"
+    },
+    {
+        "english": "parking",
+        "russian": "парковка",
+        "image": "words/parking.jpg"
+    },
+    {
+        "english": "hung",
+        "russian": "подвешенный",
+        "image": "words/hung.jpg"
+    },
+    {
+        "english": "protection",
+        "russian": "защита",
+        "image": "words/protection.jpg"
+    },
+    {
+        "english": "manager",
+        "russian": "менеджер",
+        "image": "words/manager.jpg"
+    },
+    {
+        "english": "dawn",
+        "russian": "рассвет",
+        "image": "words/dawn.jpg"
+    },
+    {
+        "english": "Chinese",
+        "russian": "китайский",
+        "image": "words/chinese.jpg"
+    },
+    {
+        "english": "campaign",
+        "russian": "кампания",
+        "image": "words/campaign.jpg"
+    },
+    {
+        "english": "wash",
+        "russian": "мыть",
+        "image": "words/wash.jpg"
+    },
+    {
+        "english": "sensitive",
+        "russian": "чувствительный",
+        "image": "words/sensitive.jpg"
+    },
+    {
+        "english": "photo",
+        "russian": "фото",
+        "image": "words/photo.jpg"
+    },
+    {
+        "english": "chose",
+        "russian": "выбрал",
+        "image": "words/chose.jpg"
+    },
+    {
+        "english": "comfort",
+        "russian": "комфорт",
+        "image": "words/comfort.jpg"
+    },
+    {
+        "english": "worrying",
+        "russian": "беспокоящий",
+        "image": "words/worrying.jpg"
+    },
+    {
+        "english": "whom",
+        "russian": "кому",
+        "image": "words/whom.jpg"
+    },
+    {
+        "english": "pocket",
+        "russian": "карман",
+        "image": "words/pocket.jpg"
+    },
+    {
+        "english": "bleeding",
+        "russian": "кровотечение",
+        "image": "words/bleeding.jpg"
+    },
+    {
+        "english": "shoulder",
+        "russian": "плечо",
+        "image": "words/shoulder.jpg"
+    },
+    {
+        "english": "ignore",
+        "russian": "игнорировать",
+        "image": "words/ignore.jpg"
+    },
+    {
+        "english": "fourth",
+        "russian": "четвертый",
+        "image": "words/fourth.jpg"
+    },
+    {
+        "english": "talent",
+        "russian": "талант",
+        "image": "words/talent.jpg"
+    },
+    {
+        "english": "garage",
+        "russian": "гараж",
+        "image": "words/garage.jpg"
+    },
+    {
+        "english": "travel",
+        "russian": "путешествовать",
+        "image": "words/travel.jpg"
+    },
+    {
+        "english": "success",
+        "russian": "успех",
+        "image": "words/success.jpg"
+    },
+    {
+        "english": "training",
+        "russian": "обучение",
+        "image": "words/training.jpg"
+    },
+    {
+        "english": "rude",
+        "russian": "грубый",
+        "image": "words/rude.jpg"
+    },
+    {
+        "english": "crack",
+        "russian": "трещина",
+        "image": "words/crack.jpg"
+    },
+    {
+        "english": "model",
+        "russian": "модель",
+        "image": "words/model.jpg"
+    },
+    {
+        "english": "radar",
+        "russian": "радар",
+        "image": "words/radar.jpg"
+    },
+    {
+        "english": "grew",
+        "russian": "выросла",
+        "image": "words/grew.jpg"
+    },
+    {
+        "english": "remain",
+        "russian": "оставаться",
+        "image": "words/remain.jpg"
+    },
+    {
+        "english": "soft",
+        "russian": "мягкий",
+        "image": "words/soft.jpg"
+    },
+    {
+        "english": "meantime",
+        "russian": "между тем",
+        "image": "words/meantime.jpg"
+    },
+    {
+        "english": "connected",
+        "russian": "связанный",
+        "image": "words/connected.jpg"
+    },
+    {
+        "english": "chase",
+        "russian": "преследовать",
+        "image": "words/chase.jpg"
+    },
+    {
+        "english": "cast",
+        "russian": "бросать",
+        "image": "words/cast.jpg"
+    },
+    {
+        "english": "cancer",
+        "russian": "рак",
+        "image": "words/cancer.jpg"
+    },
+    {
+        "english": "sky",
+        "russian": "небо",
+        "image": "words/sky.jpg"
+    },
+    {
+        "english": "likely",
+        "russian": "возможный",
+        "image": "words/likely.jpg"
+    },
+    {
+        "english": "fate",
+        "russian": "судьба",
+        "image": "words/fate.jpg"
+    },
+    {
+        "english": "bury",
+        "russian": "закапывать",
+        "image": "words/bury.jpg"
+    },
+    {
+        "english": "hug",
+        "russian": "обнимать",
+        "image": "words/hug.jpg"
+    },
+    {
+        "english": "brother",
+        "russian": "брат",
+        "image": "words/brother.jpg"
+    },
+    {
+        "english": "driver",
+        "russian": "водитель",
+        "image": "words/driver.jpg"
+    },
+    {
+        "english": "concentrate",
+        "russian": "концентрат",
+        "image": "words/concentrate.jpg"
+    },
+    {
+        "english": "throat",
+        "russian": "горло",
+        "image": "words/throat.jpg"
+    },
+    {
+        "english": "prom",
+        "russian": "выпускной",
+        "image": "words/prom.jpg"
+    },
+    {
+        "english": "unit",
+        "russian": "единица измерения",
+        "image": "words/unit.jpg"
+    },
+    {
+        "english": "intend",
+        "russian": "намереваться",
+        "image": "words/intend.jpg"
+    },
+    {
+        "english": "crew",
+        "russian": "экипаж",
+        "image": "words/crew.jpg"
+    },
+    {
+        "english": "ashame",
+        "russian": "постыдились",
+        "image": "words/ashame.jpg"
+    },
+    {
+        "english": "midnight",
+        "russian": "полночь",
+        "image": "words/midnight.jpg"
+    },
+    {
+        "english": "manage",
+        "russian": "управлять",
+        "image": "words/manage.jpg"
+    },
+    {
+        "english": "guilt",
+        "russian": "чувство вины",
+        "image": "words/guilt.jpg"
+    },
+    {
+        "english": "terms",
+        "russian": "правила",
+        "image": "words/terms.jpg"
+    },
+    {
+        "english": "interrupt",
+        "russian": "прерывать",
+        "image": "words/interrupt.jpg"
+    },
+    {
+        "english": "guts",
+        "russian": "мужество",
+        "image": "words/guts.jpg"
+    },
+    {
+        "english": "tongue",
+        "russian": "язык",
+        "image": "words/tongue.jpg"
+    },
+    {
+        "english": "distance",
+        "russian": "расстояние",
+        "image": "words/distance.jpg"
+    },
+    {
+        "english": "conference",
+        "russian": "конференция",
+        "image": "words/conference.jpg"
+    },
+    {
+        "english": "treatment",
+        "russian": "лечение",
+        "image": "words/treatment.jpg"
+    },
+    {
+        "english": "shoe",
+        "russian": "башмак",
+        "image": "words/shoe.jpg"
+    },
+    {
+        "english": "basement",
+        "russian": "подвал",
+        "image": "words/basement.jpg"
+    },
+    {
+        "english": "sentence",
+        "russian": "предложение",
+        "image": "words/sentence.jpg"
+    },
+    {
+        "english": "purse",
+        "russian": "кошелек",
+        "image": "words/purse.jpg"
+    },
+    {
+        "english": "glasses",
+        "russian": "очки",
+        "image": "words/glasses.jpg"
+    },
+    {
+        "english": "cabin",
+        "russian": "кабина",
+        "image": "words/cabin.jpg"
+    },
+    {
+        "english": "universe",
+        "russian": "вселенная",
+        "image": "words/universe.jpg"
+    },
+    {
+        "english": "towards",
+        "russian": "к",
+        "image": "words/towards.jpg"
+    },
+    {
+        "english": "repeat",
+        "russian": "повторять",
+        "image": "words/repeat.jpg"
+    },
+    {
+        "english": "mirror",
+        "russian": "зеркало",
+        "image": "words/mirror.jpg"
+    },
+    {
+        "english": "wound",
+        "russian": "рана",
+        "image": "words/wound.jpg"
+    },
+    {
+        "english": "tall",
+        "russian": "высокий",
+        "image": "words/tall.jpg"
+    },
+    {
+        "english": "reaction",
+        "russian": "реакция",
+        "image": "words/reaction.jpg"
+    },
+    {
+        "english": "odd",
+        "russian": "странный",
+        "image": "words/odd.jpg"
+    },
+    {
+        "english": "engagement",
+        "russian": "помолвка",
+        "image": "words/engagement.jpg"
+    },
+    {
+        "english": "therapy",
+        "russian": "терапия",
+        "image": "words/therapy.jpg"
+    },
+    {
+        "english": "emotional",
+        "russian": "эмоциональный",
+        "image": "words/emotional.jpg"
+    },
+    {
+        "english": "magazine",
+        "russian": "журнал",
+        "image": "words/magazine.jpg"
+    },
+    {
+        "english": "soup",
+        "russian": "суп",
+        "image": "words/soup.jpg"
+    },
+    {
+        "english": "society",
+        "russian": "общество",
+        "image": "words/society.jpg"
+    },
+    {
+        "english": "sue",
+        "russian": "предъявлять иск",
+        "image": "words/sue.jpg"
+    },
+    {
+        "english": "stake",
+        "russian": "доля",
+        "image": "words/stake.jpg"
+    },
+    {
+        "english": "chef",
+        "russian": "шеф-повар",
+        "image": "words/chef.jpg"
+    },
+    {
+        "english": "awesome",
+        "russian": "потрясающий",
+        "image": "words/awesome.jpg"
+    },
+    {
+        "english": "genius",
+        "russian": "гений",
+        "image": "words/genius.jpg"
+    },
+    {
+        "english": "extremely",
+        "russian": "чрезвычайно",
+        "image": "words/extremely.jpg"
+    },
+    {
+        "english": "entirely",
+        "russian": "полностью",
+        "image": "words/entirely.jpg"
+    },
+    {
+        "english": "nasty",
+        "russian": "неприятный",
+        "image": "words/nasty.jpg"
+    },
+    {
+        "english": "expensive",
+        "russian": "дорогой",
+        "image": "words/expensive.jpg"
+    },
+    {
+        "english": "counting",
+        "russian": "подсчет",
+        "image": "words/counting.jpg"
+    },
+    {
+        "english": "kidnapping",
+        "russian": "похищение",
+        "image": "words/kidnapping.jpg"
+    },
+    {
+        "english": "square",
+        "russian": "площадь",
+        "image": "words/square.jpg"
+    },
+    {
+        "english": "cleaning",
+        "russian": "уборка",
+        "image": "words/cleaning.jpg"
+    },
+    {
+        "english": "shift",
+        "russian": "сдвиг",
+        "image": "words/shift.jpg"
+    },
+    {
+        "english": "plate",
+        "russian": "тарелка",
+        "image": "words/plate.jpg"
+    },
+    {
+        "english": "trapped",
+        "russian": "захваченный",
+        "image": "words/trapped.jpg"
+    },
+    {
+        "english": "male",
+        "russian": "мужчина",
+        "image": "words/male.jpg"
+    },
+    {
+        "english": "tour",
+        "russian": "тур",
+        "image": "words/tour.jpg"
+    },
+    {
+        "english": "charming",
+        "russian": "очаровательный",
+        "image": "words/charming.jpg"
+    },
+    {
+        "english": "attractive",
+        "russian": "привлекательный",
+        "image": "words/attractive.jpg"
+    },
+    {
+        "english": "argue",
+        "russian": "спорить",
+        "image": "words/argue.jpg"
+    },
+    {
+        "english": "Sunday",
+        "russian": "воскресенье",
+        "image": "words/sunday.jpg"
+    },
+    {
+        "english": "whip",
+        "russian": "кнут",
+        "image": "words/whip.jpg"
+    },
+    {
+        "english": "settled",
+        "russian": "установившийся",
+        "image": "words/settled.jpg"
+    },
+    {
+        "english": "package",
+        "russian": "пакет",
+        "image": "words/package.jpg"
+    },
+    {
+        "english": "laid",
+        "russian": "проложенный",
+        "image": "words/laid.jpg"
+    },
+    {
+        "english": "disease",
+        "russian": "болезнь",
+        "image": "words/disease.jpg"
+    },
+    {
+        "english": "bust",
+        "russian": "бюст",
+        "image": "words/bust.jpg"
+    },
+    {
+        "english": "staircase",
+        "russian": "лестница",
+        "image": "words/staircase.jpg"
+    },
+    {
+        "english": "alarm",
+        "russian": "тревога",
+        "image": "words/alarm.jpg"
+    },
+    {
+        "english": "pure",
+        "russian": "чистый",
+        "image": "words/pure.jpg"
+    },
+    {
+        "english": "nail",
+        "russian": "ноготь",
+        "image": "words/nail.jpg"
+    },
+    {
+        "english": "nerve",
+        "russian": "нерв",
+        "image": "words/nerve.jpg"
+    },
+    {
+        "english": "incredibly",
+        "russian": "невероятно",
+        "image": "words/incredibly.jpg"
+    },
+    {
+        "english": "hill",
+        "russian": "холм",
+        "image": "words/hill.jpg"
+    },
+    {
+        "english": "lane",
+        "russian": "переулок",
+        "image": "words/lane.jpg"
+    },
+    {
+        "english": "dirt",
+        "russian": "грязь",
+        "image": "words/dirt.jpg"
+    },
+    {
+        "english": "bond",
+        "russian": "связь",
+        "image": "words/bond.jpg"
+    }
+]
