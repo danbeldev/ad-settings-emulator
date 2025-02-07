@@ -12,13 +12,15 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "ru.herman.project"
+        applicationId "ru.herman.project.admin"
         minSdk 24
         targetSdk 34
-        versionCode 59
-        versionName "4.14"
+        versionCode 60
+        versionName "6.0"
 
         buildConfigField "String", "API_KEY", "\"aP3!fT7&^Qb9^dR5#Gk2@zM1*Lw8&cJ4%Vx0\""
+        buildConfigField "String", "BASE_API_KEY", "\"X8zvY7mP9qT3JfG5sV2cK6wR4bL1N0dA8xMZQpB7T9CnD5JhV3Y2W6rG4LqXKP1\""
+        buildConfigField "String", "ADMIN_API_KEY", "\"A9pL2X3mY7T6QZV8K5JfG4W1N0dRBCqXMPD5JhT9V7cY6wG2K3LQX8zW4Tp1N5R\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -104,6 +106,8 @@ dependencies {
     implementation 'com.scottyab:rootbeer-lib:0.1.1'
 
     implementation 'com.google.code.gson:gson:2.11.0'
+
+    implementation "androidx.paging:paging-compose:1.0.0-alpha17"
 
 }
 

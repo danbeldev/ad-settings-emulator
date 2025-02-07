@@ -26,6 +26,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import ru.herman.project.R
+import ru.herman.project.common.RootUtils.setClipboard
+import ru.herman.project.common.getUUID
+import ru.herman.project.data.database.UserStore
 import ru.herman.project.data.firebase.utils.UtilsDataStore
 import ru.herman.project.data.firebase.utils.model.Utils
 import ru.herman.project.data.firebase.withdrawalRequest.model.WithdrawalRequestStatus
@@ -34,7 +37,8 @@ import ru.herman.project.ui.theme.tintColor
 
 @Composable
 fun AdminScreen(
-    navController: NavController
+    navController: NavController,
+    userStore: UserStore
 ) {
     val context = LocalContext.current
 
@@ -63,6 +67,25 @@ fun AdminScreen(
     )
     LazyColumn {
         item {
+            Button(
+                modifier = Modifier
+                    .padding(horizontal = 15.dp, vertical = 5.dp)
+                    .fillMaxWidth()
+                    .height(60.dp),
+                shape = AbsoluteRoundedCornerShape(15.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = tintColor
+                ),
+                onClick = {
+                    setClipboard(context, context.getUUID())
+                }
+            ) {
+                Text(
+                    text = "DeviceId: ${context.getUUID()}",
+                    color = primaryText
+                )
+            }
+
             Button(
                 modifier = Modifier
                     .padding(horizontal = 15.dp, vertical = 5.dp)

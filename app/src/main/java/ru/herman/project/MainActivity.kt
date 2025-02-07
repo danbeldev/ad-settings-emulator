@@ -42,17 +42,20 @@ import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.ironsource.mediationsdk.IronSource
 import kotlinx.coroutines.delay
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.create
 import ru.herman.project.common.AdIdManager
 import ru.herman.project.common.ConnectivityReceiver
+import ru.herman.project.common.RootUtils.checkAdIdAndBan
 import ru.herman.project.common.RootUtils.vpn
 import ru.herman.project.common.getUUID
 import ru.herman.project.data.ad.cas.CasManager
 import ru.herman.project.data.database.UserStore
 import ru.herman.project.data.firebase.utils.UtilsDataStore
 import ru.herman.project.data.firebase.utils.model.Utils
+import ru.herman.project.data.network.ApiInterceptor
 import ru.herman.project.data.network.main.AppSettingEntityDto
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.ui.screens.AuthScreen
@@ -88,6 +91,11 @@ class MainActivity : ComponentActivity() {
     private val mainApiService = Retrofit.Builder()
         .baseUrl("https://api.matstart.ru")
         .addConverterFactory(GsonConverterFactory.create())
+        .client(
+            OkHttpClient.Builder()
+                .addInterceptor(ApiInterceptor())
+                .build()
+        )
         .build()
         .create<MainApiService>()
 
@@ -120,13 +128,13 @@ class MainActivity : ComponentActivity() {
                     IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
                 )
 
-//                if (checkAdIdAndBan(this@MainActivity, adIdManager)) {
-//                    navController.navigate("block")
-//                }
-                appSetting = mainApiService.getAppSettings().body()
-                if (appSetting != null && BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
-                    navController.navigate("update_app")
+                if (checkAdIdAndBan(this@MainActivity, adIdManager)) {
+                    navController.navigate("block")
                 }
+                appSetting = mainApiService.getAppSettings().body()
+//                if (appSetting != null && BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
+//                    navController.navigate("update_app")
+//                }
                 UtilsDataStore().get(onSuccess = {
                     utils = it
                 })
@@ -164,7 +172,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     NavHost(
                         navController = navController,
-                        startDestination = "AdminScreen" // if (userStore.getAccessToken() == null) "Auth" else "Main"
+                        startDestination =  if (userStore.getAccessToken() == null) "Auth" else "AdminScreen"
                     ) {
                         composable("UsersScreen") {
                             UsersScreen(
@@ -299,7 +307,8 @@ class MainActivity : ComponentActivity() {
 
                         composable("AdminScreen") {
                             AdminScreen(
-                                navController = navController
+                                navController = navController,
+                                userStore = userStore
                             )
                         }
 

@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.AlertDialog
+import androidx.compose.material.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -40,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
@@ -49,6 +51,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.paging.LoadState
+import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.compose.items
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -79,19 +86,19 @@ fun WithdrawalRequestsScreen(
     val scope = rememberCoroutineScope()
     var adminSettings by remember { mutableStateOf<SettingDetailsAdminDto?>(null) }
     var deleteWithdrawalRequest by remember { mutableStateOf<PaymentEntityDto?>(null) }
-    val withdrawalRequests = remember { mutableStateListOf<PaymentEntityDto>() }
     var isLoading by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit, block = {
-        mainApiService.getAllPaymentsAdmin(
-            status = paymentStatus,
-            token = "Bearer ${userStore.getAccessToken()}"
-        ).body()?.let {
-            isLoading = false
-            withdrawalRequests.clear()
-            withdrawalRequests.addAll(it)
-        }
+    val viewModel = remember {
+        ViewModelProvider(
+            ViewModelStore(),
+            PaymentViewModelFactory(mainApiService, userStore, paymentStatus)
+        )[PaymentViewModel::class.java]
+    }
 
+    val withdrawalRequests =  viewModel.paymentsFlow.collectAsLazyPagingItems()
+
+
+    LaunchedEffect(Unit, block = {
         mainApiService.getAdminSettings("Bearer " + userStore.getAccessToken()).body()?.let { settings ->
             adminSettings = settings
         }
@@ -112,11 +119,12 @@ fun WithdrawalRequestsScreen(
                         "Bearer ${userStore.getAccessToken()}"
                     )
                     if (response.isSuccessful) {
-                        if (paymentStatus != status && deleteWithdrawalRequest != null) {
-                            withdrawalRequests.remove(deleteWithdrawalRequest)
-                        }
+//                        if (paymentStatus != status && deleteWithdrawalRequest != null) {
+//                            withdrawalRequests.remove(deleteWithdrawalRequest)
+//                        }
 
                         deleteWithdrawalRequest = null
+                        Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
                     } else {
                         withContext(Dispatchers.Main) {
                             Toast.makeText(
@@ -160,24 +168,8 @@ fun WithdrawalRequestsScreen(
                 }
             }
 
-            if (withdrawalRequests.isEmpty() && !isLoading) {
-                item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = "Заявок нет",
-                            fontWeight = FontWeight.W900,
-                            fontSize = 25.sp,
-                            modifier = Modifier.padding(10.dp)
-                        )
-                    }
-                }
-            }
-
-            items(withdrawalRequests) { item ->
-
+            items(withdrawalRequests, key = { it.id }) { item ->
+                if (item == null) return@items
                 Card(
                     colors = CardDefaults.cardColors(
                         containerColor = primaryBackground
@@ -572,6 +564,28 @@ fun WithdrawalRequestsScreen(
                             Text(text = "Сменить статус", color = primaryText)
                         }
                     }
+                }
+            }
+
+            if (withdrawalRequests.loadState.append is LoadState.Loading) {
+                item {
+                    androidx.compose.material.CircularProgressIndicator(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        color = MaterialTheme.colors.primary
+                    )
+                }
+            }
+
+            if (withdrawalRequests.loadState.refresh is LoadState.Error) {
+                val error = withdrawalRequests.loadState.refresh as LoadState.Error
+                item {
+                    androidx.compose.material.Text(
+                        text = "Ошибка: ${error.error.localizedMessage}",
+                        color = Color.Red,
+                        modifier = Modifier.padding(16.dp)
+                    )
                 }
             }
         }

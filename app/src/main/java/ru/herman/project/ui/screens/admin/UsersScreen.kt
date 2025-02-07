@@ -2,37 +2,16 @@ package ru.herman.project.ui.screens.admin
 
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.Card
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
-import androidx.compose.material.TextButton
-import androidx.compose.material.TextField
-import androidx.compose.material.TextFieldDefaults
-import androidx.compose.material.TopAppBar
+import androidx.compose.material.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,10 +20,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.paging.LoadState
+import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.compose.items
 import kotlinx.coroutines.launch
 import ru.herman.project.data.database.UserStore
-import ru.herman.project.data.firebase.user.UserDataStore
-import ru.herman.project.data.firebase.user.model.User
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.UserAdminEntityDto
 
@@ -54,20 +36,17 @@ fun UsersScreen(
     userStore: UserStore
 ) {
     val context = LocalContext.current
-
     val scope = rememberCoroutineScope()
-
-    val users = remember { mutableStateListOf<UserAdminEntityDto>() }
     var searchQuery by remember { mutableStateOf("") }
 
-    LaunchedEffect(Unit) {
-        users.clear()
-
-        mainApiService.getAllUsers(
-            search = null,
-            token = "Bearer " + userStore.getAccessToken()
-        ).body()?.let { users.addAll(it) }
+    val viewModel = remember {
+        ViewModelProvider(
+            ViewModelStore(),
+            UserViewModelFactory(mainApiService, userStore)
+        )[UserViewModel::class.java]
     }
+
+    val users = viewModel.usersFlow.collectAsLazyPagingItems()
 
     Scaffold(
         topBar = {
@@ -77,36 +56,36 @@ fun UsersScreen(
                     backgroundColor = MaterialTheme.colors.primary,
                     contentColor = Color.White
                 )
-                TextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = { Text("Search users...") },
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(8.dp),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(
-                        imeAction = ImeAction.Search
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onSearch = {
-                            scope.launch {
-                                mainApiService.getAllUsers(
-                                    search = searchQuery.ifEmpty { null },
-                                    token = "Bearer " + userStore.getAccessToken()
-                                ).body()?.let {
-                                    users.clear()
-                                    users.addAll(it)
-                                }
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        placeholder = { Text("Search users...") },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(
+                            onSearch = {
+                                viewModel.updateSearchQuery(searchQuery)
                             }
-                        }
-                    ),
-                    colors = TextFieldDefaults.textFieldColors(
-                        backgroundColor = MaterialTheme.colors.surface,
-                        focusedIndicatorColor = MaterialTheme.colors.primary,
-                        unfocusedIndicatorColor = MaterialTheme.colors.onSurface.copy(alpha = 0.4f)
+                        ),
+                        colors = TextFieldDefaults.textFieldColors(
+                            backgroundColor = MaterialTheme.colors.surface,
+                            focusedIndicatorColor = MaterialTheme.colors.primary,
+                            unfocusedIndicatorColor = MaterialTheme.colors.onSurface.copy(alpha = 0.4f)
+                        )
                     )
-                )
+                    IconButton(onClick = {
+                        viewModel.updateSearchQuery(searchQuery)
+                    }) {
+                        Icon(Icons.Default.Search, contentDescription = "Search")
+                    }
+                }
             }
         }
     ) { paddingValues ->
@@ -118,16 +97,40 @@ fun UsersScreen(
                 .background(MaterialTheme.colors.background)
         ) {
             items(users, key = { it.id }) { user ->
-                UserCard(user = user, updateMaxCountAdInDays = { count ->
-                    scope.launch {
-                        val response = mainApiService.updateDailyAdLimit(count, user.id)
-                        if (response.isSuccessful) {
-                            Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-                        }else {
-                            Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
+                user?.let { user ->
+                    UserCard(user = user, updateMaxCountAdInDays = { count ->
+                        scope.launch {
+                            val response = mainApiService.updateDailyAdLimit(count, user.id)
+                            if (response.isSuccessful) {
+                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
+                            }
                         }
-                    }
-                })
+                    })
+                }
+            }
+
+            if (users.loadState.append is LoadState.Loading) {
+                item {
+                    CircularProgressIndicator(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        color = MaterialTheme.colors.primary
+                    )
+                }
+            }
+
+            if (users.loadState.refresh is LoadState.Error) {
+                val error = users.loadState.refresh as LoadState.Error
+                item {
+                    Text(
+                        text = "Ошибка: ${error.error.localizedMessage}",
+                        color = Color.Red,
+                        modifier = Modifier.padding(16.dp)
+                    )
+                }
             }
         }
     }
@@ -151,7 +154,6 @@ fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit) {
                 .fillMaxWidth()
                 .padding(16.dp)
         ) {
-            // Title and role row
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
@@ -162,16 +164,10 @@ fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit) {
                     style = MaterialTheme.typography.h6,
                     fontWeight = FontWeight.Bold
                 )
-//                Text(
-//                    text = user.role.name,
-//                    style = MaterialTheme.typography.body2,
-//                    color = MaterialTheme.colors.primary
-//                )
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Balance and referral info
             Text(
                 text = "Balance: ${user.balance}",
                 style = MaterialTheme.typography.body1,
@@ -186,7 +182,6 @@ fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit) {
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Balance and referral info
             Text(
                 text = "Текущее кол. рекламы: ${user.dailyAdViewCount}",
                 style = MaterialTheme.typography.body1,
@@ -194,7 +189,7 @@ fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit) {
             )
 
             Text(
-                text = "Макс. кол.  рекламы: ${user.dailyAdLimit}",
+                text = "Макс. кол. рекламы: ${user.dailyAdLimit}",
                 style = MaterialTheme.typography.body2,
                 color = MaterialTheme.colors.onSurface.copy(alpha = 0.6f)
             )
@@ -227,7 +222,6 @@ fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit) {
                 }
             }
 
-            // Footer with actions
             Row(
                 horizontalArrangement = Arrangement.End,
                 modifier = Modifier.fillMaxWidth()
