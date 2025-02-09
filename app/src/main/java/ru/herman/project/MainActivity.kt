@@ -1,10 +1,14 @@
 package ru.herman.project
 
+import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -32,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -49,28 +54,22 @@ import retrofit2.create
 import ru.herman.project.common.AdIdManager
 import ru.herman.project.common.ConnectivityReceiver
 import ru.herman.project.common.RootUtils.checkAdIdAndBan
+import ru.herman.project.common.RootUtils.isMacroDroidRecentlyUsed
 import ru.herman.project.common.RootUtils.vpn
+import ru.herman.project.common.UserStatusManager
 import ru.herman.project.common.getUUID
 import ru.herman.project.data.ad.cas.CasManager
 import ru.herman.project.data.database.UserStore
-import ru.herman.project.data.firebase.utils.UtilsDataStore
-import ru.herman.project.data.firebase.utils.model.Utils
 import ru.herman.project.data.network.ApiInterceptor
 import ru.herman.project.data.network.main.AppSettingEntityDto
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.ui.screens.AuthScreen
-import ru.herman.project.ui.screens.IpBanScreen
-import ru.herman.project.ui.screens.NotificationScreen
-import ru.herman.project.ui.screens.UpdateAppScreen
+import ru.herman.project.ui.screens.ModernAppScreen
+import ru.herman.project.ui.screens.ModernAppScreenState
 import ru.herman.project.ui.screens.admin.AdminScreen
 import ru.herman.project.ui.screens.admin.SettingsScreen
 import ru.herman.project.ui.screens.admin.UsersScreen
 import ru.herman.project.ui.screens.admin.WithdrawalRequestsScreen
-import ru.herman.project.ui.screens.link.CreateLinkScreen
-import ru.herman.project.ui.screens.link.LinksScreen
-import ru.herman.project.ui.screens.question.CreateQuestionScreen
-import ru.herman.project.ui.screens.question.QuestionDetailsScreen
-import ru.herman.project.ui.screens.question.QuestionsScreen
 import ru.herman.project.ui.theme.HermanProjectTheme
 import ru.herman.project.ui.theme.tintColor
 
@@ -103,22 +102,31 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val userStore = UserStore(this)
+
+        ProcessLifecycleOwner.get().lifecycle.addObserver(
+            UserStatusManager(
+                mainApiService,
+                userStore
+            )
+        )
+
         setContent {
             val navController = rememberNavController()
 
             var vpnTime by remember { mutableStateOf(false) }
-            var utils by remember { mutableStateOf<Utils?>(null) }
             var appSetting by remember { mutableStateOf<AppSettingEntityDto?>(null) }
             val adIdManager = remember { AdIdManager(this) }
             val casManager = remember { CasManager(this) }
-            val userStore = remember { UserStore(this) }
+            var currentBlockState by remember { mutableStateOf<ModernAppScreenState?>(null) }
 
             LaunchedEffect(key1 = Unit) {
                 Log.e("getUUID", getUUID())
+
                 connectivityReceiver = ConnectivityReceiver { isConnected ->
                     if (!isConnected) {
                         navController.navigate("NoInternetScreen") {
-                            popUpTo("NoInternetScreen") { inclusive = true } // Clear the back stack
+                            popUpTo("NoInternetScreen") { inclusive = true }
                         }
                     }
                 }
@@ -129,15 +137,14 @@ class MainActivity : ComponentActivity() {
                 )
 
                 if (checkAdIdAndBan(this@MainActivity, adIdManager)) {
-                    navController.navigate("block")
+                    currentBlockState = ModernAppScreenState.BLOCK_ROOT
                 }
                 appSetting = mainApiService.getAppSettings().body()
-//                if (appSetting != null && BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
-//                    navController.navigate("update_app")
-//                }
-                UtilsDataStore().get(onSuccess = {
-                    utils = it
-                })
+                if (appSetting != null) {
+                    if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
+                        navController.navigate("update_app")
+                    }
+                }
             }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -154,15 +161,13 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(key1 = vpnTime) {
                 delay(4000L)
                 if (vpn()) {
-                    navController.navigate("block_vpn")
-                } else {
+                    currentBlockState = ModernAppScreenState.BLOCK_VPN
+                } else if (isMacroDroidRecentlyUsed(this@MainActivity)) {
+                    currentBlockState = ModernAppScreenState.BLOCK_MACRO_DROID
+                }else {
                     vpnTime = !vpnTime
                 }
             }
-
-//            LaunchedEffect(isBlocking, utils) {
-//                if (isBlocking && utils?.enableBlockIp == true) navController.navigate("IpBanScreen")
-//            }
 
             HermanProjectTheme {
                 Surface(
@@ -170,19 +175,19 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         .background(Color(0xFF1B212E))
                 ) {
+                    ModernAppScreen(
+                        state = currentBlockState
+                    )
+
                     NavHost(
                         navController = navController,
-                        startDestination =  if (userStore.getAccessToken() == null) "Auth" else "AdminScreen"
+                        startDestination = if (userStore.getAccessToken() == null) "Auth" else "Main"
                     ) {
                         composable("UsersScreen") {
                             UsersScreen(
                                 mainApiService = mainApiService,
                                 userStore = userStore
                             )
-                        }
-
-                        composable("NotificationScreen") {
-                            NotificationScreen(navController)
                         }
 
                         composable("WithdrawalRequests/{status}") {
@@ -192,11 +197,6 @@ class MainActivity : ComponentActivity() {
                                 userStore = userStore
                             )
                         }
-
-                        composable("IpBanScreen") {
-                            IpBanScreen()
-                        }
-
                         composable("NoInternetScreen") {
                             BackHandler {}
 
@@ -207,49 +207,6 @@ class MainActivity : ComponentActivity() {
                             ) {
                                 Text(
                                     text = "Для работы приложения требуется интернет соединение.",
-                                    fontWeight = FontWeight.W900,
-                                    fontSize = 20.sp,
-                                    textAlign = TextAlign.Center
-                                )
-                            }
-                        }
-
-                        composable("update_app") {
-                            utils?.let { utils ->
-                                UpdateAppScreen(
-                                    utils = utils
-                                )
-                            }
-                        }
-
-                        composable("block_vpn") {
-
-                            BackHandler {}
-
-                            Column(
-                                modifier = Modifier.fillMaxSize(),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Text(
-                                    text = "Запрещается использовать VPN.",
-                                    fontWeight = FontWeight.W900,
-                                    fontSize = 20.sp,
-                                    textAlign = TextAlign.Center
-                                )
-                            }
-                        }
-
-                        composable("block") {
-                            BackHandler {}
-
-                            Column(
-                                modifier = Modifier.fillMaxSize(),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Text(
-                                    text = "Вы забанены на 12 часов.\n\n${adIdManager.getTimeUntilBanEnds()}",
                                     fontWeight = FontWeight.W900,
                                     fontSize = 20.sp,
                                     textAlign = TextAlign.Center
@@ -293,22 +250,9 @@ class MainActivity : ComponentActivity() {
                             }
                         }
 
-                        composable("QuestionsScreen") {
-                            QuestionsScreen(navController, false)
-                        }
-
-                        composable("AdminQuestionsScreen") {
-                            QuestionsScreen(navController, true)
-                        }
-
-                        composable("CreateQuestionScreen") {
-                            CreateQuestionScreen(navController)
-                        }
-
                         composable("AdminScreen") {
                             AdminScreen(
-                                navController = navController,
-                                userStore = userStore
+                                navController = navController
                             )
                         }
 
@@ -327,28 +271,6 @@ class MainActivity : ComponentActivity() {
                                 type = enumValueOf(it.arguments?.getString("type")!!)
                             )
                         }
-
-                        composable(
-                            route = "QuestionDetailsScreen/{id}",
-                            arguments = listOf(
-                                navArgument("id") {
-                                    type = NavType.StringType
-                                }
-                            )
-                        ) {
-                            QuestionDetailsScreen(
-                                id = it.arguments!!.getString("id")!!,
-                                navController = navController
-                            )
-                        }
-
-                        composable("LinksScreen") {
-                            LinksScreen(navController)
-                        }
-
-                        composable("CreateLinkScreen") {
-                            CreateLinkScreen(navController)
-                        }
                     }
                 }
             }
@@ -358,22 +280,6 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         IronSource.onResume(this)
-
-//        val deviceId = getUUID()
-
-//        getPublicIP {
-//            if (it != null) {
-//                UserDataStore.checkUserPublicIp(it, deviceId) { result ->
-//                    if (result) {
-//                        UserDataStore.updateIsOnline(true, it, deviceId) {
-//                            ipDelete = true
-//                        }
-//                    } else {
-//                        isBlocking = true
-//                    }
-//                }
-//            }
-//        }
     }
 
     override fun onPause() {
@@ -383,7 +289,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        unregisterReceiver(connectivityReceiver) // Unregister the receiver
+        unregisterReceiver(connectivityReceiver)
     }
 
 }

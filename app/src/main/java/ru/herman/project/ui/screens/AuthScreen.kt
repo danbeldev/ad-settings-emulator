@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,12 +31,10 @@ import com.android.installreferrer.api.InstallReferrerClient
 import com.android.installreferrer.api.InstallReferrerStateListener
 import com.android.installreferrer.api.ReferrerDetails
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import ru.herman.project.R
 import ru.herman.project.common.getUUID
 import ru.herman.project.data.database.UserStore
-import ru.herman.project.data.firebase.referral_link.ReferralLinkDataStore
-import ru.herman.project.data.firebase.user.model.User
-import ru.herman.project.data.firebase.utils.model.Utils
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.ui.theme.tintColor
 
@@ -43,7 +42,7 @@ import ru.herman.project.ui.theme.tintColor
 fun AuthScreen(
     navController: NavController,
     mainApiService: MainApiService,
-    userStore: UserStore
+    userStore: UserStore,
 ) {
     val context = LocalContext.current
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
@@ -52,43 +51,27 @@ fun AuthScreen(
     var isError by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf("") }
 
+    val scope = rememberCoroutineScope()
+
     LaunchedEffect(key1 = Unit, block = {
         delay(2000L)
         val uuid = context.getUUID()
-        val response = mainApiService.authenticate(uuid)
-        if (response.isSuccessful) {
-            userStore.saveAccessToken(response.body()!!.accessToken)
-            navController.navigate("Main")
-        }else {
-            errorMessage = response.code().toString() + "-" + response.errorBody().toString()
-            isError = true
-        }
-
-//        authDataStore.registration(
-//            email = "$uuid@yandex.ru",
-//            password = uuid,
-//            onSuccess = {
-//                UserDataStore().getSingle { user ->
-//                    getInstallReferrer(context, user, utils, ReferralLinkDataStore()) {
-//                        navController.navigate("Main")
-//                    }
-//                }
-//            },
-//            onError = { it ->
-//                errorMessage = "registration: $it"
-//                authDataStore.signIn(
-//                    email = "$uuid@yandex.ru",
-//                    password = uuid,
-//                    onSuccess = {
-//                        navController.navigate("Main")
-//                    },
-//                    onError = {
-//                        errorMessage = "auth: $it"
-//                        isError = true
-//                    }
-//                )
-//            }
-//        )
+        getInstallReferrer(
+            context = context,
+            onFinished = { ref ->
+                scope.launch {
+                    val response = mainApiService.authenticate(uuid, ref)
+                    if (response.isSuccessful) {
+                        userStore.saveAccessToken(response.body()!!.accessToken)
+                        navController.navigate("Main")
+                    } else {
+                        errorMessage =
+                            response.code().toString() + "-" + response.errorBody().toString()
+                        isError = true
+                    }
+                }
+            }
+        )
     })
 
     Image(
@@ -124,10 +107,7 @@ fun AuthScreen(
 
 private fun getInstallReferrer(
     context: Context,
-    user: User,
-    utils: Utils,
-    referralLinkDataStore: ReferralLinkDataStore,
-    onFinished: () -> Unit
+    onFinished: (String?) -> Unit,
 ) {
     val referrerClient = InstallReferrerClient.newBuilder(context).build()
     referrerClient.startConnection(object : InstallReferrerStateListener {
@@ -135,43 +115,25 @@ private fun getInstallReferrer(
             when (responseCode) {
                 InstallReferrerClient.InstallReferrerResponse.OK -> {
                     val response: ReferrerDetails = referrerClient.installReferrer
-                    val referrer = response.installReferrer
+                    val referrer = response.installReferrer.trim()
 
                     Toast.makeText(context, referrer, Toast.LENGTH_SHORT).show()
 
-                    if (referrer == user.referralLink) {
-                        Toast.makeText(context, "You cannot use your referral", Toast.LENGTH_SHORT)
-                            .show()
-                        onFinished()
-                        return
-                    }
-
-                    referralLinkDataStore.get(referrer.trim(),
-                        onSuccess = {
-                            referralLinkDataStore.referralReward(utils.referralReward) {
-                                onFinished()
-                            }
-                        },
-                        onFailed = {
-                            Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
-                            onFinished()
-                        }
-                    )
+                    onFinished(referrer.ifEmpty { null })
                 }
 
                 InstallReferrerClient.InstallReferrerResponse.FEATURE_NOT_SUPPORTED -> {
-                    Toast.makeText(context, "not supported", Toast.LENGTH_SHORT).show()
+                    onFinished(null)
                 }
 
                 InstallReferrerClient.InstallReferrerResponse.SERVICE_UNAVAILABLE -> {
-                    Toast.makeText(context, "unavailable", Toast.LENGTH_SHORT).show()
+                    onFinished(null)
                 }
             }
         }
 
         override fun onInstallReferrerServiceDisconnected() {
-            Toast.makeText(context, "Referrer Service Disconnected", Toast.LENGTH_SHORT).show()
-            // Соединение потеряно, попробуйте повторно подключиться
+            onFinished(null)
         }
     })
 }

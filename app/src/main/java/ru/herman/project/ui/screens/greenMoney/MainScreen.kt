@@ -3,9 +3,6 @@ package ru.herman.project.ui.screens.greenMoney
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.CountDownTimer
-import android.util.Log
-import android.view.View
-import android.widget.Button
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -66,25 +63,27 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.joda.time.LocalDateTime
 import org.joda.time.format.ISODateTimeFormat
 import ru.herman.project.R
+import ru.herman.project.common.RootUtils
+import ru.herman.project.common.RootUtils.getCountApp
+import ru.herman.project.common.RootUtils.hasUsageAccessPermission
 import ru.herman.project.common.openBrowser
 import ru.herman.project.data.Ad
 import ru.herman.project.data.ad.cas.CasManager
 import ru.herman.project.data.database.UserStore
-import ru.herman.project.data.firebase.withdrawalRequest.WithdrawalRequestDataStore
 import ru.herman.project.data.network.main.AppSettingEntityDto
 import ru.herman.project.data.network.main.MainApiService
-import ru.herman.project.data.network.main.PaymentEntityDto
-import ru.herman.project.data.network.main.PaymentShortEntityDto
 import ru.herman.project.data.network.main.PaymentType
 import ru.herman.project.data.network.main.UserEntityDto
 import ru.herman.project.data.network.main.WatchAdType
 import ru.herman.project.ui.screens.view.OnLifecycleEvent
+import ru.herman.project.ui.screens.view.OnlineUsersCard
+import ru.herman.project.ui.screens.view.UsageAccessPermissionDialog
 import ru.herman.project.ui.theme.primaryText
 import ru.herman.project.ui.theme.tintColor
 
@@ -111,7 +110,7 @@ fun MainScreen(
     appSetting: AppSettingEntityDto,
     mainApiService: MainApiService,
     casManager: CasManager,
-    userStore: UserStore
+    userStore: UserStore,
 ) {
     val context = LocalContext.current
 
@@ -131,8 +130,6 @@ fun MainScreen(
 
     var selectedItem by remember { mutableStateOf<BottomNavItem>(BottomNavItem.Home) }
 
-    var withdrawalRequests by remember { mutableStateOf(emptyList<PaymentShortEntityDto>()) }
-
     var user by remember { mutableStateOf<UserEntityDto?>(null) }
     var balance by remember { mutableDoubleStateOf(user?.balance ?: 0.0) }
     var adCaptchaCount by remember { mutableIntStateOf(user?.adCaptchaCount ?: 0) }
@@ -144,6 +141,9 @@ fun MainScreen(
     var returnedToDate by remember { mutableStateOf<LocalDateTime?>(null) }
 
     var rewardTimerSeconds by remember { mutableIntStateOf(0) }
+
+    var countIsOnline by remember { mutableLongStateOf(1) }
+    var countDownloadApps by remember { mutableIntStateOf(0) }
 
     val rewardTimer = remember {
         object : CountDownTimer(appSetting.timerMs, 1000) {
@@ -161,33 +161,15 @@ fun MainScreen(
     var enableCaptchaDialog by remember { mutableStateOf(false) }
     var enableCaptcha by remember { mutableStateOf(appSetting.isCaptchaEnabled) }
 
-    var isReward by remember { mutableStateOf(false) }
-    val rewardTimerBtNext = remember {
-        object : CountDownTimer(80000, 80000) {
-            override fun onTick(millisUntilFinished: Long) = Unit
-            override fun onFinish() {
-                scope.launch {
-                    if (!isReward) {
-                        isReward = true
-                        mainApiService.watchAd(
-                            WatchAdType.AD_BY_NEXT_CLICK_CHANCES,
-                            null,
-                            null,
-                            "Bearer " + userStore.getAccessToken()
-                        ).body()?.let { balance = it }
-                    }
-                }
-            }
-        }
-    }
+    var usageAccessPermissionDialog by remember { mutableStateOf(false) }
 
     val ad = remember {
         Ad(context, casManager, onReward = {
             scope.launch {
                 mainApiService.incrementAdCaptchaCount("Bearer " + userStore.getAccessToken())
                     .body()?.let {
-                    adCaptchaCount = it
-                }
+                        adCaptchaCount = it
+                    }
                 if (event != Lifecycle.Event.ON_RESUME) return@launch
 
                 val formatter = ISODateTimeFormat.dateTime()
@@ -200,6 +182,7 @@ fun MainScreen(
                     WatchAdType.DEFAULT,
                     adClickedDateStr,
                     returnedToDateStr,
+                    countDownloadApps < context.getCountApp(),
                     "Bearer " + userStore.getAccessToken()
                 )
                 balance = response.body() ?: 0.0
@@ -217,32 +200,6 @@ fun MainScreen(
         })
     }
 
-    val btNextAd = remember {
-        Ad(context, casManager, onReward = {
-            scope.launch {
-                if (isReward) return@launch
-                isReward = true
-                if (event != Lifecycle.Event.ON_RESUME) return@launch
-                rewardTimerBtNext.cancel()
-                mainApiService.watchAd(
-                    WatchAdType.AT_BT_NEXT_CHANCES,
-                    null,
-                    null,
-                    "Bearer " + userStore.getAccessToken()
-                ).body()?.let { balance = it }
-                adClickedDate = null
-                returnedToDate = null
-            }
-        }, onClicked = {
-            adClickedDate = LocalDateTime.now()
-        }, shown = {
-            rewardTimerBtNext.start()
-        }, closed = {
-            isReward = true
-            rewardTimerBtNext.cancel()
-        })
-    }
-
     LaunchedEffect(Unit) {
         rewardTimerSeconds = (appSetting.timerMs / 1000L).toInt()
         rewardTimer.start()
@@ -255,8 +212,16 @@ fun MainScreen(
             lastAdCountResetDay = it.lastAdCountResetDay
         }
 
-        mainApiService.getAllPayments(token = "Bearer ${userStore.getAccessToken()}").body()?.let {
-            withdrawalRequests = it
+        mainApiService.getCountIsOnline(token = "Bearer ${userStore.getAccessToken()}").body()?.let {
+            countIsOnline = 1 + it
+        }
+
+        while (true) {
+            delay(300000)
+
+            mainApiService.getCountIsOnline(token = "Bearer ${userStore.getAccessToken()}").body()?.let {
+                countIsOnline = 1 + it
+            }
         }
     }
 
@@ -265,15 +230,6 @@ fun MainScreen(
         if (event == Lifecycle.Event.ON_START && adClickedDate != null) {
             returnedToDate = LocalDateTime.now()
         }
-//        else if (event == Lifecycle.Event.ON_START && openLink != null && startDateOpenLink != null) {
-//            if (user != null && (Period(startDateOpenLink, LocalDateTime.now())).seconds >= 40) {
-//                linkDataStore.completed(openLink!!.id, user!!.balance + openLink!!.reward) {
-//                    links.remove(openLink)
-//                    openLink = null
-//                    startDateOpenLink = null
-//                }
-//            }
-//        }
     }
 
     Image(
@@ -295,7 +251,7 @@ fun MainScreen(
         var answer by remember { mutableStateOf("") }
 
         LaunchedEffect(Unit) {
-            repeat(8) {
+            repeat(5) {
                 numberOne += ('А'..'Я').random()
             }
         }
@@ -350,7 +306,7 @@ fun MainScreen(
                             }
                         } else {
                             numberOne = ""
-                            repeat(8) {
+                            repeat(5) {
                                 numberOne += ('А'..'Я').random()
                             }
                         }
@@ -358,6 +314,14 @@ fun MainScreen(
                 }) {
                     Text("Продолжить", color = Color.White)
                 }
+            }
+        )
+    }
+
+    if (usageAccessPermissionDialog) {
+        UsageAccessPermissionDialog(
+            onDismiss = {
+                usageAccessPermissionDialog = false
             }
         )
     }
@@ -370,67 +334,6 @@ fun MainScreen(
 
         Column {
             Spacer(modifier = Modifier.height(20.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceAround
-            ) {
-//                AndroidView(
-//                    modifier = Modifier.padding(5.dp),
-//                    factory = {
-//                        View.inflate(it, R.layout.button_link, null)
-//                    },
-//                    update = {
-//                        it.findViewById<Button>(R.id.button_link_xfltyin).setOnClickListener {
-//                            links.randomOrNull()?.let { link ->
-//                                openLink = link
-//                                startDateOpenLink = LocalDateTime.now()
-//                                context.openBrowser(link.url)
-//                            }
-//                        }
-//                    }
-//                )
-
-                AndroidView(
-                    modifier = Modifier.padding(5.dp),
-                    factory = {
-                        View.inflate(it, R.layout.button_next_ad, null)
-                    },
-                    update = {
-                        it.findViewById<Button>(R.id.bt_n_ad_vad_312_xfltyin).setOnClickListener {
-                            adClickedDate = null
-                            returnedToDate = null
-                            isReward = false
-
-                            user?.let { user ->
-                                btNextAd.show(
-                                    user,
-                                    dailyAdViewCount,
-                                    lastAdCountResetDay,
-                                    onFailedLimitOfDays = {
-                                        Toast.makeText(
-                                            context,
-                                            "Реклама недоступна",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                    },
-                                    onUpdateDailyAdViewCount = {
-                                        scope.launch {
-                                            val response = mainApiService.updateDailyAdViewCount(
-                                                it,
-                                                "Bearer ${userStore.getAccessToken()}"
-                                            )
-                                            if (response.isSuccessful) {
-                                                dailyAdViewCount = it
-                                                lastAdCountResetDay = LocalDateTime.now().dayOfYear
-                                            }
-                                        }
-                                    })
-                            }
-                        }
-                    }
-                )
-            }
 
             when (selectedItem) {
                 BottomNavItem.Conclusion -> MainTopBar(
@@ -454,22 +357,33 @@ fun MainScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(bottom = 16.dp)
                     ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.telegram),
-                            contentDescription = null,
-                            tint = Color.Unspecified,
-                            modifier = Modifier
-                                .size(42.dp)
-                                .shadow(elevation = 12.dp)
-                                .clickable { context.openBrowser(appSetting.appInfo.telegramChannel) }
+                        OnlineUsersCard(
+                            countIsOnline = countIsOnline
                         )
 
-                        Spacer(modifier = Modifier.width(14.dp))
-                        Text(
-                            text = "Наш телеграм",
-                            color = Color.White,
-                            style = MaterialTheme.typography.body1
-                        )
+                        Spacer(modifier = Modifier.width(15.dp))
+
+                        appSetting.withdrawalLimits.minByOrNull { it.minWithdrawalAmount }?.let {
+                            if (user != null && balance >= it.minWithdrawalAmount) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.telegram),
+                                    contentDescription = null,
+                                    tint = Color.Unspecified,
+                                    modifier = Modifier
+                                        .size(42.dp)
+                                        .shadow(elevation = 12.dp)
+                                        .clickable { context.openBrowser(appSetting.appInfo.telegramChannel) }
+                                )
+
+                                Spacer(modifier = Modifier.width(14.dp))
+
+                                Text(
+                                    text = "Наш телеграм",
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.body1
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -510,7 +424,10 @@ fun MainScreen(
                 }
 
                 BottomNavItem.History -> {
-                    HistoryScreen(items = withdrawalRequests)
+                    HistoryScreen(
+                        mainApiService = mainApiService,
+                        userStore = userStore
+                    )
                 }
 
                 BottomNavItem.RefLink -> {
@@ -533,6 +450,13 @@ fun MainScreen(
                         playMode = playMode,
                         timerSeconds = rewardTimerSeconds,
                         onChangePlayMode = {
+                            if (!hasUsageAccessPermission(context)) {
+                                usageAccessPermissionDialog = true
+                                return@AdCard
+                            }
+
+                            countDownloadApps = context.getCountApp()
+
                             if (!appSetting.isCaptchaEnabled && playMode) {
                                 user?.let { user ->
                                     ad.show(
@@ -566,26 +490,31 @@ fun MainScreen(
                                     enableCaptchaDialog = true
                                 } else {
                                     user?.let { user ->
-                                        ad.show(user, dailyAdViewCount, lastAdCountResetDay, onFailedLimitOfDays = {
-                                            Toast.makeText(
-                                                context,
-                                                "Реклама недоступна",
-                                                Toast.LENGTH_SHORT
-                                            ).show()
-                                        }, onUpdateDailyAdViewCount = {
-                                            scope.launch {
-                                                val response =
-                                                    mainApiService.updateDailyAdViewCount(
-                                                        it,
-                                                        "Bearer ${userStore.getAccessToken()}"
-                                                    )
-                                                if (response.isSuccessful) {
-                                                    dailyAdViewCount = it
-                                                    lastAdCountResetDay =
-                                                        LocalDateTime.now().dayOfYear
+                                        ad.show(
+                                            user,
+                                            dailyAdViewCount,
+                                            lastAdCountResetDay,
+                                            onFailedLimitOfDays = {
+                                                Toast.makeText(
+                                                    context,
+                                                    "Реклама недоступна",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                            },
+                                            onUpdateDailyAdViewCount = {
+                                                scope.launch {
+                                                    val response =
+                                                        mainApiService.updateDailyAdViewCount(
+                                                            it,
+                                                            "Bearer ${userStore.getAccessToken()}"
+                                                        )
+                                                    if (response.isSuccessful) {
+                                                        dailyAdViewCount = it
+                                                        lastAdCountResetDay =
+                                                            LocalDateTime.now().dayOfYear
+                                                    }
                                                 }
-                                            }
-                                        })
+                                            })
                                     }
                                 }
                             }
@@ -604,6 +533,13 @@ fun MainScreen(
             tonalElevation = 8.dp
         ) {
             items.forEach { item ->
+                if (item is BottomNavItem.Conclusion) {
+                    appSetting.withdrawalLimits.minByOrNull { it.minWithdrawalAmount }?.let {
+                        if (user == null || balance < it.minWithdrawalAmount) {
+                            return@forEach
+                        }
+                    }
+                }
                 if (!item.hide) {
                     NavigationBarItem(
                         selected = selectedItem == item,

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.AlertDialog
@@ -34,7 +33,6 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -61,8 +59,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.herman.project.R
 import ru.herman.project.common.RootUtils.setClipboard
+import ru.herman.project.common.openBrowser
 import ru.herman.project.data.database.UserStore
-import ru.herman.project.data.firebase.utils.model.Utils
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentEntityDto
 import ru.herman.project.data.network.main.PaymentStatus
@@ -376,19 +374,19 @@ fun WithdrawalRequestsScreen(
                             )
                         }
 
-//                        item.publicIp?.let { publicIp ->
-//                            Text(
-//                                text = "Public IP : $publicIp",
-//                                color = primaryText,
-//                                modifier = Modifier
-//                                    .padding(5.dp)
-//                                    .pointerInput(Unit) {
-//                                        detectTapGestures(onLongPress = {
-//                                            setClipboard(context, publicIp)
-//                                        })
-//                                    }
-//                            )
-//                        }
+                        item.publicIpAddress?.let { publicIp ->
+                            Text(
+                                text = "Public IP : $publicIp",
+                                color = primaryText,
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .pointerInput(Unit) {
+                                        detectTapGestures(onLongPress = {
+                                            setClipboard(context, publicIp)
+                                        })
+                                    }
+                            )
+                        }
 
                         item.deviceModel?.let { deviceName ->
                             Text(
@@ -536,19 +534,19 @@ fun WithdrawalRequestsScreen(
                             )
                         }
 
-//                        Button(
-//                            modifier = Modifier
-//                                .fillMaxWidth()
-//                                .padding(5.dp),
-//                            onClick = {
-//                                context.openBrowser("https://check-host.net/ip-info?host=${item.publicIp}&csrf_token=c977db0197da60c48b22006acf5eb889545dac33")
-//                            },
-//                            colors = ButtonDefaults.buttonColors(
-//                                containerColor = tintColor
-//                            )
-//                        ) {
-//                            Text(text = "Подробная информация", color = primaryText)
-//                        }
+                        Button(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(5.dp),
+                            onClick = {
+                                context.openBrowser("https://check-host.net/ip-info?host=${item.publicIpAddress}&csrf_token=c977db0197da60c48b22006acf5eb889545dac33")
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = tintColor
+                            )
+                        ) {
+                            Text(text = "Подробная информация", color = primaryText)
+                        }
 
                         Button(
                             modifier = Modifier

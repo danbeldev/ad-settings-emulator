@@ -100,7 +100,16 @@ fun UsersScreen(
                 user?.let { user ->
                     UserCard(user = user, updateMaxCountAdInDays = { count ->
                         scope.launch {
-                            val response = mainApiService.updateDailyAdLimit(count, user.id)
+                            val response = mainApiService.updateDailyAdLimit(count, user.id, "Bearer " + userStore.getAccessToken())
+                            if (response.isSuccessful) {
+                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }, updateAdminStatus = {
+                        scope.launch {
+                            val response = mainApiService.updateUserIsAdmin(it, user.id, "Bearer " + userStore.getAccessToken())
                             if (response.isSuccessful) {
                                 Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
                             } else {
@@ -137,9 +146,10 @@ fun UsersScreen(
 }
 
 @Composable
-fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit) {
+fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit, updateAdminStatus: (Boolean) -> Unit) {
     var enableModeEditMaxCountAdInDays by remember { mutableStateOf(false) }
     var maxCountAdInDays by remember(user) { mutableStateOf(user.dailyAdLimit.toString()) }
+    var isAdmin by remember(user) { mutableStateOf(user.isAdmin) }
 
     Card(
         shape = RoundedCornerShape(16.dp),
@@ -231,6 +241,34 @@ fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit) {
                 }) {
                     Text("Изменить кол. рекламы", color = MaterialTheme.colors.primary)
                 }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Добавляем информацию о статусе администратора
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = if (isAdmin) "Пользователь - Админ" else "Пользователь - Не Админ",
+                    style = MaterialTheme.typography.body1,
+                    color = MaterialTheme.colors.onSurface.copy(alpha = 0.7f)
+                )
+
+                // Кнопка для изменения статуса администратора
+                Switch(
+                    checked = isAdmin,
+                    onCheckedChange = { newStatus ->
+                        isAdmin = newStatus
+                        updateAdminStatus(newStatus)
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = MaterialTheme.colors.primary,
+                        uncheckedThumbColor = Color.Gray
+                    )
+                )
             }
         }
     }

@@ -1,10 +1,10 @@
 package ru.herman.project
 
 import android.app.Application
-import android.content.ComponentCallbacks2
-import ru.herman.project.common.RootUtils.getPublicIP
-import ru.herman.project.common.getUUID
-import ru.herman.project.data.firebase.user.UserDataStore
+import com.cleversolutions.ads.AdType
+import com.cleversolutions.ads.ConsentFlow
+import com.cleversolutions.ads.MediationManager
+import com.cleversolutions.ads.android.CAS
 
 /**
  * MyTarget
@@ -16,14 +16,37 @@ import ru.herman.project.data.firebase.user.UserDataStore
 
 class App : Application() {
 
-    override fun onTrimMemory(level: Int) {
-        super.onTrimMemory(level)
-//        if (level == ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN && ipDelete) {
-//            val deviceId = getUUID()
-//            getPublicIP {
-//                if (it != null)
-//                    UserDataStore.updateIsOnline(false, it, deviceId)
-//            }
-//        }
+    companion object {
+        const val CAS_ID = "demo"
+
+        lateinit var adManager: MediationManager
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        adManager = getAdManager()
+    }
+
+    private fun getAdManager(): MediationManager {
+        return CAS.buildManager() // Set your CAS ID
+            .withCasId(CAS_ID)
+            .withCasId(BuildConfig.APPLICATION_ID)
+//            .withCompletionListener { config: InitialConfiguration ->
+//                val initErrorOrNull = config.error
+//                val userCountryISO2OrNull = config.countryCode
+//                val protectionApplied = config.isConsentRequired
+//                val manager = config.manager
+//            } // List Ad formats used in app
+            .withAdTypes(
+                AdType.Banner,
+                AdType.Interstitial,
+                AdType.Rewarded,
+                AdType.AppOpen
+            ) // Use Test ads or live ads
+            .withTestAdMode(false)
+            .withConsentFlow(
+                ConsentFlow(isEnabled = true)
+            )
+            .build(this)
     }
 }

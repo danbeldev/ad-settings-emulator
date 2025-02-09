@@ -31,7 +31,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ru.herman.project.data.firebase.withdrawalRequest.model.WithdrawalRequestType
 import ru.herman.project.data.network.main.PaymentType
 import ru.herman.project.ui.theme.tintColor
 

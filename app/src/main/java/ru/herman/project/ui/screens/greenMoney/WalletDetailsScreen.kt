@@ -35,8 +35,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import ru.herman.project.common.RootUtils
+import ru.herman.project.data.ad.cas.BannerCas
 import ru.herman.project.data.database.UserStore
-import ru.herman.project.data.firebase.withdrawalRequest.WithdrawalRequestDataStore
 import ru.herman.project.data.network.main.CreatePaymentParams
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentType
@@ -62,7 +62,6 @@ fun WalletDetailsScreen(
     var isBanned by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(false) }
 //    val requestManager = remember { RequestManager(utils.maxSumDayRequest) }
-    val withdrawalRequestDataStore = remember { WithdrawalRequestDataStore() }
 
     var number by remember { mutableStateOf("") }
     var details by remember { mutableStateOf("") }
@@ -234,6 +233,10 @@ fun WalletDetailsScreen(
         }
 
         item {
+            BannerCas(
+                modifier = Modifier.fillMaxWidth().height(80.dp)
+            )
+
             Spacer(Modifier.height(80.dp))
         }
     }

@@ -2,7 +2,6 @@ package ru.herman.project.ui.screens.admin
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -42,9 +41,6 @@ import androidx.navigation.NavController
 import kotlinx.coroutines.launch
 import ru.herman.project.R
 import ru.herman.project.data.database.UserStore
-import ru.herman.project.data.firebase.utils.UtilsDataStore
-import ru.herman.project.data.firebase.utils.model.ChanceItem
-import ru.herman.project.data.firebase.utils.model.Utils
 import ru.herman.project.data.network.main.AdChanceEntityDto
 import ru.herman.project.data.network.main.AdChanceEventType
 import ru.herman.project.data.network.main.AdChanceEventType.*

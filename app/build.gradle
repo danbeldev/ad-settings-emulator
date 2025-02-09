@@ -12,15 +12,15 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "ru.herman.project.admin"
+        applicationId "ru.herman.project"
         minSdk 24
         targetSdk 34
-        versionCode 60
-        versionName "6.0"
+        versionCode 61
+        versionName "6.1"
 
         buildConfigField "String", "API_KEY", "\"aP3!fT7&^Qb9^dR5#Gk2@zM1*Lw8&cJ4%Vx0\""
         buildConfigField "String", "BASE_API_KEY", "\"X8zvY7mP9qT3JfG5sV2cK6wR4bL1N0dA8xMZQpB7T9CnD5JhV3Y2W6rG4LqXKP1\""
-        buildConfigField "String", "ADMIN_API_KEY", "\"A9pL2X3mY7T6QZV8K5JfG4W1N0dRBCqXMPD5JhT9V7cY6wG2K3LQX8zW4Tp1N5R\""
+        buildConfigField "String", "ADMIN_API_KEY", "\"\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -69,8 +69,6 @@ dependencies {
     implementation libs.androidx.ui.tooling.preview
     implementation libs.androidx.material3
     implementation libs.firebase.crashlytics
-    implementation libs.firebase.auth
-    implementation libs.firebase.database
     implementation libs.androidx.appcompat
     implementation libs.androidx.foundation.layout.android
     implementation libs.firebase.messaging

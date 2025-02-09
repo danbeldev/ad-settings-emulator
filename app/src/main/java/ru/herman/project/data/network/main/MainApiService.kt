@@ -2,7 +2,6 @@ package ru.herman.project.data.network.main
 
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.graphics.Color
-import com.vungle.ads.internal.omsdk.Res
 import retrofit2.Response
 import retrofit2.http.*
 import ru.herman.project.R
@@ -10,11 +9,23 @@ import ru.herman.project.ui.screens.greenMoney.Field
 
 interface MainApiService {
 
+    @GET("/main/users/count-is-online")
+    suspend fun getCountIsOnline(
+        @Header("Authorization") token: String
+    ): Response<Long>
+
+    @POST("/main/users/update-is-online")
+    suspend fun updateStatus(
+        @Query("isOnline") isOnline: Boolean,
+        @Header("Authorization") token: String
+    )
+
     @POST("/main/users/watch-ad")
     suspend fun watchAd(
         @Query("type") type: WatchAdType,
         @Query("adClickedDate") adClickedDate: String?,
         @Query("returnedToDate") returnedToDate: String?,
+        @Query("changedCountApp") changedCountApp: Boolean = false,
         @Header("Authorization") token: String
     ): Response<Double>
 
@@ -26,13 +37,14 @@ interface MainApiService {
 
     @POST("/main/users/auth")
     suspend fun authenticate(
-        @Query("deviceId") deviceId: String
+        @Query("deviceId") deviceId: String,
+        @Query("refCode") refCode: String?
     ): Response<JwtResponseDto>
 
     @GET("/main/payment")
     suspend fun getAllPayments(
         @Query("offset") offset: Int? = 0,
-        @Query("limit") limit: Int? = 20,
+        @Query("limit") limit: Int? = 100,
         @Header("Authorization") token: String
     ): Response<List<PaymentShortEntityDto>>
 
@@ -77,6 +89,14 @@ interface MainApiService {
     suspend fun updateDailyAdLimit(
         @Query("limit") limit: Long,
         @Query("userId") userId: Int,
+        @Header("Authorization") token: String
+    ): Response<Unit?>
+
+    @POST("/main/users/update-is-admin")
+    suspend fun updateUserIsAdmin(
+        @Query("isAdmin") isAdmin: Boolean,
+        @Query("userId") userId: Int,
+        @Header("Authorization") token: String
     ): Response<Unit?>
 
     @POST("/main/payment/{id}/update-status")
@@ -179,6 +199,7 @@ data class PaymentEntityDto(
     val isDeviceRooted: Boolean,
     val ipv4Address: String,
     val ipv6Address: String,
+    val publicIpAddress: String,
     val isFraudSuspected: Boolean,
     val transactionNumber: String,
     val paymentDetails: String,
@@ -208,7 +229,8 @@ data class UserAdminEntityDto(
     val deviceId: String,
     val balance: Double,
     val dailyAdLimit: Long,
-    val dailyAdViewCount: Long
+    val dailyAdViewCount: Long,
+    val isAdmin: Boolean
 )
 
 data class SettingDetailsAdminDto(

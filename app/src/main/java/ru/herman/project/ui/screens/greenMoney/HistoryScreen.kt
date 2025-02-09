@@ -1,20 +1,26 @@
 package ru.herman.project.ui.screens.greenMoney
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Button
 import androidx.compose.material.Card
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
+import androidx.compose.runtime.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -25,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.joda.time.DateTime
 import org.joda.time.format.DateTimeFormat
+import ru.herman.project.data.database.UserStore
+import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentShortEntityDto
 import ru.herman.project.data.network.main.PaymentStatus
 
@@ -32,20 +40,63 @@ val outputFormatter = DateTimeFormat.forPattern("dd-MM-yyyy HH:mm")
 
 @Composable
 fun HistoryScreen(
-    items: List<PaymentShortEntityDto>
+    mainApiService: MainApiService,
+    userStore: UserStore
 ) {
-    LazyColumn {
-        items(items, key = { it.id  }) {
-            History(
-                item = it,
-                onClick = {
+    var withdrawalRequests by remember { mutableStateOf<List<PaymentShortEntityDto>?>(null) }
+    var isLoading by remember { mutableStateOf(true) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
 
-                }
-            )
+    LaunchedEffect(Unit) {
+        try {
+            val response = mainApiService.getAllPayments(token = "Bearer ${userStore.getAccessToken()}")
+            if (response.isSuccessful) {
+                withdrawalRequests = response.body()
+            } else {
+                errorMessage = "Ошибка загрузки данных ${response.code()}"
+            }
+        } catch (e: Exception) {
+            errorMessage = e.localizedMessage ?: "Произошла ошибка"
+        } finally {
+            isLoading = false
         }
+    }
 
-        item {
-            Spacer(Modifier.height(80.dp))
+    when {
+        isLoading -> {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        }
+        errorMessage != null -> {
+            ErrorView(errorMessage!!)
+        }
+        else -> {
+            LazyColumn {
+                items(withdrawalRequests ?: emptyList(), key = { it.id }) {
+                    History(
+                        item = it,
+                        onClick = {}
+                    )
+                }
+
+                item {
+                    Spacer(Modifier.height(80.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ErrorView(message: String) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = message,
+                color = androidx.compose.material3.MaterialTheme.colorScheme.error,
+                fontWeight = FontWeight.W900
+            )
         }
     }
 }

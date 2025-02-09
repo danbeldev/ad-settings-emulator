@@ -14,11 +14,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalConfiguration
@@ -28,29 +23,18 @@ import androidx.navigation.NavController
 import ru.herman.project.R
 import ru.herman.project.common.RootUtils.setClipboard
 import ru.herman.project.common.getUUID
-import ru.herman.project.data.database.UserStore
-import ru.herman.project.data.firebase.utils.UtilsDataStore
-import ru.herman.project.data.firebase.utils.model.Utils
-import ru.herman.project.data.firebase.withdrawalRequest.model.WithdrawalRequestStatus
+import ru.herman.project.data.network.main.PaymentStatus
 import ru.herman.project.ui.theme.primaryText
 import ru.herman.project.ui.theme.tintColor
 
 @Composable
 fun AdminScreen(
-    navController: NavController,
-    userStore: UserStore
+    navController: NavController
 ) {
     val context = LocalContext.current
 
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
     val screenHeightDp = LocalConfiguration.current.screenHeightDp
-
-    val utilsDataStore = remember(::UtilsDataStore)
-    var utils by remember { mutableStateOf<Utils?>(null) }
-
-    LaunchedEffect(key1 = Unit, block = {
-        utilsDataStore.get({ utils = it })
-    })
 
     Image(
         bitmap = Bitmap.createScaledBitmap(
@@ -97,12 +81,12 @@ fun AdminScreen(
                 ),
                 onClick = {
                     navController.navigate(
-                        "WithdrawalRequests/${WithdrawalRequestStatus.PAID}"
+                        "WithdrawalRequests/${PaymentStatus.PAID}"
                     )
                 }
             ) {
                 Text(
-                    text = "Заявки статус '${WithdrawalRequestStatus.PAID.text}'",
+                    text = "Заявки статус '${PaymentStatus.PAID.title}'",
                     color = primaryText
                 )
             }
@@ -118,12 +102,12 @@ fun AdminScreen(
                 ),
                 onClick = {
                     navController.navigate(
-                        "WithdrawalRequests/${WithdrawalRequestStatus.WAITING}"
+                        "WithdrawalRequests/${PaymentStatus.WAITING}"
                     )
                 }
             ) {
                 Text(
-                    text = "Заявки статус '${WithdrawalRequestStatus.WAITING.text}'",
+                    text = "Заявки статус '${PaymentStatus.WAITING.title}'",
                     color = primaryText
                 )
             }
@@ -139,12 +123,12 @@ fun AdminScreen(
                 ),
                 onClick = {
                     navController.navigate(
-                        "WithdrawalRequests/${WithdrawalRequestStatus.BLOCK}"
+                        "WithdrawalRequests/${PaymentStatus.BLOCK}"
                     )
                 }
             ) {
                 Text(
-                    text = "Заявки статус '${WithdrawalRequestStatus.BLOCK.text}'",
+                    text = "Заявки статус '${PaymentStatus.BLOCK.title}'",
                     color = primaryText
                 )
             }
