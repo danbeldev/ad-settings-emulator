@@ -116,6 +116,15 @@ fun UsersScreen(
                                 Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
                             }
                         }
+                    }, updateIsMacroDroidBlocked = {
+                        scope.launch {
+                            val response = mainApiService.updateIsMacroDroidBlocked(it, user.id, "Bearer " + userStore.getAccessToken())
+                            if (response.isSuccessful) {
+                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
+                            }
+                        }
                     })
                 }
             }
@@ -146,10 +155,11 @@ fun UsersScreen(
 }
 
 @Composable
-fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit, updateAdminStatus: (Boolean) -> Unit) {
+fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit, updateAdminStatus: (Boolean) -> Unit, updateIsMacroDroidBlocked: (Boolean) -> Unit) {
     var enableModeEditMaxCountAdInDays by remember { mutableStateOf(false) }
     var maxCountAdInDays by remember(user) { mutableStateOf(user.dailyAdLimit.toString()) }
     var isAdmin by remember(user) { mutableStateOf(user.isAdmin) }
+    var isMacroDroidBlocked by remember(user) { mutableStateOf(user.isMacroDroidBlocked) }
 
     Card(
         shape = RoundedCornerShape(16.dp),
@@ -263,6 +273,31 @@ fun UserCard(user: UserAdminEntityDto, updateMaxCountAdInDays: (Long) -> Unit, u
                     onCheckedChange = { newStatus ->
                         isAdmin = newStatus
                         updateAdminStatus(newStatus)
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = MaterialTheme.colors.primary,
+                        uncheckedThumbColor = Color.Gray
+                    )
+                )
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Blocking MacroDroid",
+                    style = MaterialTheme.typography.body1,
+                    color = MaterialTheme.colors.onSurface.copy(alpha = 0.7f)
+                )
+
+                // Кнопка для изменения статуса администратора
+                Switch(
+                    checked = isMacroDroidBlocked,
+                    onCheckedChange = { newStatus ->
+                        isMacroDroidBlocked = newStatus
+                        updateIsMacroDroidBlocked(newStatus)
                     },
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = MaterialTheme.colors.primary,

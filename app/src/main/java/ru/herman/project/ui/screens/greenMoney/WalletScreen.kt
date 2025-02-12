@@ -50,15 +50,15 @@ fun Wallets(
 
     Spacer(Modifier.height(10.dp))
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceAround
-    ) {
-        WalletCard(type = PaymentType.SBP, onClick = { onClick(it) })
-        WalletCard(type = PaymentType.PhoneNumber, onClick = { onClick(it) })
-    }
+//    Row(
+//        modifier = Modifier.fillMaxWidth(),
+//        horizontalArrangement = Arrangement.SpaceAround
+//    ) {
+//        WalletCard(type = PaymentType.SBP, onClick = { onClick(it) })
+//        WalletCard(type = PaymentType.PhoneNumber, onClick = { onClick(it) })
+//    }
 
-    Spacer(Modifier.height(20.dp))
+//    Spacer(Modifier.height(20.dp))
 
     Row(
         modifier = Modifier.fillMaxWidth(),

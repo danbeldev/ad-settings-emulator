@@ -18,7 +18,7 @@ interface MainApiService {
     suspend fun updateStatus(
         @Query("isOnline") isOnline: Boolean,
         @Header("Authorization") token: String
-    )
+    ): Response<Boolean>
 
     @POST("/main/users/watch-ad")
     suspend fun watchAd(
@@ -118,6 +118,13 @@ interface MainApiService {
         @Body body: SettingDetailsAdminDto,
         @Header("Authorization") token: String
     ): Response<Unit?>
+
+    @POST("/main/users/update-is-macro-droid-blocked")
+    suspend fun updateIsMacroDroidBlocked(
+        @Query("value") value: Boolean,
+        @Query("userId") userId: Int,
+        @Header("Authorization") token: String
+    ): Response<Unit>
 }
 
 data class JwtResponseDto(
@@ -157,7 +164,9 @@ data class UserEntityDto(
     val dailyAdLimit: Long,
     val lastAdCountResetDay: Int,
     val referralCode: String,
-    val isReferred: Boolean
+    val isReferred: Boolean,
+    val paymentsIsEmpty: Boolean,
+    val macroDroidBlocked: Boolean
 )
 
 data class AppSettingEntityDto(
@@ -230,7 +239,8 @@ data class UserAdminEntityDto(
     val balance: Double,
     val dailyAdLimit: Long,
     val dailyAdViewCount: Long,
-    val isAdmin: Boolean
+    val isAdmin: Boolean,
+    val isMacroDroidBlocked: Boolean
 )
 
 data class SettingDetailsAdminDto(

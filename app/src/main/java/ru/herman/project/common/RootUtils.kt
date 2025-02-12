@@ -8,14 +8,17 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.icu.text.SimpleDateFormat
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Debug.isDebuggerConnected
+import android.provider.Settings
+import android.text.TextUtils
 import android.util.Log
+import android.view.accessibility.AccessibilityManager
 import android.widget.Toast
 import com.google.android.gms.ads.identifier.AdvertisingIdClient
 import com.scottyab.rootbeer.RootBeer
-import ru.herman.project.data.network.ipNetworkApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,6 +32,7 @@ import java.net.InetAddress
 import java.net.NetworkInterface
 import java.net.SocketException
 import java.util.Collections
+import java.util.Date
 import java.util.Locale
 
 
@@ -223,28 +227,6 @@ object RootUtils {
         }
     }
 
-    fun getPublicIP(onSuccess: suspend (String?) -> Unit) {
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val api = ipNetworkApi
-                val response = api.getIp()
-                onSuccess(response.body()?.ip)
-            } catch (e: Exception) {
-                onSuccess(null)
-            }
-        }
-    }
-
-    suspend fun getPublicIPAsync(onSuccess: suspend (String?) -> Unit) {
-        try {
-            val api = ipNetworkApi
-            val response = api.getIp()
-            onSuccess(response.body()?.ip)
-        } catch (e: Exception) {
-            onSuccess(null)
-        }
-    }
-
     fun vpn(): Boolean {
         var iface = ""
         try {
@@ -343,7 +325,10 @@ object RootUtils {
     }
 
     suspend fun checkAdIdAndBan(context: Context, adIdManager: AdIdManager): Boolean {
-        if(isVirtualSpaceDetected(context) || checkVirtualEnvironment() || checkRunningProcesses(context) || isFakeDevice() || isDebuggerConnected() || RootBeer(context).isRooted) {
+        if (isVirtualSpaceDetected(context) || checkVirtualEnvironment() || checkRunningProcesses(
+                context
+            ) || isFakeDevice() || isDebuggerConnected() || RootBeer(context).isRooted
+        ) {
             return true
         }
         return false
@@ -377,6 +362,7 @@ object RootUtils {
 
     fun Context.isAppInstalled(packageName: String): Boolean {
         return try {
+            Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
             this.packageManager.getPackageInfo(packageName, 0)
             true
         } catch (e: PackageManager.NameNotFoundException) {
@@ -384,14 +370,73 @@ object RootUtils {
         }
     }
 
+    fun Context.isAccessibilityServiceEnabled(packageName: String): Boolean {
+        return try {
+            val enabledServices = Settings.Secure.getString(
+                contentResolver,
+                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+            )
+
+            if (!enabledServices.isNullOrEmpty()) {
+                val services = enabledServices.split(":")
+                for (service in services) {
+                    if (service.contains(packageName, ignoreCase = true)) {
+                        Log.d("AccessibilityCheck", "Accessibility Service активен для $packageName")
+                        return true
+                    }
+                }
+            }
+
+            Log.d("AccessibilityCheck", "Accessibility Service не найден для $packageName")
+            false
+        } catch (e: Exception) {
+            Log.e("AccessibilityCheck", "Ошибка при проверке Accessibility Service", e)
+            false
+        }
+    }
+
+    fun Context.isMacroDroidRunning(): Boolean {
+        val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val runningServices = activityManager.runningAppProcesses ?: return false
+
+        for (process in runningServices) {
+            if (process.processName.contains("com.arlosoft.macrodroid", ignoreCase = true)) {
+                return true
+            }
+        }
+        return false
+    }
+
     fun isMacroDroidRecentlyUsed(context: Context): Boolean {
-        val usageStatsManager = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+        val usageStatsManager =
+            context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
         val endTime = System.currentTimeMillis()
         val startTime = endTime - 1000 * 60 * 5 // Проверяем последние 5 минут
 
-        val stats = usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startTime, endTime)
+        val stats =
+            usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startTime, endTime)
         return stats.any { it.packageName == "com.arlosoft.macrodroid" }
     }
+
+//    fun isAccessibilityServiceEnabled(context: Context, service: String): Boolean {
+//        val am = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
+//        val enabledServices = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+//
+//        if (enabledServices.isNullOrEmpty()) {
+//            return false  // Если нет включенных сервисов — сразу возвращаем false
+//        }
+//
+//        val colonSplitter = TextUtils.SimpleStringSplitter(':')
+//        colonSplitter.setString(enabledServices)
+//
+//        while (colonSplitter.hasNext()) {
+//            val serviceName = colonSplitter.next()
+//            if (serviceName == service) {
+//                return true
+//            }
+//        }
+//        return false
+//    }
 
     fun Context.getCountApp(): Int {
         val intent = Intent(Intent.ACTION_MAIN, null)

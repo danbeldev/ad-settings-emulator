@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.herman.project.common.RootUtils
 import ru.herman.project.data.ad.cas.BannerCas
@@ -55,20 +57,15 @@ fun WalletDetailsScreen(
     onClearBalance: () -> Unit
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     val isWithdrawEnabled = balance >= minSum
 
-//    val wrManager = remember { WRManager(BAN_DURATION_MS = utils.rewardedBanDurationMS) }
     var isBanned by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(false) }
-//    val requestManager = remember { RequestManager(utils.maxSumDayRequest) }
 
     var number by remember { mutableStateOf("") }
     var details by remember { mutableStateOf("") }
-
-//    LaunchedEffect(Unit) {
-//        isBanned = wrManager.isBanned()
-//    }
 
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
@@ -105,6 +102,10 @@ fun WalletDetailsScreen(
                 color = type.tintColor,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 8.dp)
+            )
+
+            BannerCas(
+                modifier = Modifier.fillMaxWidth().height(80.dp)
             )
 
             if (isWithdrawEnabled) {
@@ -173,8 +174,8 @@ fun WalletDetailsScreen(
             // Кнопка "Вывести"
             Button(
                 onClick = {
-                    isLoading = true
-                    RootUtils.getPublicIP { publicIp ->
+                    scope.launch {
+                        isLoading = true
                         val params = CreatePaymentParams(
                             isVpnUsed = RootUtils.vpn(),
                             isEmulator = RootUtils.isProbablyRunningOnEmulator,
@@ -233,10 +234,6 @@ fun WalletDetailsScreen(
         }
 
         item {
-            BannerCas(
-                modifier = Modifier.fillMaxWidth().height(80.dp)
-            )
-
             Spacer(Modifier.height(80.dp))
         }
     }

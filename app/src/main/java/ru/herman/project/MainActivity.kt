@@ -1,14 +1,10 @@
 package ru.herman.project
 
-import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.util.Log
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -54,7 +50,7 @@ import retrofit2.create
 import ru.herman.project.common.AdIdManager
 import ru.herman.project.common.ConnectivityReceiver
 import ru.herman.project.common.RootUtils.checkAdIdAndBan
-import ru.herman.project.common.RootUtils.isMacroDroidRecentlyUsed
+import ru.herman.project.common.RootUtils.isAppInstalled
 import ru.herman.project.common.RootUtils.vpn
 import ru.herman.project.common.UserStatusManager
 import ru.herman.project.common.getUUID
@@ -66,6 +62,7 @@ import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.ui.screens.AuthScreen
 import ru.herman.project.ui.screens.ModernAppScreen
 import ru.herman.project.ui.screens.ModernAppScreenState
+import ru.herman.project.ui.screens.UpdateAppScreen
 import ru.herman.project.ui.screens.admin.AdminScreen
 import ru.herman.project.ui.screens.admin.SettingsScreen
 import ru.herman.project.ui.screens.admin.UsersScreen
@@ -104,13 +101,6 @@ class MainActivity : ComponentActivity() {
 
         val userStore = UserStore(this)
 
-        ProcessLifecycleOwner.get().lifecycle.addObserver(
-            UserStatusManager(
-                mainApiService,
-                userStore
-            )
-        )
-
         setContent {
             val navController = rememberNavController()
 
@@ -136,9 +126,20 @@ class MainActivity : ComponentActivity() {
                     IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
                 )
 
+                ProcessLifecycleOwner.get().lifecycle.addObserver(
+                    UserStatusManager(
+                        mainApiService,
+                        userStore,
+                        onBlock = {
+                            currentBlockState = ModernAppScreenState.BLOCK_IP_ADDRESS
+                        }
+                    )
+                )
+
                 if (checkAdIdAndBan(this@MainActivity, adIdManager)) {
                     currentBlockState = ModernAppScreenState.BLOCK_ROOT
                 }
+
                 appSetting = mainApiService.getAppSettings().body()
                 if (appSetting != null) {
                     if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
@@ -162,9 +163,7 @@ class MainActivity : ComponentActivity() {
                 delay(4000L)
                 if (vpn()) {
                     currentBlockState = ModernAppScreenState.BLOCK_VPN
-                } else if (isMacroDroidRecentlyUsed(this@MainActivity)) {
-                    currentBlockState = ModernAppScreenState.BLOCK_MACRO_DROID
-                }else {
+                } else {
                     vpnTime = !vpnTime
                 }
             }
@@ -245,7 +244,10 @@ class MainActivity : ComponentActivity() {
                                     appSetting,
                                     mainApiService,
                                     casManager,
-                                    userStore
+                                    userStore,
+                                    onUpdateCurrentBlockState = {
+                                        currentBlockState = it
+                                    }
                                 )
                             }
                         }
@@ -270,6 +272,14 @@ class MainActivity : ComponentActivity() {
                                 userStore = userStore,
                                 type = enumValueOf(it.arguments?.getString("type")!!)
                             )
+                        }
+
+                        composable("update_app") {
+                            appSetting?.let { utils ->
+                                UpdateAppScreen(
+                                    utils = utils
+                                )
+                            }
                         }
                     }
                 }

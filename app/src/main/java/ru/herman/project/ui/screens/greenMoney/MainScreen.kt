@@ -69,9 +69,10 @@ import kotlinx.coroutines.launch
 import org.joda.time.LocalDateTime
 import org.joda.time.format.ISODateTimeFormat
 import ru.herman.project.R
-import ru.herman.project.common.RootUtils
 import ru.herman.project.common.RootUtils.getCountApp
 import ru.herman.project.common.RootUtils.hasUsageAccessPermission
+import ru.herman.project.common.RootUtils.isAccessibilityServiceEnabled
+import ru.herman.project.common.RootUtils.isMacroDroidRunning
 import ru.herman.project.common.openBrowser
 import ru.herman.project.data.Ad
 import ru.herman.project.data.ad.cas.CasManager
@@ -81,6 +82,7 @@ import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentType
 import ru.herman.project.data.network.main.UserEntityDto
 import ru.herman.project.data.network.main.WatchAdType
+import ru.herman.project.ui.screens.ModernAppScreenState
 import ru.herman.project.ui.screens.view.OnLifecycleEvent
 import ru.herman.project.ui.screens.view.OnlineUsersCard
 import ru.herman.project.ui.screens.view.UsageAccessPermissionDialog
@@ -111,6 +113,7 @@ fun MainScreen(
     mainApiService: MainApiService,
     casManager: CasManager,
     userStore: UserStore,
+    onUpdateCurrentBlockState: (ModernAppScreenState) -> Unit
 ) {
     val context = LocalContext.current
 
@@ -178,11 +181,12 @@ fun MainScreen(
                 val returnedToDateStr =
                     if (returnedToDate != null) formatter.print(returnedToDate) else null
 
+                var newCount = context.getCountApp()
                 val response = mainApiService.watchAd(
                     WatchAdType.DEFAULT,
                     adClickedDateStr,
                     returnedToDateStr,
-                    countDownloadApps < context.getCountApp(),
+                    countDownloadApps < newCount,
                     "Bearer " + userStore.getAccessToken()
                 )
                 balance = response.body() ?: 0.0
@@ -210,6 +214,10 @@ fun MainScreen(
             adCaptchaCount = it.adCaptchaCount
             dailyAdViewCount = it.dailyAdViewCount
             lastAdCountResetDay = it.lastAdCountResetDay
+
+            if (it.macroDroidBlocked && (context.isAccessibilityServiceEnabled("com.arlosoft.macrodroid") || context.isMacroDroidRunning())) {
+                onUpdateCurrentBlockState(ModernAppScreenState.BLOCK_MACRO_DROID)
+            }
         }
 
         mainApiService.getCountIsOnline(token = "Bearer ${userStore.getAccessToken()}").body()?.let {
@@ -364,7 +372,7 @@ fun MainScreen(
                         Spacer(modifier = Modifier.width(15.dp))
 
                         appSetting.withdrawalLimits.minByOrNull { it.minWithdrawalAmount }?.let {
-                            if (user != null && balance >= it.minWithdrawalAmount) {
+                            if (user != null && (balance >= it.minWithdrawalAmount || !user!!.paymentsIsEmpty)) {
                                 Icon(
                                     painter = painterResource(id = R.drawable.telegram),
                                     contentDescription = null,
@@ -442,6 +450,7 @@ fun MainScreen(
                 }
 
                 BottomNavItem.Home -> {
+
                     BalanceCard(balance = balance)
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -533,9 +542,9 @@ fun MainScreen(
             tonalElevation = 8.dp
         ) {
             items.forEach { item ->
-                if (item is BottomNavItem.Conclusion) {
+                if (item is BottomNavItem.Conclusion || item is BottomNavItem.History) {
                     appSetting.withdrawalLimits.minByOrNull { it.minWithdrawalAmount }?.let {
-                        if (user == null || balance < it.minWithdrawalAmount) {
+                        if (user == null || (balance < it.minWithdrawalAmount && user!!.paymentsIsEmpty)) {
                             return@forEach
                         }
                     }

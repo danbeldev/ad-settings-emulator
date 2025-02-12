@@ -57,6 +57,7 @@ import androidx.paging.compose.items
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.joda.time.DateTime
 import ru.herman.project.R
 import ru.herman.project.common.RootUtils.setClipboard
 import ru.herman.project.common.openBrowser
@@ -65,6 +66,7 @@ import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentEntityDto
 import ru.herman.project.data.network.main.PaymentStatus
 import ru.herman.project.data.network.main.SettingDetailsAdminDto
+import ru.herman.project.ui.screens.greenMoney.outputFormatter
 import ru.herman.project.ui.theme.primaryBackground
 import ru.herman.project.ui.theme.primaryText
 import ru.herman.project.ui.theme.secondaryBackground
@@ -518,21 +520,19 @@ fun WithdrawalRequestsScreen(
                             )
                         }
 
-                        item.createdAt?.let { date ->
-                            Text(
-                                text = date,
-                                color = primaryText,
-                                textAlign = TextAlign.End,
-                                modifier = Modifier
-                                    .padding(5.dp)
-                                    .fillMaxWidth()
-                                    .pointerInput(Unit) {
-                                        detectTapGestures(onLongPress = {
-                                            setClipboard(context, item.createdAt.toString())
-                                        })
-                                    }
-                            )
-                        }
+                        Text(
+                            text = outputFormatter.print(DateTime(item.createdAt)),
+                            color = primaryText,
+                            textAlign = TextAlign.End,
+                            modifier = Modifier
+                                .padding(5.dp)
+                                .fillMaxWidth()
+                                .pointerInput(Unit) {
+                                    detectTapGestures(onLongPress = {
+                                        setClipboard(context, item.createdAt.toString())
+                                    })
+                                }
+                        )
 
                         Button(
                             modifier = Modifier

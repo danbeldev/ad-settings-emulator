@@ -60,8 +60,8 @@ enum class SettingsType(val title: String, val hide: Boolean = false) {
     OTHER("Настройки"),
     CHANCES("Шансы"),
     AD_CLICKED_CHANCES("Шансы (Переход)"),
-    AD_BT_NEXT_CHANCES("Шансы (Скрытая)"),
-    AD_BT_NEXT_CLICK_CHANCES("Шансы (Скрытая, Таймер)"),
+    AD_BT_NEXT_CHANCES("Шансы (Скрытая)", true),
+    AD_BT_NEXT_CLICK_CHANCES("Шансы (Скрытая, Таймер)", true),
     REWARD_60_SECONDS("Шансы (60 секунд)")
 }
 
@@ -193,26 +193,26 @@ fun SettingsScreen(
                             onValueChange = { rate = it }
                         )
 
-                        BaseOutlinedTextField(
-                            label = "Минимальная сумма для вывода (СБП)",
-                            value = min_price_withdrawal_request_sbp,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            onValueChange = { min_price_withdrawal_request_sbp = it }
-                        )
-
-                        BaseOutlinedTextField(
-                            label = "Минимальная сумма для вывода (Номер телефона)",
-                            value = min_price_withdrawal_request_phone_number,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            onValueChange = { min_price_withdrawal_request_phone_number = it }
-                        )
-
-                        BaseOutlinedTextField(
-                            label = "Минимальная сумма для вывода (ЮMoney)",
-                            value = min_price_withdrawal_request_yoomoney,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            onValueChange = { min_price_withdrawal_request_yoomoney = it }
-                        )
+//                        BaseOutlinedTextField(
+//                            label = "Минимальная сумма для вывода (СБП)",
+//                            value = min_price_withdrawal_request_sbp,
+//                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+//                            onValueChange = { min_price_withdrawal_request_sbp = it }
+//                        )
+//
+//                        BaseOutlinedTextField(
+//                            label = "Минимальная сумма для вывода (Номер телефона)",
+//                            value = min_price_withdrawal_request_phone_number,
+//                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+//                            onValueChange = { min_price_withdrawal_request_phone_number = it }
+//                        )
+//
+//                        BaseOutlinedTextField(
+//                            label = "Минимальная сумма для вывода (ЮMoney)",
+//                            value = min_price_withdrawal_request_yoomoney,
+//                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+//                            onValueChange = { min_price_withdrawal_request_yoomoney = it }
+//                        )
 
                         BaseOutlinedTextField(
                             label = "Минимальная сумма для вывода (Payeer)",
@@ -223,11 +223,11 @@ fun SettingsScreen(
 
                         Divider(color = tintColor)
 
-                        BaseOutlinedTextField(
-                            label = "Поддержка",
-                            value = supportUrl,
-                            onValueChange = { supportUrl = it }
-                        )
+//                        BaseOutlinedTextField(
+//                            label = "Поддержка",
+//                            value = supportUrl,
+//                            onValueChange = { supportUrl = it }
+//                        )
 
                         BaseOutlinedTextField(
                             label = "Процент рефералка",
@@ -242,14 +242,14 @@ fun SettingsScreen(
                             onValueChange = { referralReward = it }
                         )
 
-                        Divider(color = tintColor)
-
-                        BaseOutlinedTextField(
-                            label = "Количество рекламы в день",
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            value = countDaysAd,
-                            onValueChange = { countDaysAd = it },
-                        )
+//                        Divider(color = tintColor)
+//
+//                        BaseOutlinedTextField(
+//                            label = "Количество рекламы в день",
+//                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+//                            value = countDaysAd,
+//                            onValueChange = { countDaysAd = it },
+//                        )
 
                         Divider(color = tintColor)
 
@@ -260,12 +260,12 @@ fun SettingsScreen(
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                         )
 
-                        BaseOutlinedTextField(
-                            label = "Макс. сумма запросов в день",
-                            value = maxSumDayRequest,
-                            onValueChange = { maxSumDayRequest = it },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-                        )
+//                        BaseOutlinedTextField(
+//                            label = "Макс. сумма запросов в день",
+//                            value = maxSumDayRequest,
+//                            onValueChange = { maxSumDayRequest = it },
+//                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+//                        )
 
                         Divider(color = tintColor)
 
