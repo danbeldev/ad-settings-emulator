@@ -9,8 +9,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import ru.herman.project.common.RootUtils.setClipboard
+import ru.herman.project.common.getUUID
 
 enum class ModernAppScreenState(
     val title: String,
@@ -53,6 +56,7 @@ fun ModernAppScreen(state: ModernAppScreenState?, onDismiss: () -> Unit = {}) {
             message = state.message,
             icon = state.icon,
             iconColor = state.iconColor(),
+            state = state,
             onDismiss = onDismiss
         )
     }
@@ -64,11 +68,22 @@ private fun StateAlertDialog(
     message: String,
     icon: ImageVector,
     iconColor: Color,
+    state: ModernAppScreenState,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
+
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = {},
+        confirmButton = {
+            if (state == ModernAppScreenState.BLOCK_VPN) {
+                Button(onClick = {
+                    setClipboard(context, context.getUUID())
+                }) {
+                    Text(text = "ID: ${context.getUUID()}")
+                }
+            }
+        },
         icon = {
             Icon(
                 imageVector = icon,

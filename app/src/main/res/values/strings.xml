@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">Green Money</string>
+    <string name="app_name">Puzzle game -2048</string>
+    <string name="action_undo">ОТМЕНИТЬ</string>
+    <string name="action_new">НОВАЯ</string>
+    <string name="score">СЧЕТ</string>
+    <string name="best">РЕКОРД</string>
+    <string name="moves">%d ходов</string>
+    <string name="play_prompt">Соединяйте плитки и получите плитку 2048!</string>
 </resources>

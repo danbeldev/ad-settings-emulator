@@ -32,17 +32,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.forntoh.twofoureight.store.PreferenceRepository
+import com.forntoh.twofoureight.ui.GameApp
+import com.forntoh.twofoureight.ui.components.getAdMode
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.ironsource.mediationsdk.IronSource
-import kotlinx.coroutines.delay
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -50,8 +53,6 @@ import retrofit2.create
 import ru.herman.project.common.AdIdManager
 import ru.herman.project.common.ConnectivityReceiver
 import ru.herman.project.common.RootUtils.checkAdIdAndBan
-import ru.herman.project.common.RootUtils.isAppInstalled
-import ru.herman.project.common.RootUtils.vpn
 import ru.herman.project.common.UserStatusManager
 import ru.herman.project.common.getUUID
 import ru.herman.project.data.ad.cas.CasManager
@@ -83,6 +84,7 @@ import ru.herman.project.ui.theme.tintColor
 class MainActivity : ComponentActivity() {
 
     private var connectivityReceiver: ConnectivityReceiver? = null
+    private val preferenceRepository: PreferenceRepository by lazy { PreferenceRepository(this) }
 
     private val mainApiService = Retrofit.Builder()
         .baseUrl("https://api.matstart.ru")
@@ -101,10 +103,15 @@ class MainActivity : ComponentActivity() {
 
         val userStore = UserStore(this)
 
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        preferenceRepository.useSystemUiMode = true
+
+        var adMode = getAdMode()
+
         setContent {
             val navController = rememberNavController()
 
-            var vpnTime by remember { mutableStateOf(false) }
             var appSetting by remember { mutableStateOf<AppSettingEntityDto?>(null) }
             val adIdManager = remember { AdIdManager(this) }
             val casManager = remember { CasManager(this) }
@@ -159,15 +166,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            LaunchedEffect(key1 = vpnTime) {
-                delay(4000L)
-                if (vpn()) {
-                    currentBlockState = ModernAppScreenState.BLOCK_VPN
-                } else {
-                    vpnTime = !vpnTime
-                }
-            }
-
             HermanProjectTheme {
                 Surface(
                     modifier = Modifier
@@ -180,8 +178,15 @@ class MainActivity : ComponentActivity() {
 
                     NavHost(
                         navController = navController,
-                        startDestination = if (userStore.getAccessToken() == null) "Auth" else "Main"
+                        startDestination = if (userStore.getAccessToken() == null) "Auth" else if (adMode) "Main" else "Game"
                     ) {
+                        composable("Game") {
+                            GameApp(
+                                manager = casManager,
+                                navController = navController
+                            )
+                        }
+
                         composable("UsersScreen") {
                             UsersScreen(
                                 mainApiService = mainApiService,
@@ -290,6 +295,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         IronSource.onResume(this)
+        preferenceRepository.paused = true
     }
 
     override fun onPause() {

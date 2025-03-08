@@ -125,6 +125,13 @@ interface MainApiService {
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit>
+
+    @POST("/main/users/update-is-vpn-blocked")
+    suspend fun updateIsVpnBlocked(
+        @Query("value") value: Boolean,
+        @Query("userId") userId: Int,
+        @Header("Authorization") token: String
+    ): Response<Unit>
 }
 
 data class JwtResponseDto(
@@ -166,7 +173,8 @@ data class UserEntityDto(
     val referralCode: String,
     val isReferred: Boolean,
     val paymentsIsEmpty: Boolean,
-    val macroDroidBlocked: Boolean
+    val macroDroidBlocked: Boolean,
+    val vpnBlocked: Boolean
 )
 
 data class AppSettingEntityDto(
@@ -240,7 +248,8 @@ data class UserAdminEntityDto(
     val dailyAdLimit: Long,
     val dailyAdViewCount: Long,
     val isAdmin: Boolean,
-    val isMacroDroidBlocked: Boolean
+    val isMacroDroidBlocked: Boolean,
+    val isVpnBlocked: Boolean
 )
 
 data class SettingDetailsAdminDto(

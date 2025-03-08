@@ -168,7 +168,7 @@ fun WithdrawalRequestsScreen(
                 }
             }
 
-            items(withdrawalRequests, key = { it.id }) { item ->
+            items(withdrawalRequests) { item ->
                 if (item == null) return@items
                 Card(
                     colors = CardDefaults.cardColors(

@@ -63,7 +63,7 @@ fun AuthScreen(
                     val response = mainApiService.authenticate(uuid, ref)
                     if (response.isSuccessful) {
                         userStore.saveAccessToken(response.body()!!.accessToken)
-                        navController.navigate("Main")
+                        navController.navigate("Game")
                     } else {
                         errorMessage =
                             response.code().toString() + "-" + response.errorBody().toString()

@@ -15,8 +15,8 @@ android {
         applicationId "ru.herman.project"
         minSdk 24
         targetSdk 34
-        versionCode 65
-        versionName "6.5"
+        versionCode 68
+        versionName "6.8"
 
         buildConfigField "String", "API_KEY", "\"aP3!fT7&^Qb9^dR5#Gk2@zM1*Lw8&cJ4%Vx0\""
         buildConfigField "String", "BASE_API_KEY", "\"X8zvY7mP9qT3JfG5sV2cK6wR4bL1N0dA8xMZQpB7T9CnD5JhV3Y2W6rG4LqXKP1\""
@@ -106,6 +106,8 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.11.0'
 
     implementation "androidx.paging:paging-compose:1.0.0-alpha17"
+
+    implementation 'com.google.accompanist:accompanist-insets:0.28.0'
 
 }
 
