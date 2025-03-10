@@ -65,6 +65,7 @@ import ru.herman.project.ui.screens.ModernAppScreen
 import ru.herman.project.ui.screens.ModernAppScreenState
 import ru.herman.project.ui.screens.UpdateAppScreen
 import ru.herman.project.ui.screens.admin.AdminScreen
+import ru.herman.project.ui.screens.admin.PromoCodesScreen
 import ru.herman.project.ui.screens.admin.SettingsScreen
 import ru.herman.project.ui.screens.admin.UsersScreen
 import ru.herman.project.ui.screens.admin.WithdrawalRequestsScreen
@@ -176,6 +177,7 @@ class MainActivity : ComponentActivity() {
                         state = currentBlockState
                     )
 
+                    // Main / AdminScreen
                     NavHost(
                         navController = navController,
                         startDestination = if (userStore.getAccessToken() == null) "Auth" else if (adMode) "Main" else "Game"
@@ -191,6 +193,13 @@ class MainActivity : ComponentActivity() {
                             UsersScreen(
                                 mainApiService = mainApiService,
                                 userStore = userStore
+                            )
+                        }
+
+                        composable("PromoCodesScreen") {
+                            PromoCodesScreen(
+                                mainApiService = mainApiService,
+                                userStorage = userStore
                             )
                         }
 

@@ -9,6 +9,31 @@ import ru.herman.project.ui.screens.greenMoney.Field
 
 interface MainApiService {
 
+    @GET("/main/promo-code")
+    suspend fun getAllPromoCodes(
+        @Header("Authorization") token: String
+    ): Response<List<PromoCodesDto>>
+
+    @POST("/main/promo-code")
+    suspend fun createPromoCode(
+        @Query("reward") reward: Double,
+        @Query("code") code: String,
+        @Header("Authorization") token: String
+    ): Response<Unit?>
+
+    @PATCH("/main/promo-code/{id}/is-activate")
+    suspend fun updateIsActivePromoCode(
+        @Path("id") id: Int,
+        @Query("value") value: Boolean,
+        @Header("Authorization") token: String
+    ): Response<Unit?>
+
+    @POST("/main/promo-code/use")
+    suspend fun usePromoCode(
+        @Query("code") code: String,
+        @Header("Authorization") token: String
+    ): Response<Double?>
+
     @GET("/main/users/count-is-online")
     suspend fun getCountIsOnline(
         @Header("Authorization") token: String
@@ -133,6 +158,13 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<Unit>
 }
+
+data class PromoCodesDto(
+    val id: Int,
+    val code: String,
+    val reward: Double,
+    val isActive: Boolean
+)
 
 data class JwtResponseDto(
     val userId: Int,

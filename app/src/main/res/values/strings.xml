@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Puzzle game -2048</string>
+    <string name="app_name">Puzzle game - 2048</string>
     <string name="action_undo">ОТМЕНИТЬ</string>
     <string name="action_new">НОВАЯ</string>
     <string name="score">СЧЕТ</string>

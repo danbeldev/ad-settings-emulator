@@ -30,6 +30,7 @@ import androidx.navigation.NavController
 import com.android.installreferrer.api.InstallReferrerClient
 import com.android.installreferrer.api.InstallReferrerStateListener
 import com.android.installreferrer.api.ReferrerDetails
+import com.forntoh.twofoureight.ui.components.getAdMode
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.herman.project.R
@@ -76,7 +77,7 @@ fun AuthScreen(
 
     Image(
         bitmap = Bitmap.createScaledBitmap(
-            BitmapFactory.decodeResource(context.resources, R.drawable.main_background),
+            BitmapFactory.decodeResource(context.resources, if(context.getAdMode()) R.drawable.main_background else R.drawable.bac),
             screenWidthDp,
             screenHeightDp,
             false
