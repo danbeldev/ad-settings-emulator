@@ -440,6 +440,9 @@ fun SettingsScreen(
                 ) {
                     Text(text = "Сохранить", color = primaryText)
                 }
+
+
+                Spacer(Modifier.height(160.dp))
             }
         }
     }

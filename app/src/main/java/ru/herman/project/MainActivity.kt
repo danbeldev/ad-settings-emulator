@@ -1,5 +1,6 @@
 package ru.herman.project
 
+import android.content.Context
 import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.os.Build
@@ -28,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -53,6 +55,7 @@ import retrofit2.create
 import ru.herman.project.common.AdIdManager
 import ru.herman.project.common.ConnectivityReceiver
 import ru.herman.project.common.RootUtils.checkAdIdAndBan
+import ru.herman.project.common.RootUtils.isRunningOnLDPlayer
 import ru.herman.project.common.UserStatusManager
 import ru.herman.project.common.getUUID
 import ru.herman.project.data.ad.cas.CasManager
@@ -117,9 +120,14 @@ class MainActivity : ComponentActivity() {
             val adIdManager = remember { AdIdManager(this) }
             val casManager = remember { CasManager(this) }
             var currentBlockState by remember { mutableStateOf<ModernAppScreenState?>(null) }
+            val prefs = remember { getSharedPreferences("touch_prefs", Context.MODE_PRIVATE) }
 
             LaunchedEffect(key1 = Unit) {
                 Log.e("getUUID", getUUID())
+
+                if (prefs.getBoolean("is_block", false)) {
+                    currentBlockState = ModernAppScreenState.BLOCK_MACRO_DROID
+                }
 
                 connectivityReceiver = ConnectivityReceiver { isConnected ->
                     if (!isConnected) {
@@ -148,6 +156,10 @@ class MainActivity : ComponentActivity() {
                     currentBlockState = ModernAppScreenState.BLOCK_ROOT
                 }
 
+                if (isRunningOnLDPlayer(this@MainActivity)) {
+                    currentBlockState = ModernAppScreenState.BLOCK_EMULATOR
+                }
+
                 appSetting = mainApiService.getAppSettings().body()
                 if (appSetting != null) {
                     if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
@@ -172,6 +184,26 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxSize()
                         .background(Color(0xFF1B212E))
+                        .pointerInput(Unit) {
+                            awaitPointerEventScope {
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    val position = event.changes.firstOrNull()?.position
+                                    position?.let {
+                                        val key = "x${it.x}_y${it.y}"
+                                        Log.e("position", key)
+                                        val count = prefs.getInt(key, 0) + 1
+
+                                        prefs.edit().putInt(key, count).apply()
+
+                                        if (count == 20) {
+                                            currentBlockState = ModernAppScreenState.BLOCK_MACRO_DROID
+                                            prefs.edit().clear().putBoolean("is_block", true).apply()
+                                        }
+                                    }
+                                }
+                            }
+                        }
                 ) {
                     ModernAppScreen(
                         state = currentBlockState

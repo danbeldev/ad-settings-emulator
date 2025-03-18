@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -44,6 +45,12 @@ enum class ModernAppScreenState(
         message = "Автоматизация через MacroDroid не поддерживается.",
         icon = Icons.Filled.Error,
         iconColor = { MaterialTheme.colorScheme.secondary }
+    ),
+    BLOCK_EMULATOR(
+        title = "Запрещено использование эмулятора",
+        message = "Приложение не поддерживает запуск на эмуляторах.",
+        icon = Icons.Filled.Warning,
+        iconColor = { MaterialTheme.colorScheme.tertiary }
     )
 }
 

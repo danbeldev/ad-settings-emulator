@@ -9,14 +9,14 @@ plugins {
 
 android {
     namespace 'ru.herman.project'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "ru.herman.project"
         minSdk 24
         targetSdk 34
-        versionCode 69
-        versionName "6.9"
+        versionCode 71
+        versionName "7.1"
 
         buildConfigField "String", "API_KEY", "\"aP3!fT7&^Qb9^dR5#Gk2@zM1*Lw8&cJ4%Vx0\""
         buildConfigField "String", "BASE_API_KEY", "\"X8zvY7mP9qT3JfG5sV2cK6wR4bL1N0dA8xMZQpB7T9CnD5JhV3Y2W6rG4LqXKP1\""

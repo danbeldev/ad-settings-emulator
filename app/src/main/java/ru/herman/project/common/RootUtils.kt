@@ -1,5 +1,6 @@
 package ru.herman.project.common
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.AppOpsManager
@@ -13,10 +14,12 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Debug.isDebuggerConnected
 import android.provider.Settings
+import android.telephony.TelephonyManager
 import android.text.TextUtils
 import android.util.Log
 import android.view.accessibility.AccessibilityManager
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import com.google.android.gms.ads.identifier.AdvertisingIdClient
 import com.scottyab.rootbeer.RootBeer
 import kotlinx.coroutines.CoroutineScope
@@ -71,12 +74,154 @@ object RootUtils {
                 || Build.PRODUCT == "google_sdk")
     }
 
+    fun isLDPlayer(): Boolean {
+        return (Build.MANUFACTURER.contains("LDM") || // Производитель LDM (LDPlayer)
+                Build.MODEL.contains("LDPlayer") ||
+                Build.PRODUCT.contains("LDPlayer") ||
+                Build.HARDWARE.contains("goldfish") || // Часто встречается в эмуляторах
+                Build.HARDWARE.contains("ranchu"))
+    }
+
     @SuppressLint("HardwareIds")
     fun getMacAddress(context: Context): String {
         val manager =
             context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager?
         val info = manager!!.connectionInfo
         return info.macAddress
+    }
+
+    fun isLDPlayerByFiles(): Boolean {
+        val paths = listOf(
+            "/data/data/com.android.ld.appstore", // Магазин приложений LDPlayer
+            "/data/data/com.android.ld.settings", // Настройки LDPlayer
+            "/data/data/com.android.ld.launcher" // Лаунчер LDPlayer
+        )
+
+        return paths.any { File(it).exists() }
+    }
+
+    fun isLDPlayerByFiles(context: Context): Boolean {
+        val basePath = context.filesDir.path.substringBefore("/files") // Получаем путь к `/data/data/<package_name>`
+
+        val paths = listOf(
+            "$basePath/com.android.ld.appstore", // Магазин приложений LDPlayer
+            "$basePath/com.android.ld.settings", // Настройки LDPlayer
+            "$basePath/com.android.ld.launcher" // Лаунчер LDPlayer
+        )
+
+        return paths.any { File(it).exists() }
+    }
+
+    fun isLDPlayerByProps(): Boolean {
+        return try {
+            val process = Runtime.getRuntime().exec("getprop ro.product.name")
+            val reader = BufferedReader(InputStreamReader(process.inputStream))
+            val value = reader.readLine().lowercase()
+            value.contains("ldplayer") || value.contains("vbox") // LDPlayer основан на VirtualBox
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun isEmulator(): Boolean {
+        return (Build.FINGERPRINT.startsWith("generic") ||
+                Build.FINGERPRINT.lowercase().contains("vbox") ||
+                Build.FINGERPRINT.lowercase().contains("test-keys") ||
+                Build.MODEL.contains("google_sdk") ||
+                Build.MODEL.lowercase().contains("emulator") ||
+                Build.MODEL.contains("Android SDK built for x86") ||
+                Build.MANUFACTURER.contains("Genymotion") ||
+                Build.HARDWARE.contains("goldfish") ||
+                Build.HARDWARE.contains("ranchu") ||
+                Build.PRODUCT.contains("sdk") ||
+                Build.PRODUCT.contains("vbox86p") ||
+                Build.BRAND.startsWith("generic") &&
+                Build.DEVICE.startsWith("generic"))
+    }
+
+    fun isEmulatorByOperatorName(context: Context): Boolean {
+        val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+        val networkOperatorName = tm.networkOperatorName.lowercase()
+        return networkOperatorName == "android"
+    }
+
+    fun isEmulatorByQemu(): Boolean {
+        return try {
+            val file = File("/sys/qemu_trace")
+            file.exists()
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun isRunningOnLDPlayer(context: Context): Boolean {
+        return isLDPlayer() || isLDPlayer(context) || isLDPlayerByFiles() || isLDPlayerByProps() || isLDPlayerByFiles(context) || isProbablyRunningOnEmulator || isEmulator() || isEmulatorByOperatorName(context) || isEmulatorByQemu()
+    }
+
+    fun isLDPlayer(context: Context): Boolean {
+        // 1. Проверка имени производителя и модели устройства
+        val manufacturer = Build.MANUFACTURER
+        val model = Build.MODEL
+        if (manufacturer.contains("LDPlayer", ignoreCase = true) ||
+            model.contains("LDPlayer", ignoreCase = true)) {
+            return true
+        }
+
+        // 2. Проверка наличия специфических файлов или процессов
+        val files = listOf(
+            "/system/bin/ldplayerd",
+            "/system/lib/libldplayer.so"
+        )
+        if (files.any { File(it).exists() }) {
+            return true
+        }
+
+        // 3. Проверка через системные свойства
+        try {
+            val buildInfo = Class.forName("android.os.SystemProperties")
+                .getMethod("get", String::class.java)
+                .invoke(null, "ro.product.manufacturer") as String
+            if (buildInfo.contains("LDPlayer", ignoreCase = true)) {
+                return true
+            }
+        } catch (e: Exception) {
+            // Игнорируем ошибки
+        }
+
+        // 4. Проверка через Hardware Information
+        val hardware = Build.HARDWARE
+        val product = Build.PRODUCT
+        if (hardware.contains("LDPlayer", ignoreCase = true) ||
+            product.contains("LDPlayer", ignoreCase = true)) {
+            return true
+        }
+
+        // 5. Проверка через Package Manager
+        val packageManager = context.packageManager
+        val packages = listOf(
+            "com.ludashi.benchmark",
+            "com.ludashi.dualspace"
+        )
+        if (packages.any { packageName ->
+                try {
+                    packageManager.getPackageInfo(packageName, 0)
+                    true
+                } catch (e: PackageManager.NameNotFoundException) {
+                    false
+                }
+            }) {
+            return true
+        }
+
+        // 6. Проверка через системные настройки
+        val settings = context.contentResolver
+        val ldplayerSetting = Settings.Secure.getString(settings, "android_id")
+        if (ldplayerSetting?.contains("LDPlayer", ignoreCase = true) == true) {
+            return true
+        }
+
+        // Если ни один из методов не подтвердил LDPlayer
+        return false
     }
 
     fun checkVpn(): Boolean {
