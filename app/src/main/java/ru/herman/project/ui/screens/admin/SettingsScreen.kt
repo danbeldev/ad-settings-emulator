@@ -83,10 +83,14 @@ fun SettingsScreen(
     var min_price_withdrawal_request_payeer by remember { mutableStateOf("") } //
     var min_price_withdrawal_request_sbp by remember { mutableStateOf("") } //
     var min_price_withdrawal_request_phone_number by remember { mutableStateOf("") } //
+    var min_price_withdrawal_request_tether by remember { mutableStateOf("") } //
 
     var withdrawalLimits = remember { mutableStateListOf<WithdrawalLimitEntityDto>() }
 
     var supportUrl by remember { mutableStateOf("") } //
+    var paymentText by remember { mutableStateOf("") } //
+    var paymentDetailsText by remember { mutableStateOf("") } //
+
     var refLinkPercent by remember { mutableStateOf("") } //
     var rate by remember { mutableStateOf("") } //
     var countDaysAd by remember { mutableStateOf("") } //
@@ -122,6 +126,7 @@ fun SettingsScreen(
                     PaymentType.Payeer -> min_price_withdrawal_request_payeer = it.minWithdrawalAmount.toString()
                     PaymentType.SBP -> min_price_withdrawal_request_sbp = it.minWithdrawalAmount.toString()
                     PaymentType.PhoneNumber -> min_price_withdrawal_request_phone_number = it.minWithdrawalAmount.toString()
+                    PaymentType.Tether -> min_price_withdrawal_request_tether = it.minWithdrawalAmount.toString()
                     else -> Unit
                 }
             }
@@ -139,6 +144,8 @@ fun SettingsScreen(
                 rewardedBanDurationMS = main.banDurationMs.toString()
                 maxSumAutoRequest = main.maxAutoRequestSum.toString()
                 timer = main.timerMs.toString()
+                paymentText = main.paymentText
+                paymentDetailsText = main.paymentDetailsText
             }
 
             settings.appInfo?.let { appInfo ->
@@ -184,6 +191,8 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.Center
         ) {
             item {
+                Spacer(Modifier.height(20.dp))
+
                 when (type) {
                     SettingsType.OTHER -> {
                         BaseOutlinedTextField(
@@ -219,6 +228,13 @@ fun SettingsScreen(
                             value = min_price_withdrawal_request_payeer,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             onValueChange = { min_price_withdrawal_request_payeer = it }
+                        )
+
+                        BaseOutlinedTextField(
+                            label = "Минимальная сумма для вывода (Tether)",
+                            value = min_price_withdrawal_request_tether,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            onValueChange = { min_price_withdrawal_request_tether = it }
                         )
 
                         Divider(color = tintColor)
@@ -321,6 +337,22 @@ fun SettingsScreen(
 
                         Divider(color = tintColor)
 
+                        BaseOutlinedTextField(
+                            label = "Payment (text)",
+                            value = paymentText,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                            onValueChange = { paymentText = it }
+                        )
+
+                        BaseOutlinedTextField(
+                            label = "Payment Details (text)",
+                            value = paymentDetailsText,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                            onValueChange = { paymentDetailsText = it }
+                        )
+
+                        Divider(color = tintColor)
+
                         Box(
                             modifier = Modifier
                                 .padding(16.dp)
@@ -402,7 +434,9 @@ fun SettingsScreen(
                                     hintDelayMs = hintDelay.toLongOrNull() ?: 0,
                                     banDurationMs = rewardedBanDurationMS.toLongOrNull() ?: 0,
                                     virtualCurrencyRate = 1.0,
-                                    timerMs = timer.toLongOrNull() ?: 0
+                                    timerMs = timer.toLongOrNull() ?: 0,
+                                    paymentText = paymentText,
+                                    paymentDetailsText = paymentDetailsText
                                 ),
                                 appInfo = AppInfoEntityDto(
                                     applicationId = appApplicationId,
@@ -416,6 +450,7 @@ fun SettingsScreen(
                                         PaymentType.Payeer -> it.copy(minWithdrawalAmount = min_price_withdrawal_request_payeer.toDoubleOrNull() ?: 0.0)
                                         PaymentType.SBP -> it.copy(minWithdrawalAmount = min_price_withdrawal_request_sbp.toDoubleOrNull() ?: 0.0)
                                         PaymentType.PhoneNumber -> it.copy(minWithdrawalAmount = min_price_withdrawal_request_phone_number.toDoubleOrNull() ?: 0.0)
+                                        PaymentType.Tether -> it.copy(minWithdrawalAmount = min_price_withdrawal_request_tether.toDoubleOrNull() ?: 0.0)
                                         else -> it
                                     }
                                 },

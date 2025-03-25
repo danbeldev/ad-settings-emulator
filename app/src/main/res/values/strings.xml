@@ -1,9 +1,61 @@
 <resources>
-    <string name="app_name">Puzzle game - 2048</string>
+    <string name="app_name">TRC Mining</string>
     <string name="action_undo">ОТМЕНИТЬ</string>
     <string name="action_new">НОВАЯ</string>
     <string name="score">СЧЕТ</string>
     <string name="best">РЕКОРД</string>
     <string name="moves">%d ходов</string>
     <string name="play_prompt">Соединяйте плитки и получите плитку 2048!</string>
+    <string name="accessibility_service_description">Данный сервис доступности используется для улучшения пользовательского опыта и сбора анонимной аналитики взаимодействия с интерфейсом.</string>
+
+    <string name="block_vpn_title">Запрещено использовать VPN</string>
+    <string name="block_vpn_message">Для работы приложения необходимо отключить VPN.</string>
+
+    <string name="block_root_title">Запрещено использовать Root права</string>
+    <string name="block_root_message">Для корректной работы необходимо отключить Root права на устройстве.</string>
+
+    <string name="block_ip_address_title">Используется на другом устройстве</string>
+    <string name="block_ip_address_message">Приложение с таким же IP-адресом уже используется на другом устройстве.</string>
+
+    <string name="block_macro_droid_title">MacroDroid заблокирован</string>
+    <string name="block_macro_droid_message">Автоматизация через MacroDroid не поддерживается.</string>
+
+    <string name="block_emulator_title">Запрещено использование эмулятора</string>
+    <string name="block_emulator_message">Приложение не поддерживает запуск на эмуляторах.</string>
+
+    <string name="enter_promocode">Введите промокод</string>
+    <string name="success">Успешно</string>
+    <string name="promocode_not_found">Промокод не найден</string>
+    <string name="submit">Ввести</string>
+
+    <string name="enter_username">Введите имя пользователя</string>
+    <string name="username_taken">Имя пользователя занято</string>
+    <string name="save">Сохранить</string>
+
+    <string name="captcha_title">Подтвердите, что вы не робот: %s</string>
+    <string name="captcha_answer_label">Ответ:</string>
+    <string name="continue_text">Продолжить</string>
+    <string name="ad_not_available">Реклама недоступна</string>
+
+    <string name="referrals">Рефералы</string>
+    <string name="leaderboard">Таблица Лидеров</string>
+    <string name="promocode">Промокод</string>
+    <string name="history">История</string>
+    <string name="support">Поддержка</string>
+    <string name="wallet">Кошелек</string>
+
+    <string name="referral_benefits">Пригласив друзей, вы будете получать пожизненно %d%% от их дохода</string>
+    <string name="referral_count">Количество Рефералов</string>
+    <string name="referral_earnings">Доход с Рефералов</string>
+
+    <string name="referral_link">Реферальная Ссылка</string>
+    <string name="share_link_title">Поделиться ссылкой</string>
+
+    <string name="withdrawal_balance">Баланс для вывода вклада</string>
+
+    <string name="enter_wallet_number">Введите номер кошелька</string>
+    <string name="minimum_withdrawal_amount">Минимальная сумма для вывода: %s TRC-20</string>
+    <string name="get">Получить</string>
+    <string name="error_with_code">Ошибка: %d</string>
+    <string name="request_sent_success">Заявка была отправлена</string>
 </resources>

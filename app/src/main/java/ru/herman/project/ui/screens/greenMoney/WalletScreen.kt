@@ -1,9 +1,14 @@
 package ru.herman.project.ui.screens.greenMoney
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,25 +18,57 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.Button
+import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Card
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
+import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardDoubleArrowLeft
 import androidx.compose.material.icons.filled.KeyboardDoubleArrowRight
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import ru.herman.project.R
+import ru.herman.project.common.RootUtils
+import ru.herman.project.data.database.UserStore
+import ru.herman.project.data.network.main.AppSettingEntityDto
+import ru.herman.project.data.network.main.CreatePaymentParams
+import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentType
+import ru.herman.project.data.network.main.UserEntityDto
+import ru.herman.project.data.network.main.WatchAdType
+import ru.herman.project.ui.theme.secondaryBackground
 import ru.herman.project.ui.theme.tintColor
 
 data class Field(
@@ -41,93 +78,225 @@ data class Field(
 
 @Composable
 fun Wallets(
-    onClick: (PaymentType) -> Unit
+    mainApiService: MainApiService,
+    userStore: UserStore,
+    appSetting: AppSettingEntityDto,
+    navController: NavController
 ) {
-    Text(
-        text = "Выберите, куда выводить:",
-        color = Color(0xFF5F6470)
+    val context = LocalContext.current
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val screenHeightDp = LocalConfiguration.current.screenHeightDp
+
+    val scope = rememberCoroutineScope()
+    var user by remember { mutableStateOf<UserEntityDto?>(null) }
+    var balance by remember { mutableDoubleStateOf(user?.balance ?: 0.0) }
+    var type by remember { mutableStateOf<PaymentType?>(null) }
+
+    LaunchedEffect(Unit) {
+        mainApiService.getUserInfo("Bearer ${userStore.getAccessToken()}").body()?.let {
+            user = it
+            balance = it.balance
+        }
+    }
+
+    Image(
+        bitmap = Bitmap.createScaledBitmap(
+            BitmapFactory.decodeResource(context.resources, R.drawable.main_background),
+            screenWidthDp,
+            screenHeightDp,
+            false
+        ).asImageBitmap(),
+        contentDescription = null,
+        modifier = Modifier.size(
+            width = screenWidthDp.dp,
+            height = screenHeightDp.dp
+        )
     )
 
-    Spacer(Modifier.height(10.dp))
+    if (type != null) {
+        val minSum = appSetting.withdrawalLimits.first { it.withdrawalMethod == type }.minWithdrawalAmount
+        val isWithdrawEnabled = balance >= minSum
+        var number by remember { mutableStateOf("") }
+        var isLoading by remember { mutableStateOf(false) }
 
-//    Row(
-//        modifier = Modifier.fillMaxWidth(),
-//        horizontalArrangement = Arrangement.SpaceAround
-//    ) {
-//        WalletCard(type = PaymentType.SBP, onClick = { onClick(it) })
-//        WalletCard(type = PaymentType.PhoneNumber, onClick = { onClick(it) })
-//    }
+        AlertDialog(
+            containerColor = Color(0xFF1B1B1B),
+            shape = AbsoluteRoundedCornerShape(80.dp),
+            onDismissRequest = { type = null },
+            title = {
+                Text(
+                    text = appSetting.paymentDetailsText,
+                    color = Color.White,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            text = {
+                if (isWithdrawEnabled) {
+                    TextField(
+                        value = number,
+                        onValueChange = { number = it },
+                        shape = AbsoluteRoundedCornerShape(22.dp),
+                        label = {
+                            androidx.compose.material3.Text(
+                                text = context.getString(R.string.enter_wallet_number),
+                                color = Color.Black
+                            )
+                        }
+                    )
+                } else {
+                    androidx.compose.material3.Text(
+                        text = context.getString(R.string.minimum_withdrawal_amount, minSum),
+                        color = Color(0xFFF44336),
+                        style = MaterialTheme.typography.subtitle1,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(vertical = 16.dp)
+                    )
+                }
+            },
+            confirmButton = {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Button(
+                        shape = AbsoluteRoundedCornerShape(14.dp),
+                        enabled = isWithdrawEnabled && !isLoading && number.isNotEmpty(),
+                        colors = ButtonDefaults.buttonColors(
+                            backgroundColor = Color(0xFF35913A)
+                        ),
+                        onClick = {
+                            scope.launch {
+                                isLoading = true
+                                val params = CreatePaymentParams(
+                                    isVpnUsed = RootUtils.vpn(),
+                                    isEmulator = RootUtils.isProbablyRunningOnEmulator,
+                                    ipv4Address = RootUtils.getIPAddress(true),
+                                    ipv6Address = RootUtils.getIPAddress(false),
+                                    deviceModel = RootUtils.getDeviceName(),
+                                    androidOsVersion = RootUtils.getAndroidVersion(),
+                                    cpuModel = RootUtils.getCpuName(),
+                                    totalRamSize = RootUtils.getTotalRAM(context),
+                                    cpuCoreCount = RootUtils.getNumberOfCores(),
+                                    isDeviceRooted = RootUtils.isDeviceRooted(),
+                                    paymentType = type!!,
+                                    transactionNumber = number,
+                                    paymentDetails = ""
+                                )
 
-//    Spacer(Modifier.height(20.dp))
+                                val response = mainApiService.createPayment(params, "Bearer " + userStore.getAccessToken())
+                                if (!response.isSuccessful) {
+                                    withContext(Dispatchers.Main) {
+                                        Toast.makeText(
+                                            context,
+                                            context.getString(R.string.error_with_code, response.code()),
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                } else {
+                                    isLoading = false
 
-    Row(
+                                    withContext(Dispatchers.Main) {
+                                        Toast.makeText(
+                                            context,
+                                            context.getString(R.string.request_sent_success),
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+
+                                    balance = 0.0
+                                    navController.navigateUp()
+                                }
+                            }
+                        }
+                    ) {
+                        androidx.compose.material3.Text(
+                            text = context.getString(R.string.get),
+                            color = Color(0xFFECC46E)
+                        )
+                    }
+                }
+            }
+        )
+    }
+
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        WalletCard(type = PaymentType.Payeer, onClick = { onClick(it) })
+        Spacer(Modifier.height(60.dp))
+
+        Text(
+            text = context.getString(R.string.withdrawal_balance),
+            color = Color.White
+        )
+
+        Spacer(Modifier.height(20.dp))
+
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                painter = painterResource(R.drawable.logo),
+                contentDescription = null,
+                modifier = Modifier.size(90.dp)
+            )
+
+            Text(
+                modifier = Modifier.padding(start = 16.dp),
+                fontSize = 22.sp,
+                text = buildAnnotatedString {
+                    withStyle(SpanStyle(color = secondaryBackground)) {
+                        append("$balance-")
+                    }
+
+                    withStyle(SpanStyle(color = tintColor)) {
+                        append("TRC-20")
+                    }
+                }
+            )
+        }
+
+        Spacer(Modifier.height(100.dp))
+
+        Text(
+            text = appSetting.paymentText,
+            color = Color.White,
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(Modifier.height(100.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceAround
+        ) {
+            WalletCard(
+                type = PaymentType.Tether,
+                onClick = { type = it }
+            )
+
+            WalletCard(
+                type = PaymentType.Payeer,
+                onClick = { type = it }
+            )
+        }
     }
 }
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun WalletCard(
     type: PaymentType,
     onClick: (PaymentType) -> Unit
 ) {
-    Card(
-        elevation = 12.dp,
-        shape = AbsoluteRoundedCornerShape(8.dp),
-        backgroundColor = Color(0xFF0D1527),
-        onClick = { onClick(type) }
-    ) {
-        Row(
-            modifier = Modifier
-                .width(160.dp)
-                .padding(8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .background(type.tintColor, AbsoluteRoundedCornerShape(8.dp))
-                    .clip(AbsoluteRoundedCornerShape(8.dp))
-            ) {
-                if (type != PaymentType.Payeer) {
-                    Icon(
-                        painter = painterResource(type.icon),
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier
-                            .padding(4.dp)
-                            .size(25.dp)
-                    )
-                } else {
-                    Image(
-                        painter = painterResource(type.icon),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .padding(4.dp)
-                            .size(25.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(5.dp))
-
-            Text(
-                text = type.title,
-                color = Color.White
-            )
-
-            Spacer(modifier = Modifier.width(5.dp))
-
-            Icon(
-                imageVector = Icons.Default.KeyboardDoubleArrowRight,
-                contentDescription = null,
-                tint = Color.White
-            )
-        }
-    }
+    Image(
+        painterResource(type.icon),
+        contentDescription = null,
+        modifier = Modifier
+            .size(100.dp)
+            .clickable { onClick(type) }
+    )
 }
 
 @Composable

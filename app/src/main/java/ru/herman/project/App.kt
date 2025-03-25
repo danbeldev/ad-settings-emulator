@@ -1,6 +1,7 @@
 package ru.herman.project
 
 import android.app.Application
+import android.content.Context
 import com.cleversolutions.ads.AdType
 import com.cleversolutions.ads.ConsentFlow
 import com.cleversolutions.ads.MediationManager

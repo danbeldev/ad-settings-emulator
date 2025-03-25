@@ -12,14 +12,14 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId "ru.herman.project"
+        applicationId "trc_app.mining"
         minSdk 24
         targetSdk 34
-        versionCode 71
-        versionName "7.1"
+        versionCode 74
+        versionName "7.4"
 
         buildConfigField "String", "API_KEY", "\"aP3!fT7&^Qb9^dR5#Gk2@zM1*Lw8&cJ4%Vx0\""
-        buildConfigField "String", "BASE_API_KEY", "\"X8zvY7mP9qT3JfG5sV2cK6wR4bL1N0dA8xMZQpB7T9CnD5JhV3Y2W6rG4LqXKP1\""
+        buildConfigField "String", "BASE_API_KEY", "\"B7nF3kL9qR2T5vG8wJ4dX6zY1cV0mP9A8xQpD5JhM2W6rK4LqXKP1N0bS3TfZ7\""
         buildConfigField "String", "ADMIN_API_KEY", "\"\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -109,6 +109,8 @@ dependencies {
 
     implementation 'com.google.accompanist:accompanist-insets:0.28.0'
 
+//    implementation("io.coil-kt.coil3:coil-compose:2.5.5")
+    implementation("io.coil-kt:coil-compose:2.2.2")
 }
 
 cas {

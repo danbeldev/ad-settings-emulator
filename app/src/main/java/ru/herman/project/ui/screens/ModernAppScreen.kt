@@ -1,7 +1,9 @@
 package ru.herman.project.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Warning
@@ -11,56 +13,59 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.herman.project.common.RootUtils.setClipboard
 import ru.herman.project.common.getUUID
+import ru.herman.project.R
 
 enum class ModernAppScreenState(
-    val title: String,
-    val message: String,
+    @StringRes val titleRes: Int,
+    @StringRes val messageRes: Int,
     val icon: ImageVector,
     val iconColor: @Composable () -> Color,
 ) {
     BLOCK_VPN(
-        title = "Запрещено использовать VPN",
-        message = "Для работы приложения необходимо отключить VPN.",
+        titleRes = R.string.block_vpn_title,
+        messageRes = R.string.block_vpn_message,
         icon = Icons.Filled.Error,
         iconColor = { MaterialTheme.colorScheme.error }
     ),
     BLOCK_ROOT(
-        title = "Запрещено использовать Root права",
-        message = "Для корректной работы необходимо отключить Root права на устройстве.",
+        titleRes = R.string.block_root_title,
+        messageRes = R.string.block_root_message,
         icon = Icons.Filled.Error,
         iconColor = { MaterialTheme.colorScheme.error }
     ),
     BLOCK_IP_ADDRESS(
-        title = "Используется на другом устройстве",
-        message = "Приложение с таким же IP-адресом уже используется на другом устройстве.",
+        titleRes = R.string.block_ip_address_title,
+        messageRes = R.string.block_ip_address_message,
         icon = Icons.Filled.Error,
         iconColor = { MaterialTheme.colorScheme.secondary }
     ),
     BLOCK_MACRO_DROID(
-        title = "MacroDroid заблокирован",
-        message = "Автоматизация через MacroDroid не поддерживается.",
+        titleRes = R.string.block_macro_droid_title,
+        messageRes = R.string.block_macro_droid_message,
         icon = Icons.Filled.Error,
         iconColor = { MaterialTheme.colorScheme.secondary }
     ),
     BLOCK_EMULATOR(
-        title = "Запрещено использование эмулятора",
-        message = "Приложение не поддерживает запуск на эмуляторах.",
+        titleRes = R.string.block_emulator_title,
+        messageRes = R.string.block_emulator_message,
         icon = Icons.Filled.Warning,
         iconColor = { MaterialTheme.colorScheme.tertiary }
     )
 }
+
 
 @Composable
 fun ModernAppScreen(state: ModernAppScreenState?, onDismiss: () -> Unit = {}) {
     state?.let {
         BackHandler { }
         StateAlertDialog(
-            title = state.title,
-            message = state.message,
+            title = stringResource(state.titleRes),
+            message = stringResource(state.messageRes),
             icon = state.icon,
             iconColor = state.iconColor(),
             state = state,
@@ -82,6 +87,8 @@ private fun StateAlertDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = Color(0xFF1B1B1B),
+        shape = AbsoluteRoundedCornerShape(80.dp),
         confirmButton = {
             if (state == ModernAppScreenState.BLOCK_VPN) {
                 Button(onClick = {
@@ -95,7 +102,7 @@ private fun StateAlertDialog(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = iconColor,
+                tint = Color.White,
                 modifier = Modifier.size(35.dp)
             )
         },
@@ -103,14 +110,16 @@ private fun StateAlertDialog(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                color = Color.White
             )
         },
         text = {
             Text(
                 text = message,
                 style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                color = Color.White
             )
         }
     )

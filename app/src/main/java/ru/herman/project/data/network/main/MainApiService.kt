@@ -9,43 +9,43 @@ import ru.herman.project.ui.screens.greenMoney.Field
 
 interface MainApiService {
 
-    @GET("/main/promo-code")
+    @GET("/TRC-Mining/promo-code")
     suspend fun getAllPromoCodes(
         @Header("Authorization") token: String
     ): Response<List<PromoCodesDto>>
 
-    @POST("/main/promo-code")
+    @POST("/TRC-Mining/promo-code")
     suspend fun createPromoCode(
         @Query("reward") reward: Double,
         @Query("code") code: String,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @PATCH("/main/promo-code/{id}/is-activate")
+    @PATCH("/TRC-Mining/promo-code/{id}/is-activate")
     suspend fun updateIsActivePromoCode(
         @Path("id") id: Int,
         @Query("value") value: Boolean,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/main/promo-code/use")
+    @POST("/TRC-Mining/promo-code/use")
     suspend fun usePromoCode(
         @Query("code") code: String,
         @Header("Authorization") token: String
     ): Response<Double?>
 
-    @GET("/main/users/count-is-online")
+    @GET("/TRC-Mining/users/count-is-online")
     suspend fun getCountIsOnline(
         @Header("Authorization") token: String
     ): Response<Long>
 
-    @POST("/main/users/update-is-online")
+    @POST("/TRC-Mining/users/update-is-online")
     suspend fun updateStatus(
         @Query("isOnline") isOnline: Boolean,
         @Header("Authorization") token: String
     ): Response<Boolean>
 
-    @POST("/main/users/watch-ad")
+    @POST("/TRC-Mining/users/watch-ad")
     suspend fun watchAd(
         @Query("type") type: WatchAdType,
         @Query("adClickedDate") adClickedDate: String?,
@@ -54,26 +54,26 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<Double>
 
-    @POST("/main/users/increment-ad-captcha-count")
+    @POST("/TRC-Mining/users/increment-ad-captcha-count")
     suspend fun incrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
 
-    @POST("/main/users/decrement-ad-captcha-count")
+    @POST("/TRC-Mining/users/decrement-ad-captcha-count")
     suspend fun decrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
 
-    @POST("/main/users/auth")
+    @POST("/TRC-Mining/users/auth")
     suspend fun authenticate(
         @Query("deviceId") deviceId: String,
         @Query("refCode") refCode: String?
     ): Response<JwtResponseDto>
 
-    @GET("/main/payment")
+    @GET("/TRC-Mining/payment")
     suspend fun getAllPayments(
         @Query("offset") offset: Int? = 0,
         @Query("limit") limit: Int? = 100,
         @Header("Authorization") token: String
     ): Response<List<PaymentShortEntityDto>>
 
-    @GET("/main/payment/admin")
+    @GET("/TRC-Mining/payment/admin")
     suspend fun getAllPaymentsAdmin(
         @Query("status") status: PaymentStatus,
         @Query("offset") offset: Int? = 0,
@@ -81,28 +81,33 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<List<PaymentEntityDto>>
 
-    @POST("/main/payment")
+    @POST("/TRC-Mining/payment")
     suspend fun createPayment(
         @Body params: CreatePaymentParams,
         @Header("Authorization") token: String
     ): Response<Void>
 
-    @GET("/main/users/info")
+    @GET("/TRC-Mining/users/info")
     suspend fun getUserInfo(@Header("Authorization") token: String): Response<UserEntityDto>
 
-    @GET("/main/settings")
+    @GET("/TRC-Mining/settings")
     suspend fun getAppSettings(): Response<AppSettingEntityDto>
 
-    @POST("/main/users/update-daily-ad-view-count")
+    @POST("/TRC-Mining/users/update-daily-ad-view-count")
     suspend fun updateDailyAdViewCount(
         @Query("count") count: Long,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/main/users/reset-ad-captcha-count")
+    @POST("/TRC-Mining/users/enable-is-bot")
+    suspend fun userEnableIsBot(
+        @Header("Authorization") token: String
+    ): Response<Unit?>
+
+    @POST("/TRC-Mining/users/reset-ad-captcha-count")
     suspend fun resetAdCaptchaCount(@Header("Authorization") token: String): Response<Unit?>
 
-    @GET("/main/users")
+    @GET("/TRC-Mining/users")
     suspend fun getAllUsers(
         @Query("offset") offset: Int? = 0,
         @Query("limit") limit: Int? = 20,
@@ -110,21 +115,21 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<List<UserAdminEntityDto>>
 
-    @POST("/main/users/update-daily-ad-view-limit")
+    @POST("/TRC-Mining/users/update-daily-ad-view-limit")
     suspend fun updateDailyAdLimit(
         @Query("limit") limit: Long,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/main/users/update-is-admin")
+    @POST("/TRC-Mining/users/update-is-admin")
     suspend fun updateUserIsAdmin(
         @Query("isAdmin") isAdmin: Boolean,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/main/payment/{id}/update-status")
+    @POST("/TRC-Mining/payment/{id}/update-status")
     suspend fun updatePaymentStatus(
         @Path("id") id: Int,
         @Query("status") status: PaymentStatus,
@@ -132,32 +137,49 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @GET("/main/settings/admin")
+    @GET("/TRC-Mining/settings/admin")
     suspend fun getAdminSettings(
         @Header("Authorization") token: String
     ): Response<SettingDetailsAdminDto>
 
-    @PUT("/main/settings")
+    @PUT("/TRC-Mining/settings")
     suspend fun updateAdminSettings(
         @Query("adChanceUpdate") adChanceUpdate: Boolean,
         @Body body: SettingDetailsAdminDto,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/main/users/update-is-macro-droid-blocked")
+    @POST("/TRC-Mining/users/update-is-macro-droid-blocked")
     suspend fun updateIsMacroDroidBlocked(
         @Query("value") value: Boolean,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit>
 
-    @POST("/main/users/update-is-vpn-blocked")
+    @POST("/TRC-Mining/users/update-is-vpn-blocked")
     suspend fun updateIsVpnBlocked(
         @Query("value") value: Boolean,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit>
+
+    @GET("/TRC-Mining/users/ratings")
+    suspend fun getUserRating(
+        @Header("Authorization") token: String
+    ): Response<List<RatingUserDto>>
+
+    @PATCH("/TRC-Mining/users/username")
+    suspend fun updateUsername(
+        @Query("username") username: String,
+        @Header("Authorization") token: String
+    ): Response<Unit?>
 }
+
+data class RatingUserDto(
+    val id: Int,
+    val username: String,
+    val balanceAllTime: Double
+)
 
 data class PromoCodesDto(
     val id: Int,
@@ -206,7 +228,8 @@ data class UserEntityDto(
     val isReferred: Boolean,
     val paymentsIsEmpty: Boolean,
     val macroDroidBlocked: Boolean,
-    val vpnBlocked: Boolean
+    val vpnBlocked: Boolean,
+    val username: String?
 )
 
 data class AppSettingEntityDto(
@@ -219,6 +242,8 @@ data class AppSettingEntityDto(
     val banDurationMs: Long,
     val virtualCurrencyRate: Double,
     val timerMs: Long,
+    val paymentText: String,
+    val paymentDetailsText: String,
     val appInfo: AppInfoEntityDto,
     val withdrawalLimits: List<WithdrawalLimitEntityDto>
 )
@@ -307,7 +332,9 @@ data class AppSettingDetailsAdminEntityDto(
     val hintDelayMs: Long,
     val banDurationMs: Long,
     val virtualCurrencyRate: Double,
-    val timerMs: Long
+    val timerMs: Long,
+    val paymentText: String,
+    val paymentDetailsText: String,
 )
 
 data class AdChanceEntityDto(
@@ -340,7 +367,8 @@ enum class PaymentType(
     AlfaBank("Альфа-банк", R.drawable.alfa_bank, Color(0xFFE5381E)),
     SberBank("Сбербанк", R.drawable.sber_bank, Color(0xFF339743)),
     Yoomoney("ЮMoney", R.drawable.yoomoney, Color(0xFF8942F9)),
-    Payeer("Payeer", R.drawable.payeer, Color(0xFF02A0DD)),
+    Payeer("Payeer", R.drawable.payeer_1, Color(0xFF02A0DD)),
+    Tether("Tether", R.drawable.ten, Color(0xFF02A0DD)),
     PerfectMoney("PerfectMoney", R.drawable.payeer, Color.Transparent),
 
     SBP(
@@ -357,8 +385,9 @@ enum class PaymentType(
     ),
 }
 
-enum class PaymentStatus(val title: String) {
+enum class PaymentStatus(val title: String, val adminTitle: String = title) {
     WAITING("В процессе"),
     PAID("Оплачено"),
-    BLOCK("Отказано")
+    BLOCK("Отказано"),
+    BOT("Отказано", "Бот"),
 }

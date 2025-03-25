@@ -2,6 +2,7 @@ package ru.herman.project
 
 import android.content.Context
 import android.content.IntentFilter
+import android.content.res.Configuration
 import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
@@ -25,6 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +50,7 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.ironsource.mediationsdk.IronSource
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -55,7 +58,6 @@ import retrofit2.create
 import ru.herman.project.common.AdIdManager
 import ru.herman.project.common.ConnectivityReceiver
 import ru.herman.project.common.RootUtils.checkAdIdAndBan
-import ru.herman.project.common.RootUtils.isRunningOnLDPlayer
 import ru.herman.project.common.UserStatusManager
 import ru.herman.project.common.getUUID
 import ru.herman.project.data.ad.cas.CasManager
@@ -74,6 +76,13 @@ import ru.herman.project.ui.screens.admin.UsersScreen
 import ru.herman.project.ui.screens.admin.WithdrawalRequestsScreen
 import ru.herman.project.ui.theme.HermanProjectTheme
 import ru.herman.project.ui.theme.tintColor
+import ru.herman.project.common.LanguageManager
+import ru.herman.project.common.RootUtils.isRunningOnLDPlayer
+import ru.herman.project.ui.screens.greenMoney.HistoryScreen
+import ru.herman.project.ui.screens.greenMoney.RatingScreen
+import ru.herman.project.ui.screens.greenMoney.RefLinkScreen
+import ru.herman.project.ui.screens.greenMoney.Wallets
+import java.util.Locale
 
 /**
  * Payeer, Perfect money
@@ -115,6 +124,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val navController = rememberNavController()
+            val scope = rememberCoroutineScope()
 
             var appSetting by remember { mutableStateOf<AppSettingEntityDto?>(null) }
             val adIdManager = remember { AdIdManager(this) }
@@ -124,10 +134,6 @@ class MainActivity : ComponentActivity() {
 
             LaunchedEffect(key1 = Unit) {
                 Log.e("getUUID", getUUID())
-
-                if (prefs.getBoolean("is_block", false)) {
-                    currentBlockState = ModernAppScreenState.BLOCK_MACRO_DROID
-                }
 
                 connectivityReceiver = ConnectivityReceiver { isConnected ->
                     if (!isConnected) {
@@ -183,7 +189,7 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color(0xFF1B212E))
+                        .background(Color(0xFF191919))
                         .pointerInput(Unit) {
                             awaitPointerEventScope {
                                 while (true) {
@@ -191,14 +197,16 @@ class MainActivity : ComponentActivity() {
                                     val position = event.changes.firstOrNull()?.position
                                     position?.let {
                                         val key = "x${it.x}_y${it.y}"
-                                        Log.e("position", key)
                                         val count = prefs.getInt(key, 0) + 1
 
                                         prefs.edit().putInt(key, count).apply()
 
                                         if (count == 20) {
-                                            currentBlockState = ModernAppScreenState.BLOCK_MACRO_DROID
-                                            prefs.edit().clear().putBoolean("is_block", true).apply()
+                                            scope.launch {
+                                                userStore.getAccessToken()?.let {
+                                                    mainApiService.userEnableIsBot("Bearer $it")
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -212,8 +220,15 @@ class MainActivity : ComponentActivity() {
                     // Main / AdminScreen
                     NavHost(
                         navController = navController,
-                        startDestination = if (userStore.getAccessToken() == null) "Auth" else if (adMode) "Main" else "Game"
+                        startDestination = if (userStore.getAccessToken() == null) "Auth" else "Main"
                     ) {
+                        composable("RatingScreen") {
+                            RatingScreen(
+                                mainApiService = mainApiService,
+                                userStore = userStore
+                            )
+                        }
+
                         composable("Game") {
                             GameApp(
                                 manager = casManager,
@@ -242,6 +257,18 @@ class MainActivity : ComponentActivity() {
                                 userStore = userStore
                             )
                         }
+
+
+                        composable("RefLinkScreen") {
+                            appSetting?.let { appSetting ->
+                                RefLinkScreen(
+                                    mainApiService = mainApiService,
+                                    userStore = userStore,
+                                    appSetting = appSetting
+                                )
+                            }
+                        }
+
                         composable("NoInternetScreen") {
                             BackHandler {}
 
@@ -291,11 +318,30 @@ class MainActivity : ComponentActivity() {
                                     mainApiService,
                                     casManager,
                                     userStore,
+                                    navController,
                                     onUpdateCurrentBlockState = {
                                         currentBlockState = it
                                     }
                                 )
                             }
+                        }
+
+                        composable("Wallets") {
+                            appSetting?.let { appSetting ->
+                                Wallets(
+                                    mainApiService = mainApiService,
+                                    userStore = userStore,
+                                    navController = navController,
+                                    appSetting = appSetting
+                                )
+                            }
+                        }
+
+                        composable("HistoryScreen") {
+                            HistoryScreen(
+                                mainApiService = mainApiService,
+                                userStore = userStore
+                            )
                         }
 
                         composable("AdminScreen") {
@@ -331,6 +377,15 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        val languageManager = LanguageManager(newBase)
+        val locale = Locale(languageManager.getLanguage())
+        val config = Configuration(newBase.resources.configuration)
+        config.setLocale(locale)
+        val context = newBase.createConfigurationContext(config)
+        super.attachBaseContext(context)
     }
 
     override fun onResume() {

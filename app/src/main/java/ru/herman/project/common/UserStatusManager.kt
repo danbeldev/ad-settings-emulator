@@ -33,7 +33,7 @@ class UserStatusManager(
     private suspend fun sendUserStatus(isOnline: Boolean) {
         try {
             userStore.getAccessToken()?.let {
-                var isSuccess = mainApiService.updateStatus(isOnline, "Bearer $it").body() == true
+                val isSuccess = mainApiService.updateStatus(isOnline, "Bearer $it").body() == true
                 if (!isSuccess) onBlock() else updateInOnlineSuccess = true
             }
         }catch (_: Exception) {}

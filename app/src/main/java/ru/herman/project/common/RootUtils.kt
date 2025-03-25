@@ -1,6 +1,7 @@
 package ru.herman.project.common
 
 import android.Manifest
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.AppOpsManager
@@ -26,6 +27,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import ru.herman.project.BuildConfig
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileNotFoundException
@@ -598,5 +600,24 @@ object RootUtils {
             context.packageName
         )
         return mode == AppOpsManager.MODE_ALLOWED
+    }
+
+    fun checkAndRequestAccessibilityPermission(context: Context): Boolean {
+        val accessibilityManager = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
+
+        val enabledServices = accessibilityManager.getEnabledAccessibilityServiceList(
+            AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
+
+        for (service in enabledServices) {
+            if (service.id.contains(BuildConfig.APPLICATION_ID)) {
+                return true
+            }
+        }
+
+        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        context.startActivity(intent)
+
+        return false
     }
 }

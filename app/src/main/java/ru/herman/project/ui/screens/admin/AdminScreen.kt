@@ -143,6 +143,27 @@ fun AdminScreen(
                     containerColor = tintColor
                 ),
                 onClick = {
+                    navController.navigate(
+                        "WithdrawalRequests/${PaymentStatus.BOT}"
+                    )
+                }
+            ) {
+                Text(
+                    text = "Заявки статус '${PaymentStatus.BOT.adminTitle}'",
+                    color = primaryText
+                )
+            }
+
+            Button(
+                modifier = Modifier
+                    .padding(horizontal = 15.dp, vertical = 5.dp)
+                    .fillMaxWidth()
+                    .height(60.dp),
+                shape = AbsoluteRoundedCornerShape(15.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = tintColor
+                ),
+                onClick = {
                     navController.navigate("UsersScreen")
                 }
             ) {

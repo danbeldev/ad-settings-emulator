@@ -44,12 +44,18 @@
             </intent-filter>
         </service>
 
-<!--        <meta-data-->
-<!--            android:name="com.chartboost.sdk.app_id"-->
-<!--            android:value="66c9a1f60523e132452a12b4" />-->
-<!--        <meta-data-->
-<!--            android:name="com.chartboost.sdk.app_signature"-->
-<!--            android:value="2b55a3084130dcb015e1ea960660315b49aebab6" />-->
+<!--        <service-->
+<!--            android:name=".ButtonClickAccessibilityService"-->
+<!--            android:exported="true"-->
+<!--            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.accessibilityservice.AccessibilityService" />-->
+<!--            </intent-filter>-->
+
+<!--            <meta-data-->
+<!--                android:name="android.accessibilityservice"-->
+<!--                android:resource="@xml/accessibility_service_config" />-->
+<!--        </service>-->
 
         <activity
             android:name=".MainActivity"

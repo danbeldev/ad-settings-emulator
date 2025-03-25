@@ -1,8 +1,13 @@
 package ru.herman.project.ui.screens.greenMoney
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.widget.Toast
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,28 +34,58 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import ru.herman.project.R
+import ru.herman.project.data.database.UserStore
+import ru.herman.project.data.network.main.AppSettingEntityDto
+import ru.herman.project.data.network.main.MainApiService
+import ru.herman.project.data.network.main.UserEntityDto
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RefLinkScreen(
-    countReferral: Int,
-    countRewardReferral: Double,
-    refLinkPercent: Int,
-    isReferred: Boolean,
-    myReferralLink: String
+    appSetting: AppSettingEntityDto,
+    mainApiService: MainApiService,
+    userStore: UserStore
 ) {
-    val clipboardManager = LocalClipboardManager.current
     val context = LocalContext.current
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val screenHeightDp = LocalConfiguration.current.screenHeightDp
+
+    var user by remember { mutableStateOf<UserEntityDto?>(null) }
+
+    LaunchedEffect(Unit) {
+        mainApiService.getUserInfo("Bearer ${userStore.getAccessToken()}").body()?.let {
+            user = it
+        }
+    }
+
+    Image(
+        bitmap = Bitmap.createScaledBitmap(
+            BitmapFactory.decodeResource(context.resources, R.drawable.main_background),
+            screenWidthDp,
+            screenHeightDp,
+            false
+        ).asImageBitmap(),
+        contentDescription = null,
+        modifier = Modifier.size(
+            width = screenWidthDp.dp,
+            height = screenHeightDp.dp
+        )
+    )
 
     LazyColumn(
         modifier = Modifier
@@ -64,141 +99,94 @@ fun RefLinkScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                // Рефералы
-                Text(
-                    text = "Рефералы: $countReferral",
-                    color = Color(0xFFE3F2FD),
-                    style = MaterialTheme.typography.h6,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
+                Spacer(Modifier.height(120.dp))
 
                 Text(
-                    text = "Вы заработали: $countRewardReferral",
-                    color = Color(0xFFE3F2FD),
-                    style = MaterialTheme.typography.h6,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    text = context.getString(R.string.referral_benefits, appSetting.referralPercent),
+                    color = Color.White,
+                    fontSize = 18.sp,
+                    textAlign = TextAlign.Center
                 )
 
-                // Описание
-                Text(
-                    text = "Пригласив друзей, вы будете пожизненно получать $refLinkPercent% от их доходов (баллы).",
-                    color = Color(0xFFB0C4DE),
-                    style = MaterialTheme.typography.body1,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
-                )
+                Spacer(Modifier.height(60.dp))
 
-                if (isReferred) {
-                    Card(
+                Row(
+                    modifier = Modifier.fillMaxWidth(0.8f),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = context.getString(R.string.referral_count),
+                        color = Color.White
+                    )
+
+                    Spacer(Modifier.width(10.dp))
+
+                    Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                            .width(80.dp)
+                            .height(40.dp)
+                            .clip(AbsoluteRoundedCornerShape(20.dp))
+                            .background(Color(0xFFE2D8D7)),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.PersonAdd,
-                                contentDescription = "Приглашённый",
-                                tint = androidx.compose.material3.MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = "Вы приглашены в систему",
-                                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-                                color = androidx.compose.material3.MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        }
+                        Text(
+                            text = (user?.countReferral ?: 0).toString(),
+                            color = Color.Black
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(10.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(0.8f),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = context.getString(R.string.referral_earnings),
+                        color = Color.White
+                    )
+
+                    Spacer(Modifier.width(10.dp))
+
+                    Box(
+                        modifier = Modifier
+                            .width(80.dp)
+                            .height(40.dp)
+                            .clip(AbsoluteRoundedCornerShape(20.dp))
+                            .background(Color(0xFFE2D8D7)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = (user?.referralEarnings ?: 0).toString(),
+                            color = Color.Black
+                        )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Ваша реферальная ссылка
-            Text(
-                text = "Ваша реферальная ссылка",
-                color = Color(0xFF748BAD),
-                style = MaterialTheme.typography.subtitle1,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Поле с вашей ссылкой
-                OutlinedTextField(
-                    value = myReferralLink,
-                    onValueChange = { },
-                    readOnly = true,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                    colors = TextFieldDefaults.outlinedTextFieldColors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        containerColor = Color(0xFF2A3B5F),
-                        cursorColor = Color.White,
-                        focusedBorderColor = Color(0xFF4CAF50),
-                        unfocusedBorderColor = Color(0xFF748BAD)
-                    ),
-                    shape = RoundedCornerShape(12.dp)
-                )
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                // Кнопка копирования
-                IconButton(
-                    onClick = {
-                        clipboardManager.setText(AnnotatedString(myReferralLink))
-                        Toast.makeText(context, "Ссылка скопирована", Toast.LENGTH_SHORT).show()
-                    },
-                    modifier = Modifier.size(48.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.ContentCopy,
-                        contentDescription = "Скопировать ссылку",
-                        tint = Color(0xFFE3F2FD)
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(80.dp))
 
             Button(
                 onClick = {
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, myReferralLink)
+                        putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=trc_app.mining&referrer=${user?.referralCode}")
                     }
-                    context.startActivity(Intent.createChooser(shareIntent, "Поделиться ссылкой"))
+                    context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.share_link_title)))
                 },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .height(48.dp),
-                colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFF4CAF50)),
-                shape = AbsoluteRoundedCornerShape(12.dp)
+                colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFF35913A)),
+                shape = AbsoluteRoundedCornerShape(22.dp)
             ) {
                 Text(
-                    text = "Поделиться ссылкой",
-                    color = Color.White,
+                    text = context.getString(R.string.referral_link),
+                    color = Color(0xFFF1C974),
                     style = MaterialTheme.typography.button,
                     fontWeight = FontWeight.Bold
                 )

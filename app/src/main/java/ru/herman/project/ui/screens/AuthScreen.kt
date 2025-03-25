@@ -64,7 +64,7 @@ fun AuthScreen(
                     val response = mainApiService.authenticate(uuid, ref)
                     if (response.isSuccessful) {
                         userStore.saveAccessToken(response.body()!!.accessToken)
-                        navController.navigate("Game")
+                        navController.navigate("Main")
                     } else {
                         errorMessage =
                             response.code().toString() + "-" + response.errorBody().toString()
@@ -77,7 +77,7 @@ fun AuthScreen(
 
     Image(
         bitmap = Bitmap.createScaledBitmap(
-            BitmapFactory.decodeResource(context.resources, if(context.getAdMode()) R.drawable.main_background else R.drawable.bac),
+            BitmapFactory.decodeResource(context.resources, R.drawable.main_background),
             screenWidthDp,
             screenHeightDp,
             false

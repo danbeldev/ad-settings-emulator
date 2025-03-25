@@ -648,7 +648,7 @@ private fun DeleteWithdrawalRequestAlertDialog(
                     shape = AbsoluteRoundedCornerShape(10.dp)
                 ) {
                     Text(
-                        text = "Сменить статус на '${it.title}'",
+                        text = "Сменить статус на '${it.adminTitle}'",
                         textAlign = TextAlign.Center,
                         color = tintColor
                     )

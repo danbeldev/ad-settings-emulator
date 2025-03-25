@@ -97,5 +97,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HermanProject"
+rootProject.name = "TRC_Mining"
 include ':app'
