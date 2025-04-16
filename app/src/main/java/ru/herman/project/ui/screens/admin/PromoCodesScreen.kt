@@ -94,10 +94,10 @@ fun PromoCodesScreen(
     if (showAddDialog) {
         AddPromoCodeDialog(
             onDismiss = { showAddDialog = false },
-            onConfirm = { code, reward ->
+            onConfirm = { code, reward, count ->
                 scope.launch {
                     userStorage.getAccessToken()?.let { token ->
-                        val response = mainApiService.createPromoCode(reward, code, "Bearer $token")
+                        val response = mainApiService.createPromoCode(reward, code, count, "Bearer $token")
                         if (
                             response.isSuccessful
                         ) {
@@ -129,6 +129,7 @@ fun PromoCodeItem(
         ) {
             Text(text = "Код: ${promoCode.code}", style = MaterialTheme.typography.h6)
             Text(text = "Награда: ${promoCode.reward}", style = MaterialTheme.typography.body1)
+            Text(text = "Количества: ${promoCode.count}", style = MaterialTheme.typography.body1)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -149,10 +150,11 @@ fun PromoCodeItem(
 @Composable
 fun AddPromoCodeDialog(
     onDismiss: () -> Unit,
-    onConfirm: (String, Double) -> Unit
+    onConfirm: (String, Double, Int) -> Unit
 ) {
     var code by remember { mutableStateOf("") }
     var reward by remember { mutableStateOf("") }
+    var count by remember { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -167,6 +169,13 @@ fun AddPromoCodeDialog(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done)
                 )
                 OutlinedTextField(
+                    value = count,
+                    onValueChange = { count = it },
+                    label = { Text("Количества") },
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done)
+                )
+                OutlinedTextField(
                     value = reward,
                     onValueChange = { reward = it },
                     label = { Text("Награда") },
@@ -179,7 +188,8 @@ fun AddPromoCodeDialog(
             Button(
                 onClick = {
                     val rewardValue = reward.toDoubleOrNull() ?: 0.0
-                    onConfirm(code, rewardValue)
+                    val countValue = count.toIntOrNull() ?: 0
+                    onConfirm(code, rewardValue, countValue)
                 }
             ) {
                 Text("Добавить")

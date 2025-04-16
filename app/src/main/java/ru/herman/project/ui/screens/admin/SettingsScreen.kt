@@ -89,7 +89,8 @@ fun SettingsScreen(
 
     var supportUrl by remember { mutableStateOf("") } //
     var paymentText by remember { mutableStateOf("") } //
-    var paymentDetailsText by remember { mutableStateOf("") } //
+    var paymentPayeerText by remember { mutableStateOf("") } //
+    var paymentTetherText by remember { mutableStateOf("") } //
 
     var refLinkPercent by remember { mutableStateOf("") } //
     var rate by remember { mutableStateOf("") } //
@@ -145,7 +146,8 @@ fun SettingsScreen(
                 maxSumAutoRequest = main.maxAutoRequestSum.toString()
                 timer = main.timerMs.toString()
                 paymentText = main.paymentText
-                paymentDetailsText = main.paymentDetailsText
+                paymentPayeerText = main.paymentPayeerText
+                paymentTetherText = main.paymentTetherText
             }
 
             settings.appInfo?.let { appInfo ->
@@ -345,10 +347,17 @@ fun SettingsScreen(
                         )
 
                         BaseOutlinedTextField(
-                            label = "Payment Details (text)",
-                            value = paymentDetailsText,
+                            label = "Payment Details (Payeer)",
+                            value = paymentPayeerText,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
-                            onValueChange = { paymentDetailsText = it }
+                            onValueChange = { paymentPayeerText = it }
+                        )
+
+                        BaseOutlinedTextField(
+                            label = "Payment Details (Tether)",
+                            value = paymentTetherText,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                            onValueChange = { paymentTetherText = it }
                         )
 
                         Divider(color = tintColor)
@@ -436,7 +445,8 @@ fun SettingsScreen(
                                     virtualCurrencyRate = 1.0,
                                     timerMs = timer.toLongOrNull() ?: 0,
                                     paymentText = paymentText,
-                                    paymentDetailsText = paymentDetailsText
+                                    paymentPayeerText = paymentPayeerText,
+                                    paymentTetherText = paymentTetherText
                                 ),
                                 appInfo = AppInfoEntityDto(
                                     applicationId = appApplicationId,

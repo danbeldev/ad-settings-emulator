@@ -4,15 +4,15 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "trc_app.mining.admin",
+  "applicationId": "trc_app.mining",
   "variantName": "release",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 74,
-      "versionName": "7.4",
+      "versionCode": 78,
+      "versionName": "7.8",
       "outputFile": "app-release.apk"
     }
   ],

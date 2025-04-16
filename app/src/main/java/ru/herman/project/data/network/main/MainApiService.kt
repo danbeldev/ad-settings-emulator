@@ -18,6 +18,7 @@ interface MainApiService {
     suspend fun createPromoCode(
         @Query("reward") reward: Double,
         @Query("code") code: String,
+        @Query("count") count: Int,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
@@ -173,7 +174,26 @@ interface MainApiService {
         @Query("username") username: String,
         @Header("Authorization") token: String
     ): Response<Unit?>
+
+    @GET("/TRC-Mining/users/referral-report")
+    suspend fun referralReport(
+        @Query("referralCode") referralCode: String,
+        @Query("startData") startDate: String?,
+        @Query("endDate") endDate: String?,
+        @Header("Authorization") token: String
+    ): Response<ReferralReport>
+
+    @POST("/TRC-Mining/users/blocked-until")
+    suspend fun userBlocked(
+        @Header("Authorization") token: String
+    ): Response<Unit?>
 }
+
+data class ReferralReport(
+    val countUser: Int,
+    val countAd: Int,
+    val totalBalance: Double
+)
 
 data class RatingUserDto(
     val id: Int,
@@ -185,7 +205,8 @@ data class PromoCodesDto(
     val id: Int,
     val code: String,
     val reward: Double,
-    val isActive: Boolean
+    val isActive: Boolean,
+    val count: Int?
 )
 
 data class JwtResponseDto(
@@ -229,7 +250,9 @@ data class UserEntityDto(
     val paymentsIsEmpty: Boolean,
     val macroDroidBlocked: Boolean,
     val vpnBlocked: Boolean,
-    val username: String?
+    val username: String?,
+    val blockedUntil: String?,
+    val isBlocked: Boolean
 )
 
 data class AppSettingEntityDto(
@@ -243,7 +266,8 @@ data class AppSettingEntityDto(
     val virtualCurrencyRate: Double,
     val timerMs: Long,
     val paymentText: String,
-    val paymentDetailsText: String,
+    val paymentPayeerText: String,
+    val paymentTetherText: String,
     val appInfo: AppInfoEntityDto,
     val withdrawalLimits: List<WithdrawalLimitEntityDto>
 )
@@ -301,6 +325,7 @@ data class PaymentShortEntityDto(
 data class UserAdminEntityDto(
     val id: Int,
     val deviceId: String,
+    val username: String,
     val balance: Double,
     val dailyAdLimit: Long,
     val dailyAdViewCount: Long,
@@ -334,7 +359,8 @@ data class AppSettingDetailsAdminEntityDto(
     val virtualCurrencyRate: Double,
     val timerMs: Long,
     val paymentText: String,
-    val paymentDetailsText: String,
+    val paymentPayeerText: String,
+    val paymentTetherText: String,
 )
 
 data class AdChanceEntityDto(

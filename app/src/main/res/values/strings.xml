@@ -54,7 +54,7 @@
     <string name="withdrawal_balance">Баланс для вывода вклада</string>
 
     <string name="enter_wallet_number">Введите номер кошелька</string>
-    <string name="minimum_withdrawal_amount">Минимальная сумма для вывода: %s TRC-20</string>
+    <string name="minimum_withdrawal_amount">Минимальная сумма для вывода: %s USDT</string>
     <string name="get">Получить</string>
     <string name="error_with_code">Ошибка: %d</string>
     <string name="request_sent_success">Заявка была отправлена</string>

@@ -216,6 +216,12 @@ fun UserCard(
                 color = MaterialTheme.colors.onSurface.copy(alpha = 0.6f)
             )
 
+            Text(
+                text = "Username: ${user.username}",
+                style = MaterialTheme.typography.body2,
+                color = MaterialTheme.colors.onSurface.copy(alpha = 0.6f)
+            )
+
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(

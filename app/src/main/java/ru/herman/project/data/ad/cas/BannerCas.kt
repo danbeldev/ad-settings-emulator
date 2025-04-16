@@ -9,12 +9,13 @@ import gatewayprotocol.v1.bannerSize
 
 @Composable
 fun BannerCas(
-    modifier: Modifier
+    modifier: Modifier = Modifier,
+    adSize: AdSize = AdSize.BANNER
 ) {
     AndroidView(modifier = modifier, factory = {
         CASBannerView(it).apply {
             bannerSize {
-                size = AdSize.BANNER
+                size = adSize
             }
         }
     })

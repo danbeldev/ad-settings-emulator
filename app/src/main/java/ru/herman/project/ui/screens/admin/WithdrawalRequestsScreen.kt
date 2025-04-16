@@ -9,8 +9,10 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -81,7 +83,7 @@ fun WithdrawalRequestsScreen(
     val context = LocalContext.current
 
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
-    val screenHeightDp = LocalConfiguration.current.screenHeightDp
+    val screenHeightDp = LocalConfiguration.current.screenHeightDp + 50
 
     val scope = rememberCoroutineScope()
     var adminSettings by remember { mutableStateOf<SettingDetailsAdminDto?>(null) }
@@ -585,6 +587,10 @@ fun WithdrawalRequestsScreen(
                         modifier = Modifier.padding(16.dp)
                     )
                 }
+            }
+
+            item {
+                Spacer(Modifier.height(80.dp))
             }
         }
     }

@@ -55,7 +55,7 @@
     <string name="withdrawal_balance">Withdrawal balance</string>
 
     <string name="enter_wallet_number">Enter wallet number</string>
-    <string name="minimum_withdrawal_amount">Minimum withdrawal amount: %s TRC-20</string>
+    <string name="minimum_withdrawal_amount">Minimum withdrawal amount: %s USDT</string>
     <string name="get">Get</string>
     <string name="error_with_code">Error: %d</string>
     <string name="request_sent_success">Request has been sent</string>

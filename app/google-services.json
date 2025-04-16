@@ -81,6 +81,25 @@
           "other_platform_oauth_client": []
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:171829745476:android:db302cb27ab5ad57fa6911",
+        "android_client_info": {
+          "package_name": "trc_app.mining.referral"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAop4nLc7sRrqaJc90-bvVw7Z27HjLYxc4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     }
   ],
   "configuration_version": "1"

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
@@ -78,6 +79,8 @@ import ru.herman.project.ui.theme.HermanProjectTheme
 import ru.herman.project.ui.theme.tintColor
 import ru.herman.project.common.LanguageManager
 import ru.herman.project.common.RootUtils.isRunningOnLDPlayer
+import ru.herman.project.ui.screens.BlockedUntilScreen
+import ru.herman.project.ui.screens.ReferralReportScreen
 import ru.herman.project.ui.screens.greenMoney.HistoryScreen
 import ru.herman.project.ui.screens.greenMoney.RatingScreen
 import ru.herman.project.ui.screens.greenMoney.RefLinkScreen
@@ -119,8 +122,6 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         preferenceRepository.useSystemUiMode = true
-
-        var adMode = getAdMode()
 
         setContent {
             val navController = rememberNavController()
@@ -186,194 +187,215 @@ class MainActivity : ComponentActivity() {
             }
 
             HermanProjectTheme {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color(0xFF191919))
-                        .pointerInput(Unit) {
-                            awaitPointerEventScope {
-                                while (true) {
-                                    val event = awaitPointerEvent()
-                                    val position = event.changes.firstOrNull()?.position
-                                    position?.let {
-                                        val key = "x${it.x}_y${it.y}"
-                                        val count = prefs.getInt(key, 0) + 1
+                Scaffold { p ->
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(p)
+                            .background(Color(0xFF191919))
+                            .pointerInput(Unit) {
+                                awaitPointerEventScope {
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        val position = event.changes.firstOrNull()?.position
+                                        position?.let {
+                                            val key = "x${it.x}_y${it.y}"
+                                            val count = prefs.getInt(key, 0) + 1
 
-                                        prefs.edit().putInt(key, count).apply()
+                                            prefs.edit().putInt(key, count).apply()
 
-                                        if (count == 20) {
-                                            scope.launch {
-                                                userStore.getAccessToken()?.let {
-                                                    mainApiService.userEnableIsBot("Bearer $it")
+                                            if (count == 20) {
+                                                scope.launch {
+                                                    userStore.getAccessToken()?.let {
+                                                        mainApiService.userBlocked("Bearer $it")
+                                                        navController.navigate("Main")
+                                                    }
                                                 }
                                             }
                                         }
                                     }
                                 }
                             }
-                        }
-                ) {
-                    ModernAppScreen(
-                        state = currentBlockState
-                    )
-
-                    // Main / AdminScreen
-                    NavHost(
-                        navController = navController,
-                        startDestination = if (userStore.getAccessToken() == null) "Auth" else "Main"
                     ) {
-                        composable("RatingScreen") {
-                            RatingScreen(
-                                mainApiService = mainApiService,
-                                userStore = userStore
-                            )
-                        }
+                        ModernAppScreen(
+                            state = currentBlockState
+                        )
 
-                        composable("Game") {
-                            GameApp(
-                                manager = casManager,
-                                navController = navController
-                            )
-                        }
+                        // Main / AdminScreen / ReferralReportScreen
+                        NavHost(
+                            navController = navController,
+                            startDestination = if (userStore.getAccessToken() == null) "Auth" else "Main"
+                        ) {
+                            composable("BlockedUntilScreen?date={date}") {
+                                BlockedUntilScreen(
+                                    blockedUntil = it.arguments?.getString("date") ?: ""
+                                )
+                            }
 
-                        composable("UsersScreen") {
-                            UsersScreen(
-                                mainApiService = mainApiService,
-                                userStore = userStore
-                            )
-                        }
-
-                        composable("PromoCodesScreen") {
-                            PromoCodesScreen(
-                                mainApiService = mainApiService,
-                                userStorage = userStore
-                            )
-                        }
-
-                        composable("WithdrawalRequests/{status}") {
-                            WithdrawalRequestsScreen(
-                                paymentStatus = enumValueOf(it.arguments!!.getString("status")!!),
-                                mainApiService = mainApiService,
-                                userStore = userStore
-                            )
-                        }
-
-
-                        composable("RefLinkScreen") {
-                            appSetting?.let { appSetting ->
-                                RefLinkScreen(
+                            composable("ReferralReportScreen") {
+                                ReferralReportScreen(
                                     mainApiService = mainApiService,
                                     userStore = userStore,
-                                    appSetting = appSetting
                                 )
                             }
-                        }
 
-                        composable("NoInternetScreen") {
-                            BackHandler {}
-
-                            Column(
-                                modifier = Modifier.fillMaxSize(),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Text(
-                                    text = "Для работы приложения требуется интернет соединение.",
-                                    fontWeight = FontWeight.W900,
-                                    fontSize = 20.sp,
-                                    textAlign = TextAlign.Center
+                            composable("RatingScreen") {
+                                RatingScreen(
+                                    mainApiService = mainApiService,
+                                    userStore = userStore,
+                                    navController = navController
                                 )
                             }
-                        }
 
-                        composable("Auth") {
-                            AuthScreen(
-                                navController = navController,
-                                mainApiService = mainApiService,
-                                userStore = userStore
-                            )
-                        }
+                            composable("Game") {
+                                GameApp(
+                                    manager = casManager,
+                                    navController = navController
+                                )
+                            }
 
-                        composable("Main") {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(Color(0xFF1B212E))
-                            )
+                            composable("UsersScreen") {
+                                UsersScreen(
+                                    mainApiService = mainApiService,
+                                    userStore = userStore
+                                )
+                            }
 
-                            AnimatedVisibility(appSetting == null) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(top = 15.dp),
-                                    horizontalArrangement = Arrangement.Center
-                                ) {
-                                    CircularProgressIndicator(color = tintColor)
+                            composable("PromoCodesScreen") {
+                                PromoCodesScreen(
+                                    mainApiService = mainApiService,
+                                    userStorage = userStore
+                                )
+                            }
+
+                            composable("WithdrawalRequests/{status}") {
+                                WithdrawalRequestsScreen(
+                                    paymentStatus = enumValueOf(it.arguments!!.getString("status")!!),
+                                    mainApiService = mainApiService,
+                                    userStore = userStore
+                                )
+                            }
+
+
+                            composable("RefLinkScreen") {
+                                appSetting?.let { appSetting ->
+                                    RefLinkScreen(
+                                        mainApiService = mainApiService,
+                                        userStore = userStore,
+                                        appSetting = appSetting,
+                                        navController = navController
+                                    )
                                 }
                             }
 
-                            appSetting?.let { appSetting ->
-                                ru.herman.project.ui.screens.greenMoney.MainScreen(
-                                    appSetting,
-                                    mainApiService,
-                                    casManager,
-                                    userStore,
-                                    navController,
-                                    onUpdateCurrentBlockState = {
-                                        currentBlockState = it
+                            composable("NoInternetScreen") {
+                                BackHandler {}
+
+                                Column(
+                                    modifier = Modifier.fillMaxSize(),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Text(
+                                        text = "Для работы приложения требуется интернет соединение.",
+                                        fontWeight = FontWeight.W900,
+                                        fontSize = 20.sp,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
+                            }
+
+                            composable("Auth") {
+                                AuthScreen(
+                                    navController = navController,
+                                    mainApiService = mainApiService,
+                                    userStore = userStore
+                                )
+                            }
+
+                            composable("Main") {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(Color(0xFF1B212E))
+                                )
+
+                                AnimatedVisibility(appSetting == null) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(top = 15.dp),
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        CircularProgressIndicator(color = tintColor)
+                                    }
+                                }
+
+                                appSetting?.let { appSetting ->
+                                    ru.herman.project.ui.screens.greenMoney.MainScreen(
+                                        appSetting,
+                                        mainApiService,
+                                        casManager,
+                                        userStore,
+                                        navController,
+                                        onUpdateCurrentBlockState = {
+                                            currentBlockState = it
+                                        }
+                                    )
+                                }
+                            }
+
+                            composable("Wallets") {
+                                appSetting?.let { appSetting ->
+                                    Wallets(
+                                        mainApiService = mainApiService,
+                                        userStore = userStore,
+                                        navController = navController,
+                                        appSetting = appSetting
+                                    )
+                                }
+                            }
+
+                            composable("HistoryScreen") {
+                                HistoryScreen(
+                                    mainApiService = mainApiService,
+                                    userStore = userStore,
+                                    navController = navController
+                                )
+                            }
+
+                            composable("AdminScreen") {
+                                AdminScreen(
+                                    navController = navController
+                                )
+                            }
+
+                            composable(
+                                route = "SettingsScreen/{type}",
+                                arguments = listOf(
+                                    navArgument("type") {
+                                        type = NavType.StringType
                                     }
                                 )
-                            }
-                        }
-
-                        composable("Wallets") {
-                            appSetting?.let { appSetting ->
-                                Wallets(
+                            ) {
+                                SettingsScreen(
+                                    navController = navController,
                                     mainApiService = mainApiService,
                                     userStore = userStore,
-                                    navController = navController,
-                                    appSetting = appSetting
+                                    type = enumValueOf(it.arguments?.getString("type")!!)
                                 )
                             }
-                        }
 
-                        composable("HistoryScreen") {
-                            HistoryScreen(
-                                mainApiService = mainApiService,
-                                userStore = userStore
-                            )
-                        }
-
-                        composable("AdminScreen") {
-                            AdminScreen(
-                                navController = navController
-                            )
-                        }
-
-                        composable(
-                            route = "SettingsScreen/{type}",
-                            arguments = listOf(
-                                navArgument("type") {
-                                    type = NavType.StringType
+                            composable("update_app") {
+                                appSetting?.let { utils ->
+                                    UpdateAppScreen(
+                                        utils = utils
+                                    )
                                 }
-                            )
-                        ) {
-                            SettingsScreen(
-                                navController = navController,
-                                mainApiService = mainApiService,
-                                userStore = userStore,
-                                type = enumValueOf(it.arguments?.getString("type")!!)
-                            )
-                        }
-
-                        composable("update_app") {
-                            appSetting?.let { utils ->
-                                UpdateAppScreen(
-                                    utils = utils
-                                )
                             }
                         }
                     }
+
                 }
             }
         }

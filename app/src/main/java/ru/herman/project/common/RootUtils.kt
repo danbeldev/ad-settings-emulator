@@ -36,6 +36,7 @@ import java.io.InputStreamReader
 import java.net.InetAddress
 import java.net.NetworkInterface
 import java.net.SocketException
+import java.text.DecimalFormat
 import java.util.Collections
 import java.util.Date
 import java.util.Locale
@@ -620,4 +621,13 @@ object RootUtils {
 
         return false
     }
+}
+
+
+fun Double.toPlainString(pattern: String = "#.################"): String {
+    val df = DecimalFormat(pattern)
+    df.decimalFormatSymbols = DecimalFormat().decimalFormatSymbols.apply {
+        decimalSeparator = '.'
+    }
+    return df.format(this)
 }

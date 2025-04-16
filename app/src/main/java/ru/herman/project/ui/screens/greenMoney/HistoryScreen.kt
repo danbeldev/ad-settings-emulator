@@ -20,8 +20,10 @@ import androidx.compose.material.Button
 import androidx.compose.material.Card
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,14 +33,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import org.joda.time.DateTime
 import org.joda.time.format.DateTimeFormat
 import ru.herman.project.R
+import ru.herman.project.common.toPlainString
 import ru.herman.project.data.database.UserStore
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentShortEntityDto
@@ -49,7 +54,8 @@ val outputFormatter = DateTimeFormat.forPattern("dd-MM-yyyy HH:mm")
 @Composable
 fun HistoryScreen(
     mainApiService: MainApiService,
-    userStore: UserStore
+    userStore: UserStore,
+    navController: NavController
 ) {
     val context = LocalContext.current
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
@@ -74,47 +80,73 @@ fun HistoryScreen(
         }
     }
 
-    Image(
-        bitmap = Bitmap.createScaledBitmap(
-            BitmapFactory.decodeResource(context.resources, R.drawable.main_background),
-            screenWidthDp,
-            screenHeightDp,
-            false
-        ).asImageBitmap(),
-        contentDescription = null,
-        modifier = Modifier.size(
-            width = screenWidthDp.dp,
-            height = screenHeightDp.dp
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        Image(
+            bitmap = Bitmap.createScaledBitmap(
+                BitmapFactory.decodeResource(context.resources, R.drawable.main_background),
+                screenWidthDp,
+                screenHeightDp,
+                false
+            ).asImageBitmap(),
+            contentDescription = null,
+            modifier = Modifier.size(
+                width = screenWidthDp.dp,
+                height = screenHeightDp.dp
+            )
         )
-    )
 
-    Column {
-        Spacer(Modifier.height(30.dp))
-        when {
-            isLoading -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
-                }
-            }
-            errorMessage != null -> {
-                ErrorView(errorMessage!!)
-            }
-            else -> {
-                LazyColumn {
-                    items(withdrawalRequests ?: emptyList(), key = { it.id }) {
-                        History(
-                            item = it,
-                            onClick = {}
-                        )
+        Column {
+            Spacer(Modifier.height(30.dp))
+            when {
+                isLoading -> {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
                     }
+                }
+                errorMessage != null -> {
+                    ErrorView(errorMessage!!)
+                }
+                else -> {
+                    LazyColumn {
 
-                    item {
-                        Spacer(Modifier.height(80.dp))
+                        item {
+                            Spacer(Modifier.height(20.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.Start
+                            ) {
+                                IconButton(onClick = {
+                                    navController.navigateUp()
+                                }) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.back),
+                                        contentDescription = null,
+                                        tint = Color(0xFF54B031),
+                                        modifier = Modifier.size(35.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        items(withdrawalRequests ?: emptyList(), key = { it.id }) {
+                            History(
+                                item = it,
+                                onClick = {}
+                            )
+                        }
+
+                        item {
+                            Spacer(Modifier.height(80.dp))
+                        }
                     }
                 }
             }
         }
     }
+
 }
 
 @Composable
@@ -177,7 +209,7 @@ private fun History(
 
                 // Сумма
                 Text(
-                    text = "${"%.2f".format(item.paymentAmount)} ₽",
+                    text = "${item.paymentAmount.toPlainString()} $",
                     color = Color(0xFFE3F2FD),
                     style = MaterialTheme.typography.body1,
                     fontWeight = FontWeight.Bold,
