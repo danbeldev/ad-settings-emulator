@@ -46,7 +46,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.forntoh.twofoureight.store.PreferenceRepository
 import com.forntoh.twofoureight.ui.GameApp
-import com.forntoh.twofoureight.ui.components.getAdMode
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
@@ -79,8 +78,10 @@ import ru.herman.project.ui.theme.HermanProjectTheme
 import ru.herman.project.ui.theme.tintColor
 import ru.herman.project.common.LanguageManager
 import ru.herman.project.common.RootUtils.isRunningOnLDPlayer
+import ru.herman.project.data.network.DefaultMainApiService
 import ru.herman.project.ui.screens.BlockedUntilScreen
 import ru.herman.project.ui.screens.ReferralReportScreen
+import ru.herman.project.ui.screens.admin.CountriesScreen
 import ru.herman.project.ui.screens.greenMoney.HistoryScreen
 import ru.herman.project.ui.screens.greenMoney.RatingScreen
 import ru.herman.project.ui.screens.greenMoney.RefLinkScreen
@@ -102,16 +103,24 @@ class MainActivity : ComponentActivity() {
     private var connectivityReceiver: ConnectivityReceiver? = null
     private val preferenceRepository: PreferenceRepository by lazy { PreferenceRepository(this) }
 
-    private val mainApiService = Retrofit.Builder()
-        .baseUrl("https://api.matstart.ru")
-        .addConverterFactory(GsonConverterFactory.create())
-        .client(
-            OkHttpClient.Builder()
-                .addInterceptor(ApiInterceptor())
+    private val mainApiService = createMainApiService()
+
+    private fun createMainApiService(): MainApiService {
+        return try {
+            Retrofit.Builder()
+                .baseUrl("https://api.matstart.ru")
+                .addConverterFactory(GsonConverterFactory.create())
+                .client(
+                    OkHttpClient.Builder()
+                        .addInterceptor(ApiInterceptor())
+                        .build()
+                )
                 .build()
-        )
-        .build()
-        .create<MainApiService>()
+                .create<MainApiService>()
+        }catch (e: Exception) {
+            DefaultMainApiService()
+        }
+    }
 
     @OptIn(ExperimentalPermissionsApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -125,54 +134,54 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val navController = rememberNavController()
-            val scope = rememberCoroutineScope()
 
             var appSetting by remember { mutableStateOf<AppSettingEntityDto?>(null) }
             val adIdManager = remember { AdIdManager(this) }
-            val casManager = remember { CasManager(this) }
+            val casManager = remember { CasManager() }
             var currentBlockState by remember { mutableStateOf<ModernAppScreenState?>(null) }
-            val prefs = remember { getSharedPreferences("touch_prefs", Context.MODE_PRIVATE) }
 
             LaunchedEffect(key1 = Unit) {
-                Log.e("getUUID", getUUID())
+                try {
+                    Log.e("getUUID", getUUID())
 
-                connectivityReceiver = ConnectivityReceiver { isConnected ->
-                    if (!isConnected) {
-                        navController.navigate("NoInternetScreen") {
-                            popUpTo("NoInternetScreen") { inclusive = true }
+                    connectivityReceiver = ConnectivityReceiver { isConnected ->
+                        if (!isConnected) {
+                            navController.navigate("NoInternetScreen") {
+                                popUpTo("NoInternetScreen") { inclusive = true }
+                            }
                         }
                     }
-                }
 
-                registerReceiver(
-                    connectivityReceiver,
-                    IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
-                )
-
-                ProcessLifecycleOwner.get().lifecycle.addObserver(
-                    UserStatusManager(
-                        mainApiService,
-                        userStore,
-                        onBlock = {
-                            currentBlockState = ModernAppScreenState.BLOCK_IP_ADDRESS
-                        }
+                    registerReceiver(
+                        connectivityReceiver,
+                        IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
                     )
-                )
 
-                if (checkAdIdAndBan(this@MainActivity, adIdManager)) {
-                    currentBlockState = ModernAppScreenState.BLOCK_ROOT
-                }
+                    ProcessLifecycleOwner.get().lifecycle.addObserver(
+                        UserStatusManager(
+                            mainApiService,
+                            userStore,
+                            onBlock = {
+                                currentBlockState = ModernAppScreenState.BLOCK_IP_ADDRESS
+                            }
+                        )
+                    )
 
-                if (isRunningOnLDPlayer(this@MainActivity)) {
-                    currentBlockState = ModernAppScreenState.BLOCK_EMULATOR
-                }
-
-                appSetting = mainApiService.getAppSettings().body()
-                if (appSetting != null) {
-                    if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
-                        navController.navigate("update_app")
+                    if (checkAdIdAndBan(this@MainActivity, adIdManager)) {
+                        currentBlockState = ModernAppScreenState.BLOCK_ROOT
                     }
-                }
+
+//                    if (isRunningOnLDPlayer(this@MainActivity)) {
+//                        currentBlockState = ModernAppScreenState.BLOCK_EMULATOR
+//                    }
+
+                    appSetting = mainApiService.getAppSettings().body()
+                    if (appSetting != null) {
+                        if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
+                            navController.navigate("update_app")
+                        }
+                    }
+                }catch (_: Exception) {}
             }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -193,29 +202,29 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .padding(p)
                             .background(Color(0xFF191919))
-                            .pointerInput(Unit) {
-                                awaitPointerEventScope {
-                                    while (true) {
-                                        val event = awaitPointerEvent()
-                                        val position = event.changes.firstOrNull()?.position
-                                        position?.let {
-                                            val key = "x${it.x}_y${it.y}"
-                                            val count = prefs.getInt(key, 0) + 1
-
-                                            prefs.edit().putInt(key, count).apply()
-
-                                            if (count == 20) {
-                                                scope.launch {
-                                                    userStore.getAccessToken()?.let {
-                                                        mainApiService.userBlocked("Bearer $it")
-                                                        navController.navigate("Main")
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
+//                            .pointerInput(Unit) {
+//                                awaitPointerEventScope {
+//                                    while (true) {
+//                                        val event = awaitPointerEvent()
+//                                        val position = event.changes.firstOrNull()?.position
+//                                        position?.let {
+//                                            val key = "x${it.x}_y${it.y}"
+//                                            val count = prefs.getInt(key, 0) + 1
+//
+//                                            prefs.edit().putInt(key, count).apply()
+//
+//                                            if (count == 20) {
+//                                                scope.launch {
+//                                                    userStore.getAccessToken()?.let {
+//                                                        mainApiService.userBlocked("Bearer $it")
+//                                                        navController.navigate("Main")
+//                                                    }
+//                                                }
+//                                            }
+//                                        }
+//                                    }
+//                                }
+//                            }
                     ) {
                         ModernAppScreen(
                             state = currentBlockState
@@ -229,6 +238,13 @@ class MainActivity : ComponentActivity() {
                             composable("BlockedUntilScreen?date={date}") {
                                 BlockedUntilScreen(
                                     blockedUntil = it.arguments?.getString("date") ?: ""
+                                )
+                            }
+
+                            composable("CountriesScreen") {
+                                CountriesScreen(
+                                    mainApiService = mainApiService,
+                                    userStore = userStore
                                 )
                             }
 
@@ -423,7 +439,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        unregisterReceiver(connectivityReceiver)
+        try {
+            unregisterReceiver(connectivityReceiver)
+        }catch (e: Exception) {}
     }
 
 }

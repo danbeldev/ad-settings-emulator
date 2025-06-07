@@ -77,6 +77,7 @@ interface MainApiService {
     @GET("/TRC-Mining/payment/admin")
     suspend fun getAllPaymentsAdmin(
         @Query("status") status: PaymentStatus,
+        @Query("userId") userId: Int?,
         @Query("offset") offset: Int? = 0,
         @Query("limit") limit: Int? = 20,
         @Header("Authorization") token: String
@@ -187,7 +188,25 @@ interface MainApiService {
     suspend fun userBlocked(
         @Header("Authorization") token: String
     ): Response<Unit?>
+
+    @GET("/TRC-Mining/users/countries")
+    suspend fun getAllCountries(
+        @Header("Authorization") token: String
+    ): Response<List<BlockedCountryEntity>>
+
+    @PATCH("/TRC-Mining/users/countries/{id}")
+    suspend fun updateBlockedIp(
+        @Path("id") id: String,
+        @Query("value") value: Boolean,
+        @Header("Authorization") token: String
+    ): Response<Unit?>
 }
+
+data class BlockedCountryEntity(
+    val countryCode: String,
+    val blocked: Boolean,
+    val name: String
+)
 
 data class ReferralReport(
     val countUser: Int,
@@ -310,7 +329,11 @@ data class PaymentEntityDto(
     val isAutoWithdrawal: Boolean,
     val paymentType: PaymentType,
     val createdAt: String,
-    val message: String?
+    val message: String?,
+    val onlineUpdateCount: Int?,
+    val totalOnlineSeconds: Long?,
+    val lastOnlineAt: String?,
+    val lastOfflineAt: String?
 )
 
 data class PaymentShortEntityDto(

@@ -51,7 +51,6 @@ import ru.herman.project.data.network.main.AppSettingEntityDto
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.UserEntityDto
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RefLinkScreen(
     appSetting: AppSettingEntityDto,

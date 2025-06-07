@@ -30,7 +30,6 @@ import androidx.navigation.NavController
 import com.android.installreferrer.api.InstallReferrerClient
 import com.android.installreferrer.api.InstallReferrerStateListener
 import com.android.installreferrer.api.ReferrerDetails
-import com.forntoh.twofoureight.ui.components.getAdMode
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.herman.project.R
@@ -57,22 +56,24 @@ fun AuthScreen(
     LaunchedEffect(key1 = Unit, block = {
         delay(2000L)
         val uuid = context.getUUID()
-        getInstallReferrer(
-            context = context,
-            onFinished = { ref ->
-                scope.launch {
-                    val response = mainApiService.authenticate(uuid, ref)
-                    if (response.isSuccessful) {
-                        userStore.saveAccessToken(response.body()!!.accessToken)
-                        navController.navigate("Main")
-                    } else {
-                        errorMessage =
-                            response.code().toString() + "-" + response.errorBody().toString()
-                        isError = true
+        try {
+            getInstallReferrer(
+                context = context,
+                onFinished = { ref ->
+                    scope.launch {
+                        val response = mainApiService.authenticate(uuid, ref)
+                        if (response.isSuccessful) {
+                            userStore.saveAccessToken(response.body()!!.accessToken)
+                            navController.navigate("Main")
+                        } else {
+                            errorMessage =
+                                response.code().toString() + "-" + response.errorBody().toString()
+                            isError = true
+                        }
                     }
                 }
-            }
-        )
+            )
+        }catch (_: Exception){}
     })
 
     Image(

@@ -192,6 +192,25 @@ fun AdminScreen(
                 )
             }
 
+            Button(
+                modifier = Modifier
+                    .padding(horizontal = 15.dp, vertical = 5.dp)
+                    .fillMaxWidth()
+                    .height(60.dp),
+                shape = AbsoluteRoundedCornerShape(15.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = tintColor
+                ),
+                onClick = {
+                    navController.navigate("CountriesScreen")
+                }
+            ) {
+                Text(
+                    text = "Страны",
+                    color = primaryText
+                )
+            }
+
             SettingsType.entries.forEach { type ->
                 if (!type.hide) {
                     Button(

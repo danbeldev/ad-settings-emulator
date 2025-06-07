@@ -9,7 +9,8 @@ import ru.herman.project.data.network.main.PaymentStatus
 class PaymentsPagingSource(
     private val mainApiService: MainApiService,
     private val token: String,
-    private val status: PaymentStatus
+    private val status: PaymentStatus,
+    private val userId: Int?
 ) : PagingSource<Int, PaymentEntityDto>() {
 
     override fun getRefreshKey(state: PagingState<Int, PaymentEntityDto>): Int? {
@@ -24,7 +25,8 @@ class PaymentsPagingSource(
                 offset = nextPage,
                 limit = 20,
                 token = token,
-                status = status
+                status = status,
+                userId = userId
             ).body()!!
 
             LoadResult.Page(

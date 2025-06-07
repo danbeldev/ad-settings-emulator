@@ -15,8 +15,8 @@ android {
         applicationId "trc_app.mining" // .referral .admin
         minSdk 24
         targetSdk 35
-        versionCode 78
-        versionName "7.8"
+        versionCode 81
+        versionName "8.1"
 
         buildConfigField "String", "API_KEY", "\"aP3!fT7&^Qb9^dR5#Gk2@zM1*Lw8&cJ4%Vx0\""
         buildConfigField "String", "BASE_API_KEY", "\"B7nF3kL9qR2T5vG8wJ4dX6zY1cV0mP9A8xQpD5JhM2W6rK4LqXKP1N0bS3TfZ7\""

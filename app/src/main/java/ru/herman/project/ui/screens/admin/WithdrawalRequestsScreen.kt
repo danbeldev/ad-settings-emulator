@@ -1,5 +1,6 @@
 package ru.herman.project.ui.screens.admin
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.widget.Toast
@@ -98,7 +99,6 @@ fun WithdrawalRequestsScreen(
     }
 
     val withdrawalRequests =  viewModel.paymentsFlow.collectAsLazyPagingItems()
-
 
     LaunchedEffect(Unit, block = {
         mainApiService.getAdminSettings("Bearer " + userStore.getAccessToken()).body()?.let { settings ->
@@ -420,6 +420,30 @@ fun WithdrawalRequestsScreen(
                             )
                         }
 
+                        InfoText(
+                            label = "Количество обновлений статуса",
+                            value = item.onlineUpdateCount.toString(),
+                            context = context
+                        )
+
+                        InfoText(
+                            label = "Время в онлайне",
+                            value = formatDuration(item.totalOnlineSeconds),
+                            context = context
+                        )
+
+                        InfoText(
+                            label = "Последний раз в онлайне",
+                            value = outputFormatter.print(DateTime(item.lastOnlineAt)),
+                            context = context
+                        )
+
+                        InfoText(
+                            label = "Последний раз в офлайне",
+                            value = outputFormatter.print(DateTime(item.lastOfflineAt)),
+                            context = context
+                        )
+
                         Text(
                             text = "Количество рекламы ${item.adViewCount}",
                             color = tintColor,
@@ -555,6 +579,31 @@ fun WithdrawalRequestsScreen(
                                 .fillMaxWidth()
                                 .padding(5.dp),
                             onClick = {
+                                if (viewModel.userId.value == null)
+                                    viewModel.setUserId(item.user.id)
+                                else
+                                    viewModel.setUserId(null)
+
+                                Toast.makeText(context, "Загрузка...", Toast.LENGTH_LONG).show()
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = tintColor
+                            )
+                        ) {
+                            Text(
+                                text = if (viewModel.userId.value == null)
+                                    "Другие заявки пользователя"
+                                else
+                                    "Все заявки",
+                                color = primaryText
+                            )
+                        }
+
+                        Button(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(5.dp),
+                            onClick = {
                                 deleteWithdrawalRequest = item
                             },
                             colors = ButtonDefaults.buttonColors(
@@ -662,4 +711,27 @@ private fun DeleteWithdrawalRequestAlertDialog(
             }
         }
     )
+}
+
+@Composable
+fun InfoText(label: String, value: String, context: Context) {
+    Text(
+        text = "$label: ${if (value == "null") "-" else value}",
+        color = primaryText,
+        modifier = Modifier
+            .padding(5.dp)
+            .pointerInput(Unit) {
+                detectTapGestures(onLongPress = {
+                    setClipboard(context, value)
+                })
+            }
+    )
+}
+
+fun formatDuration(seconds: Long?): String {
+    seconds ?: return "-"
+    val h = seconds / 3600
+    val m = (seconds % 3600) / 60
+    val s = seconds % 60
+    return String.format("%02d:%02d:%02d", h, m, s)
 }

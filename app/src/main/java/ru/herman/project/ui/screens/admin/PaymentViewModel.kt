@@ -7,7 +7,11 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import ru.herman.project.data.database.UserStore
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentEntityDto
@@ -20,13 +24,24 @@ class PaymentViewModel(
     private val status: PaymentStatus
 ) : ViewModel() {
 
-    val paymentsFlow: Flow<PagingData<PaymentEntityDto>> = Pager(pagingSourceFactory = {
-        PaymentsPagingSource(
-            mainApiService = mainApiService,
-            token = "Bearer " + userStore.getAccessToken(),
-            status = status
-        )
-    }, config = PagingConfig(pageSize = 20)).flow.cachedIn(viewModelScope)
+    private val _userId = MutableStateFlow<Int?>(null)
+    val userId: StateFlow<Int?> = _userId
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val paymentsFlow: Flow<PagingData<PaymentEntityDto>> = _userId.flatMapLatest {
+        Pager(pagingSourceFactory = {
+            PaymentsPagingSource(
+                mainApiService = mainApiService,
+                token = "Bearer " + userStore.getAccessToken(),
+                status = status,
+                userId = it
+            )
+        }, config = PagingConfig(pageSize = 20)).flow.cachedIn(viewModelScope)
+    }
+
+    fun setUserId(id: Int?) {
+        _userId.value = id
+    }
 }
 
 class PaymentViewModelFactory(
