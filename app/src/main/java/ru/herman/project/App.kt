@@ -18,7 +18,7 @@ import com.cleversolutions.ads.android.CAS
 class App : Application() {
 
     companion object {
-        const val CAS_ID = "demo"
+        const val CAS_ID = "ru.inovategames.extraball"
 
         lateinit var adManager: MediationManager
     }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TRC Mining</string>
+    <string name="app_name">Ad settings</string>
     <string name="action_undo">UNDO</string>
     <string name="action_new">NEW</string>
     <string name="score">SCORE</string>
@@ -23,6 +23,9 @@
 
     <string name="block_emulator_title">Emulator usage prohibited</string>
     <string name="block_emulator_message">The app doesn\'t support running on emulators.</string>
+
+    <string name="block_country_title">"Доступ ограничен.</string>
+    <string name="block_country_message">"В вашей стране приложение не доступно, используйте VPN.</string>
 
     <string name="enter_promocode">Enter promo code</string>
     <string name="success">Success</string>
@@ -55,7 +58,7 @@
     <string name="withdrawal_balance">Withdrawal balance</string>
 
     <string name="enter_wallet_number">Enter wallet number</string>
-    <string name="minimum_withdrawal_amount">Minimum withdrawal amount: %s USDT</string>
+    <string name="minimum_withdrawal_amount">Minimum withdrawal amount: %s $</string>
     <string name="get">Get</string>
     <string name="error_with_code">Error: %d</string>
     <string name="request_sent_success">Request has been sent</string>

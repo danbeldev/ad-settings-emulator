@@ -79,6 +79,7 @@ import ru.herman.project.ui.theme.tintColor
 import ru.herman.project.common.LanguageManager
 import ru.herman.project.common.RootUtils.isRunningOnLDPlayer
 import ru.herman.project.data.network.DefaultMainApiService
+import ru.herman.project.ui.MockMainScreen
 import ru.herman.project.ui.screens.BlockedUntilScreen
 import ru.herman.project.ui.screens.ReferralReportScreen
 import ru.herman.project.ui.screens.admin.CountriesScreen
@@ -108,7 +109,7 @@ class MainActivity : ComponentActivity() {
     private fun createMainApiService(): MainApiService {
         return try {
             Retrofit.Builder()
-                .baseUrl("https://api.matstart.ru")
+                .baseUrl("https://matstart.ru")
                 .addConverterFactory(GsonConverterFactory.create())
                 .client(
                     OkHttpClient.Builder()
@@ -117,7 +118,7 @@ class MainActivity : ComponentActivity() {
                 )
                 .build()
                 .create<MainApiService>()
-        }catch (e: Exception) {
+        } catch (e: Exception) {
             DefaultMainApiService()
         }
     }
@@ -161,8 +162,9 @@ class MainActivity : ComponentActivity() {
                         UserStatusManager(
                             mainApiService,
                             userStore,
+                            onIsOnline = {},
                             onBlock = {
-                                currentBlockState = ModernAppScreenState.BLOCK_IP_ADDRESS
+                                currentBlockState = it
                             }
                         )
                     )
@@ -176,12 +178,13 @@ class MainActivity : ComponentActivity() {
 //                    }
 
                     appSetting = mainApiService.getAppSettings().body()
-                    if (appSetting != null) {
-                        if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version || BuildConfig.APPLICATION_ID != appSetting!!.appInfo.applicationId) {
-                            navController.navigate("update_app")
-                        }
-                    }
-                }catch (_: Exception) {}
+//                    if (appSetting != null) {
+//                        if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version) {
+//                            navController.navigate("update_app")
+//                        }
+//                    }
+                } catch (_: Exception) {
+                }
             }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -195,46 +198,35 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            HermanProjectTheme {
-                Scaffold { p ->
+            HermanProjectTheme(
+                dynamicColor = false
+            ) {
+                Scaffold(
+                    containerColor = Color(0xFF191919)
+                ) { p ->
                     Surface(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(p)
                             .background(Color(0xFF191919))
-//                            .pointerInput(Unit) {
-//                                awaitPointerEventScope {
-//                                    while (true) {
-//                                        val event = awaitPointerEvent()
-//                                        val position = event.changes.firstOrNull()?.position
-//                                        position?.let {
-//                                            val key = "x${it.x}_y${it.y}"
-//                                            val count = prefs.getInt(key, 0) + 1
-//
-//                                            prefs.edit().putInt(key, count).apply()
-//
-//                                            if (count == 20) {
-//                                                scope.launch {
-//                                                    userStore.getAccessToken()?.let {
-//                                                        mainApiService.userBlocked("Bearer $it")
-//                                                        navController.navigate("Main")
-//                                                    }
-//                                                }
-//                                            }
-//                                        }
-//                                    }
-//                                }
-//                            }
                     ) {
                         ModernAppScreen(
-                            state = currentBlockState
+                            state = currentBlockState,
+                            navController = navController
                         )
 
-                        // Main / AdminScreen / ReferralReportScreen
+                        // MockMainScreen / AdminScreen / ReferralReportScreen
                         NavHost(
                             navController = navController,
-                            startDestination = if (userStore.getAccessToken() == null) "Auth" else "Main"
+                            startDestination = if (userStore.getAccessToken() == null) "Auth" else "MockMainScreen"
                         ) {
+                            composable("MockMainScreen") {
+                                MockMainScreen(
+                                    navController = navController,
+                                    casManager = casManager
+                                )
+                            }
+
                             composable("BlockedUntilScreen?date={date}") {
                                 BlockedUntilScreen(
                                     blockedUntil = it.arguments?.getString("date") ?: ""
@@ -441,7 +433,8 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
         try {
             unregisterReceiver(connectivityReceiver)
-        }catch (e: Exception) {}
+        } catch (e: Exception) {
+        }
     }
 
 }

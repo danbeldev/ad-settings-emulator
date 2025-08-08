@@ -7,11 +7,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ru.herman.project.data.database.UserStore
 import ru.herman.project.data.network.main.MainApiService
+import ru.herman.project.ui.screens.ModernAppScreenState
 
 class UserStatusManager(
     private val mainApiService: MainApiService,
     private val userStore: UserStore,
-    private val onBlock: () -> Unit
+    private val onIsOnline: () -> Unit,
+    private val onBlock: (ModernAppScreenState) -> Unit
 ) : DefaultLifecycleObserver {
 
     private var updateInOnlineSuccess = false
@@ -33,8 +35,15 @@ class UserStatusManager(
     private suspend fun sendUserStatus(isOnline: Boolean) {
         try {
             userStore.getAccessToken()?.let {
-                val isSuccess = mainApiService.updateStatus(isOnline, "Bearer $it").body() == true
-                if (!isSuccess) onBlock() else updateInOnlineSuccess = true
+                val isSuccess = mainApiService.updateStatus(isOnline, "Bearer $it")
+                if (isSuccess.code() == 504) {
+                    onBlock(ModernAppScreenState.BLOCK_COUNTRY)
+                } else if (isSuccess.body() == false) {
+                    onBlock(ModernAppScreenState.BLOCK_IP_ADDRESS)
+                }else {
+                    updateInOnlineSuccess = true
+                    onIsOnline()
+                }
             }
         }catch (_: Exception) {}
     }

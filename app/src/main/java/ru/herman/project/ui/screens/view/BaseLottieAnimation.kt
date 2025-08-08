@@ -13,7 +13,8 @@ enum class LottieAnimationType(@RawRes val resId: Int) {
     PASS(R.raw.welcome),
     REPORT(R.raw.report),
     EMPTY(R.raw.empty),
-    LEVEL(R.raw.level)
+    LEVEL(R.raw.level),
+    START(R.raw.start)
 }
 
 @Composable

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">TRC Mining</string>
+    <string name="app_name">Ad settings</string>
     <string name="action_undo">ОТМЕНИТЬ</string>
     <string name="action_new">НОВАЯ</string>
     <string name="score">СЧЕТ</string>
@@ -22,6 +22,9 @@
 
     <string name="block_emulator_title">Запрещено использование эмулятора</string>
     <string name="block_emulator_message">Приложение не поддерживает запуск на эмуляторах.</string>
+
+    <string name="block_country_title">"Доступ ограничен.</string>
+    <string name="block_country_message">"В вашей стране приложение не доступно, используйте VPN.</string>
 
     <string name="enter_promocode">Введите промокод</string>
     <string name="success">Успешно</string>
@@ -54,7 +57,7 @@
     <string name="withdrawal_balance">Баланс для вывода вклада</string>
 
     <string name="enter_wallet_number">Введите номер кошелька</string>
-    <string name="minimum_withdrawal_amount">Минимальная сумма для вывода: %s USDT</string>
+    <string name="minimum_withdrawal_amount">Минимальная сумма для вывода: %s $</string>
     <string name="get">Получить</string>
     <string name="error_with_code">Ошибка: %d</string>
     <string name="request_sent_success">Заявка была отправлена</string>

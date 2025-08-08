@@ -75,5 +75,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TRC_Mining"
+rootProject.name = "ad-settings"
 include ':app'

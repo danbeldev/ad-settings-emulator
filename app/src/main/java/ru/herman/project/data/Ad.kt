@@ -121,6 +121,10 @@ class Ad(
         }
     }
 
+    fun showInternal() {
+        interstitialCas.show()
+    }
+
     // Функция проверки, активен ли бан
     fun isBanned(): Boolean {
         val currentTime = System.currentTimeMillis()

@@ -1,5 +1,6 @@
 package ru.herman.project.ui.screens
 
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.size
@@ -9,6 +10,11 @@ import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -16,9 +22,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import ru.herman.project.common.RootUtils.setClipboard
 import ru.herman.project.common.getUUID
 import ru.herman.project.R
+import ru.herman.project.ui.AdModeType
+import ru.herman.project.ui.getEnableAdMode
 
 enum class ModernAppScreenState(
     @StringRes val titleRes: Int,
@@ -55,22 +64,45 @@ enum class ModernAppScreenState(
         messageRes = R.string.block_emulator_message,
         icon = Icons.Filled.Warning,
         iconColor = { MaterialTheme.colorScheme.tertiary }
-    )
+    ),
+    BLOCK_COUNTRY(
+        titleRes = R.string.block_country_title,
+        messageRes = R.string.block_country_message,
+        icon = Icons.Filled.Warning,
+        iconColor = { MaterialTheme.colorScheme.error }
+    ),
 }
 
 
 @Composable
-fun ModernAppScreen(state: ModernAppScreenState?, onDismiss: () -> Unit = {}) {
+fun ModernAppScreen(
+    state: ModernAppScreenState?,
+    navController: NavController,
+    onDismiss: () -> Unit = {}
+) {
+    val context = LocalContext.current
+
     state?.let {
-        BackHandler { }
-        StateAlertDialog(
-            title = stringResource(state.titleRes),
-            message = stringResource(state.messageRes),
-            icon = state.icon,
-            iconColor = state.iconColor(),
-            state = state,
-            onDismiss = onDismiss
-        )
+        var check by remember { mutableStateOf<Boolean?>(false) }
+
+        LaunchedEffect(check) {
+            if (check != null) {
+                check = if (context.getEnableAdMode() == AdModeType.ENABLED && navController.currentBackStackEntry?.destination?.route != "MockMainScreen") null else !check!!
+            }
+        }
+
+        if (check == null) {
+            BackHandler { }
+
+            StateAlertDialog(
+                title = stringResource(state.titleRes),
+                message = stringResource(state.messageRes),
+                icon = state.icon,
+                iconColor = state.iconColor(),
+                state = state,
+                onDismiss = onDismiss
+            )
+        }
     }
 }
 

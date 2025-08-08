@@ -4,15 +4,15 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "trc_app.mining.admin",
+  "applicationId": "ru.ars.adsettings",
   "variantName": "release",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 81,
-      "versionName": "8.1",
+      "versionCode": 88,
+      "versionName": "8.8",
       "outputFile": "app-release.apk"
     }
   ],

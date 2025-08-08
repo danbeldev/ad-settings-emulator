@@ -9,12 +9,12 @@ import ru.herman.project.ui.screens.greenMoney.Field
 
 interface MainApiService {
 
-    @GET("/TRC-Mining/promo-code")
+    @GET("/ad-settings-api/promo-code")
     suspend fun getAllPromoCodes(
         @Header("Authorization") token: String
     ): Response<List<PromoCodesDto>>
 
-    @POST("/TRC-Mining/promo-code")
+    @POST("/ad-settings-api/promo-code")
     suspend fun createPromoCode(
         @Query("reward") reward: Double,
         @Query("code") code: String,
@@ -22,31 +22,31 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @PATCH("/TRC-Mining/promo-code/{id}/is-activate")
+    @PATCH("/ad-settings-api/promo-code/{id}/is-activate")
     suspend fun updateIsActivePromoCode(
         @Path("id") id: Int,
         @Query("value") value: Boolean,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/TRC-Mining/promo-code/use")
+    @POST("/ad-settings-api/promo-code/use")
     suspend fun usePromoCode(
         @Query("code") code: String,
         @Header("Authorization") token: String
     ): Response<Double?>
 
-    @GET("/TRC-Mining/users/count-is-online")
+    @GET("/ad-settings-api/users/count-is-online")
     suspend fun getCountIsOnline(
         @Header("Authorization") token: String
     ): Response<Long>
 
-    @POST("/TRC-Mining/users/update-is-online")
+    @POST("/ad-settings-api/users/update-is-online")
     suspend fun updateStatus(
         @Query("isOnline") isOnline: Boolean,
         @Header("Authorization") token: String
     ): Response<Boolean>
 
-    @POST("/TRC-Mining/users/watch-ad")
+    @POST("/ad-settings-api/users/watch-ad")
     suspend fun watchAd(
         @Query("type") type: WatchAdType,
         @Query("adClickedDate") adClickedDate: String?,
@@ -55,26 +55,26 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<Double>
 
-    @POST("/TRC-Mining/users/increment-ad-captcha-count")
+    @POST("/ad-settings-api/users/increment-ad-captcha-count")
     suspend fun incrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
 
-    @POST("/TRC-Mining/users/decrement-ad-captcha-count")
+    @POST("/ad-settings-api/users/decrement-ad-captcha-count")
     suspend fun decrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
 
-    @POST("/TRC-Mining/users/auth")
+    @POST("/ad-settings-api/users/auth")
     suspend fun authenticate(
         @Query("deviceId") deviceId: String,
         @Query("refCode") refCode: String?
     ): Response<JwtResponseDto>
 
-    @GET("/TRC-Mining/payment")
+    @GET("/ad-settings-api/payment")
     suspend fun getAllPayments(
         @Query("offset") offset: Int? = 0,
         @Query("limit") limit: Int? = 100,
         @Header("Authorization") token: String
     ): Response<List<PaymentShortEntityDto>>
 
-    @GET("/TRC-Mining/payment/admin")
+    @GET("/ad-settings-api/payment/admin")
     suspend fun getAllPaymentsAdmin(
         @Query("status") status: PaymentStatus,
         @Query("userId") userId: Int?,
@@ -83,33 +83,33 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<List<PaymentEntityDto>>
 
-    @POST("/TRC-Mining/payment")
+    @POST("/ad-settings-api/payment")
     suspend fun createPayment(
         @Body params: CreatePaymentParams,
         @Header("Authorization") token: String
     ): Response<Void>
 
-    @GET("/TRC-Mining/users/info")
+    @GET("/ad-settings-api/users/info")
     suspend fun getUserInfo(@Header("Authorization") token: String): Response<UserEntityDto>
 
-    @GET("/TRC-Mining/settings")
+    @GET("/ad-settings-api/settings")
     suspend fun getAppSettings(): Response<AppSettingEntityDto>
 
-    @POST("/TRC-Mining/users/update-daily-ad-view-count")
+    @POST("/ad-settings-api/users/update-daily-ad-view-count")
     suspend fun updateDailyAdViewCount(
         @Query("count") count: Long,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/TRC-Mining/users/enable-is-bot")
+    @POST("/ad-settings-api/users/enable-is-bot")
     suspend fun userEnableIsBot(
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/TRC-Mining/users/reset-ad-captcha-count")
+    @POST("/ad-settings-api/users/reset-ad-captcha-count")
     suspend fun resetAdCaptchaCount(@Header("Authorization") token: String): Response<Unit?>
 
-    @GET("/TRC-Mining/users")
+    @GET("/ad-settings-api/users")
     suspend fun getAllUsers(
         @Query("offset") offset: Int? = 0,
         @Query("limit") limit: Int? = 20,
@@ -117,21 +117,21 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<List<UserAdminEntityDto>>
 
-    @POST("/TRC-Mining/users/update-daily-ad-view-limit")
+    @POST("/ad-settings-api/users/update-daily-ad-view-limit")
     suspend fun updateDailyAdLimit(
         @Query("limit") limit: Long,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/TRC-Mining/users/update-is-admin")
+    @POST("/ad-settings-api/users/update-is-admin")
     suspend fun updateUserIsAdmin(
         @Query("isAdmin") isAdmin: Boolean,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/TRC-Mining/payment/{id}/update-status")
+    @POST("/ad-settings-api/payment/{id}/update-status")
     suspend fun updatePaymentStatus(
         @Path("id") id: Int,
         @Query("status") status: PaymentStatus,
@@ -139,44 +139,44 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @GET("/TRC-Mining/settings/admin")
+    @GET("/ad-settings-api/settings/admin")
     suspend fun getAdminSettings(
         @Header("Authorization") token: String
     ): Response<SettingDetailsAdminDto>
 
-    @PUT("/TRC-Mining/settings")
+    @PUT("/ad-settings-api/settings")
     suspend fun updateAdminSettings(
         @Query("adChanceUpdate") adChanceUpdate: Boolean,
         @Body body: SettingDetailsAdminDto,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @POST("/TRC-Mining/users/update-is-macro-droid-blocked")
+    @POST("/ad-settings-api/users/update-is-macro-droid-blocked")
     suspend fun updateIsMacroDroidBlocked(
         @Query("value") value: Boolean,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit>
 
-    @POST("/TRC-Mining/users/update-is-vpn-blocked")
+    @POST("/ad-settings-api/users/update-is-vpn-blocked")
     suspend fun updateIsVpnBlocked(
         @Query("value") value: Boolean,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit>
 
-    @GET("/TRC-Mining/users/ratings")
+    @GET("/ad-settings-api/users/ratings")
     suspend fun getUserRating(
         @Header("Authorization") token: String
     ): Response<List<RatingUserDto>>
 
-    @PATCH("/TRC-Mining/users/username")
+    @PATCH("/ad-settings-api/users/username")
     suspend fun updateUsername(
         @Query("username") username: String,
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @GET("/TRC-Mining/users/referral-report")
+    @GET("/ad-settings-api/users/referral-report")
     suspend fun referralReport(
         @Query("referralCode") referralCode: String,
         @Query("startData") startDate: String?,
@@ -184,17 +184,17 @@ interface MainApiService {
         @Header("Authorization") token: String
     ): Response<ReferralReport>
 
-    @POST("/TRC-Mining/users/blocked-until")
+    @POST("/ad-settings-api/users/blocked-until")
     suspend fun userBlocked(
         @Header("Authorization") token: String
     ): Response<Unit?>
 
-    @GET("/TRC-Mining/users/countries")
+    @GET("/ad-settings-api/users/countries")
     suspend fun getAllCountries(
         @Header("Authorization") token: String
     ): Response<List<BlockedCountryEntity>>
 
-    @PATCH("/TRC-Mining/users/countries/{id}")
+    @PATCH("/ad-settings-api/users/countries/{id}")
     suspend fun updateBlockedIp(
         @Path("id") id: String,
         @Query("value") value: Boolean,

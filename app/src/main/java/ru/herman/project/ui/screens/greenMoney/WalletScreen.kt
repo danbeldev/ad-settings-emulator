@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -161,7 +162,7 @@ fun Wallets(
                             shape = AbsoluteRoundedCornerShape(14.dp),
                             enabled = isWithdrawEnabled && !isLoading && number.isNotEmpty(),
                             colors = ButtonDefaults.buttonColors(
-                                backgroundColor = Color(0xFF35913A)
+                                backgroundColor = tintColor
                             ),
                             onClick = {
                                 scope.launch {
@@ -210,7 +211,7 @@ fun Wallets(
                         ) {
                             androidx.compose.material3.Text(
                                 text = context.getString(R.string.get),
-                                color = Color(0xFFECC46E)
+                                color = Color.White
                             )
                         }
                     }
@@ -222,19 +223,19 @@ fun Wallets(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(26.dp))
 
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp),
                 horizontalArrangement = Arrangement.Start
             ) {
                 IconButton(onClick = {
                     navController.navigateUp()
                 }) {
-                    androidx.compose.material3.Icon(
-                        painter = painterResource(R.drawable.back),
+                    Icon(
+                        imageVector = Icons.Default.KeyboardDoubleArrowLeft,
                         contentDescription = null,
-                        tint = Color(0xFF54B031),
+                        tint = tintColor,
                         modifier = Modifier.size(35.dp)
                     )
                 }
@@ -246,25 +247,23 @@ fun Wallets(
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Image(
-                    painter = painterResource(R.drawable.logo),
-                    contentDescription = null,
-                    modifier = Modifier.size(90.dp)
-                )
+                Box(
+                    modifier = Modifier.background(Color.Black.copy(0.5f), CircleShape)
+                ) {
+                    androidx.compose.material3.Text(
+                        modifier = Modifier.padding(14.dp),
+                        fontSize = 28.sp,
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(color = Color.White)) {
+                                append("${balance.toPlainString()} ")
+                            }
 
-                Text(
-                    modifier = Modifier.padding(start = 16.dp),
-                    fontSize = 22.sp,
-                    text = buildAnnotatedString {
-                        withStyle(SpanStyle(color = secondaryBackground)) {
-                            append("${balance.toPlainString()}-")
+                            withStyle(SpanStyle(color = tintColor)) {
+                                append("$")
+                            }
                         }
-
-                        withStyle(SpanStyle(color = tintColor)) {
-                            append("TRC-20")
-                        }
-                    }
-                )
+                    )
+                }
             }
 
             Spacer(Modifier.height(100.dp))
@@ -275,17 +274,12 @@ fun Wallets(
                 textAlign = TextAlign.Center
             )
 
-            Spacer(Modifier.height(100.dp))
+            Spacer(Modifier.height(20.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround
             ) {
-                WalletCard(
-                    type = PaymentType.Tether,
-                    onClick = { type = it }
-                )
-
                 WalletCard(
                     type = PaymentType.Payeer,
                     onClick = { type = it }
@@ -302,13 +296,20 @@ fun WalletCard(
     type: PaymentType,
     onClick: (PaymentType) -> Unit
 ) {
-    Image(
-        painterResource(type.icon),
-        contentDescription = null,
-        modifier = Modifier
-            .size(100.dp)
-            .clickable { onClick(type) }
-    )
+    Box(
+        modifier = Modifier.background(Color.Black.copy(0.6f), AbsoluteRoundedCornerShape(10.dp))
+    ) {
+        Image(
+            painterResource(type.icon),
+            contentDescription = null,
+            modifier = Modifier
+                .height(60.dp)
+                .width(240.dp)
+                .padding(10.dp)
+                .clickable { onClick(type) },
+            contentScale = ContentScale.Crop
+        )
+    }
 }
 
 @Composable

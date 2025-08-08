@@ -3,6 +3,7 @@ package ru.herman.project.ui.screens.greenMoney
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Button
 import androidx.compose.material.Card
@@ -23,12 +25,15 @@ import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardDoubleArrowLeft
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalConfiguration
@@ -48,6 +53,7 @@ import ru.herman.project.data.database.UserStore
 import ru.herman.project.data.network.main.MainApiService
 import ru.herman.project.data.network.main.PaymentShortEntityDto
 import ru.herman.project.data.network.main.PaymentStatus
+import ru.herman.project.ui.theme.tintColor
 
 val outputFormatter = DateTimeFormat.forPattern("dd-MM-yyyy HH:mm")
 
@@ -98,33 +104,34 @@ fun HistoryScreen(
         )
 
         Column {
-            Spacer(Modifier.height(30.dp))
             when {
                 isLoading -> {
+                    Spacer(Modifier.height(30.dp))
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
                     }
                 }
                 errorMessage != null -> {
+                    Spacer(Modifier.height(30.dp))
                     ErrorView(errorMessage!!)
                 }
                 else -> {
                     LazyColumn {
 
                         item {
-                            Spacer(Modifier.height(20.dp))
+                            Spacer(Modifier.height(26.dp))
 
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().padding(start = 16.dp),
                                 horizontalArrangement = Arrangement.Start
                             ) {
                                 IconButton(onClick = {
                                     navController.navigateUp()
                                 }) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.back),
+                                    androidx.compose.material.Icon(
+                                        imageVector = Icons.Default.KeyboardDoubleArrowLeft,
                                         contentDescription = null,
-                                        tint = Color(0xFF54B031),
+                                        tint = tintColor,
                                         modifier = Modifier.size(35.dp)
                                     )
                                 }
@@ -168,14 +175,13 @@ private fun History(
     item: PaymentShortEntityDto,
     onClick: () -> Unit
 ) {
-    Card(
-        elevation = 8.dp,
-        shape = RoundedCornerShape(12.dp),
-        backgroundColor = Color(0xFF1E2A47),
+
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        onClick = onClick
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .background(Color.Black.copy(0.7f), RoundedCornerShape(12.dp))
+            .shadow(8.dp)
     ) {
         Column(
             modifier = Modifier
@@ -244,5 +250,6 @@ private fun History(
                 )
             }
         }
+
     }
 }
