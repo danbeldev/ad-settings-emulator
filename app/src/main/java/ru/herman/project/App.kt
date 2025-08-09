@@ -30,8 +30,8 @@ class App : Application() {
 
     private fun getAdManager(): MediationManager {
         return CAS.buildManager() // Set your CAS ID
-            .withCasId(CAS_ID)
-            .withCasId(BuildConfig.APPLICATION_ID)
+            .withManagerId("ru.inovategames.extraball")
+            .withCasId("ru.inovategames.extraball")
 //            .withCompletionListener { config: InitialConfiguration ->
 //                val initErrorOrNull = config.error
 //                val userCountryISO2OrNull = config.countryCode

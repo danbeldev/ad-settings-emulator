@@ -2,6 +2,7 @@ package ru.herman.project.data.ad.cas
 
 import android.app.Activity
 import android.content.Context
+import android.util.Log
 import com.cleversolutions.ads.AdCallback
 import com.cleversolutions.ads.AdImpression
 import com.cleversolutions.ads.MediationManager
