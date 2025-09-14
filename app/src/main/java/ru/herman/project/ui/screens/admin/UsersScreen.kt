@@ -100,7 +100,7 @@ fun UsersScreen(
                 user?.let { user ->
                     UserCard(user = user, updateMaxCountAdInDays = { count ->
                         scope.launch {
-                            val response = mainApiService.updateDailyAdLimit(count, user.id, "Bearer " + userStore.getAccessToken())
+                            val response = mainApiService.updateDailyAdLimit(if (count == -1L) null else count, user.id, "Bearer " + userStore.getAccessToken())
                             if (response.isSuccessful) {
                                 Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
                             } else {
@@ -128,6 +128,15 @@ fun UsersScreen(
                     }, updateIsVpnBlocked = {
                         scope.launch {
                             val response = mainApiService.updateIsVpnBlocked(it, user.id, "Bearer " + userStore.getAccessToken())
+                            if (response.isSuccessful) {
+                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }, updateIsEmulatorBlocked = {
+                        scope.launch {
+                            val response = mainApiService.updateIsEmulatorBlocked(it, user.id, "Bearer " + userStore.getAccessToken())
                             if (response.isSuccessful) {
                                 Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
                             } else {
@@ -169,13 +178,15 @@ fun UserCard(
     updateMaxCountAdInDays: (Long) -> Unit,
     updateAdminStatus: (Boolean) -> Unit,
     updateIsMacroDroidBlocked: (Boolean) -> Unit,
-    updateIsVpnBlocked: (Boolean) -> Unit
+    updateIsVpnBlocked: (Boolean) -> Unit,
+    updateIsEmulatorBlocked: (Boolean) -> Unit
 ) {
     var enableModeEditMaxCountAdInDays by remember { mutableStateOf(false) }
-    var maxCountAdInDays by remember(user) { mutableStateOf(user.dailyAdLimit.toString()) }
+    var maxCountAdInDays by remember(user) { mutableStateOf((user.dailyAdLimit ?: -1).toString()) }
     var isAdmin by remember(user) { mutableStateOf(user.isAdmin) }
     var isMacroDroidBlocked by remember(user) { mutableStateOf(user.isMacroDroidBlocked) }
     var isVpnBlocked by remember(user) { mutableStateOf(user.isVpnBlocked) }
+    var isEmulatorBlocked by remember(user) { mutableStateOf(user.isEmulatorBlocked) }
 
     Card(
         shape = RoundedCornerShape(16.dp),
@@ -231,7 +242,7 @@ fun UserCard(
             )
 
             Text(
-                text = "Макс. кол. рекламы: ${user.dailyAdLimit}",
+                text = "Макс. кол. рекламы: ${user.dailyAdLimit ?: "-1"}",
                 style = MaterialTheme.typography.body2,
                 color = MaterialTheme.colors.onSurface.copy(alpha = 0.6f)
             )
@@ -345,6 +356,31 @@ fun UserCard(
                     onCheckedChange = { newStatus ->
                         isVpnBlocked = newStatus
                         updateIsVpnBlocked(newStatus)
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = MaterialTheme.colors.primary,
+                        uncheckedThumbColor = Color.Gray
+                    )
+                )
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Blocking Emulator",
+                    style = MaterialTheme.typography.body1,
+                    color = MaterialTheme.colors.onSurface.copy(alpha = 0.7f)
+                )
+
+                // Кнопка для изменения статуса администратора
+                Switch(
+                    checked = isEmulatorBlocked,
+                    onCheckedChange = { newStatus ->
+                        isEmulatorBlocked = newStatus
+                        updateIsEmulatorBlocked(newStatus)
                     },
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = MaterialTheme.colors.primary,

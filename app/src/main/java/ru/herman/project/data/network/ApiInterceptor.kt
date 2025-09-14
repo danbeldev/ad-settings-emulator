@@ -20,3 +20,18 @@ class ApiInterceptor() : Interceptor {
         return chain.proceed(modifiedRequest)
     }
 }
+
+class AuthInterceptor(
+    private val onUnauthorized: () -> Unit
+) : Interceptor {
+    override fun intercept(chain: Interceptor.Chain): Response {
+        val request = chain.request()
+        val response = chain.proceed(request)
+
+        if (response.code == 401) {
+            onUnauthorized()
+        }
+
+        return response
+    }
+}

@@ -83,34 +83,7 @@ class Ad(
 //        unityAd.show()
 //    }
 
-    fun show(
-        user: UserEntityDto,
-        dailyAdViewCount: Long,
-        lastAdCountResetDay: Int,
-        onFailedLimitOfDays: () -> Unit,
-        onUpdateDailyAdViewCount: (Long) -> Unit
-    ) {
-        // isBanned() ||
-//        if (!isHandleAdShow(currentType)) {
-//            return
-//        }
-        if (dailyAdViewCount >= user.dailyAdLimit) {
-            if (lastAdCountResetDay == LocalDateTime.now().dayOfYear) {
-                onFailedLimitOfDays()
-            }else {
-                onUpdateDailyAdViewCount(1)
-                show()
-            }
-        }else {
-            onUpdateDailyAdViewCount(dailyAdViewCount + 1)
-            show()
-        }
-
-//        handleAdShow(currentType)
-//        currentType = currentType.next()
-    }
-
-    private fun show() {
+    fun show() {
         when (currentType) {
             AdType.REWARD_CAS -> {
                 rewardCas.show()

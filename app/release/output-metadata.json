@@ -4,15 +4,15 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "ru.ars.adsettings",
+  "applicationId": "ru.inovategames.extraball",
   "variantName": "release",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 90,
-      "versionName": "9.0",
+      "versionCode": 106,
+      "versionName": "9.6",
       "outputFile": "app-release.apk"
     }
   ],

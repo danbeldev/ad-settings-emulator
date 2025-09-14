@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.jetbrainsKotlinAndroid)
     id 'com.google.gms.google-services'
     id 'com.google.firebase.crashlytics'
-    id("com.cleveradssolutions.gradle-plugin") version "3.9.4"
+    id("com.cleveradssolutions.gradle-plugin") version "4.3.0"
     id 'kotlin-kapt'
 }
 
@@ -12,11 +12,11 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId "ru.ars.adsettings" // .referral .admin
+        applicationId "ru.inovategames.extraball" // .referral .admin // ru.inovategames.extraball
         minSdk 24
         targetSdk 35
-        versionCode 90
-        versionName "9.0"
+        versionCode 106
+        versionName "9.6"
 
         buildConfigField "String", "API_KEY", "\"aP3!fT7&^Qb9^dR5#Gk2@zM1*Lw8&cJ4%Vx0\""
         buildConfigField "String", "BASE_API_KEY", "\"B7nF3kL9qR2T5vG8wJ4dX6zY1cV0mP9A8xQpD5JhM2W6rK4LqXKP1N0bS3TfZ7\""
@@ -49,7 +49,7 @@ android {
         compose true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion '1.5.1'
+        kotlinCompilerExtensionVersion = '1.5.15'
     }
     packaging {
         resources {
@@ -99,7 +99,7 @@ dependencies {
 
     implementation "com.google.accompanist:accompanist-webview:0.36.0"
 
-    implementation("com.cleveradssolutions:cas-sdk:3.9.4")
+    implementation("com.cleveradssolutions:cas-sdk:4.3.0")
 
     implementation 'com.scottyab:rootbeer-lib:0.1.1'
 
@@ -116,4 +116,25 @@ dependencies {
 cas {
     casId = 'ru.inovategames.extraball'
     includeOptimalAds = true
+    adapters {
+        ironSource = false
+        googleAds = false
+        unityAds = false
+        liftoffMonetize = false
+        chartboost = false
+        dtExchange = false
+        inMobi = false
+        kidoz = false
+        mintegral = false
+        appLovin = false
+        audienceNetwork = false
+        pangle = false
+        yandexAds = false
+        bigoAds = true
+        casExchange = false
+        ysoNetwork = false
+        ogury = false
+        startIO = false
+        hyprMX = false
+    }
 }

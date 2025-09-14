@@ -1,6 +1,5 @@
 package ru.herman.project.ui.screens
 
-import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.size
@@ -8,7 +7,11 @@ import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.*
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,12 +25,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
-import ru.herman.project.common.RootUtils.setClipboard
-import ru.herman.project.common.getUUID
 import ru.herman.project.R
-import ru.herman.project.ui.AdModeType
-import ru.herman.project.ui.getEnableAdMode
+import ru.herman.project.common.RootUtils.setClipboard
+import ru.herman.project.common.emulator.EmulatorCheckResult
+import ru.herman.project.common.getUUID
 
 enum class ModernAppScreenState(
     @StringRes val titleRes: Int,
@@ -77,32 +78,27 @@ enum class ModernAppScreenState(
 @Composable
 fun ModernAppScreen(
     state: ModernAppScreenState?,
-    navController: NavController,
-    onDismiss: () -> Unit = {}
-) {
-    val context = LocalContext.current
+    onDismiss: () -> Unit = {},
+    isLoadingEmulator: Boolean = false,
+    emulatorCheckResult: EmulatorCheckResult?
+)  {
+    var state by remember(state) { mutableStateOf<ModernAppScreenState?>(state) }
 
-    state?.let {
-        var check by remember { mutableStateOf<Boolean?>(false) }
+    LaunchedEffect(isLoadingEmulator, emulatorCheckResult) {
+        if (emulatorCheckResult?.isEmulator == true)
+            state = ModernAppScreenState.BLOCK_EMULATOR
+    }
 
-        LaunchedEffect(check) {
-            if (check != null) {
-                check = if (context.getEnableAdMode() == AdModeType.ENABLED && navController.currentBackStackEntry?.destination?.route != "MockMainScreen") null else !check!!
-            }
-        }
-
-        if (check == null) {
-            BackHandler { }
-
-            StateAlertDialog(
-                title = stringResource(state.titleRes),
-                message = stringResource(state.messageRes),
-                icon = state.icon,
-                iconColor = state.iconColor(),
-                state = state,
-                onDismiss = onDismiss
-            )
-        }
+    state?.let { state ->
+        BackHandler { }
+        StateAlertDialog(
+            title = stringResource(state.titleRes),
+            message = stringResource(state.messageRes),
+            icon = state.icon,
+            iconColor = state.iconColor(),
+            state = state,
+            onDismiss = onDismiss
+        )
     }
 }
 
@@ -122,7 +118,7 @@ private fun StateAlertDialog(
         containerColor = Color(0xFF1B1B1B),
         shape = AbsoluteRoundedCornerShape(80.dp),
         confirmButton = {
-            if (state == ModernAppScreenState.BLOCK_VPN) {
+            if (state == ModernAppScreenState.BLOCK_VPN || state == ModernAppScreenState.BLOCK_EMULATOR) {
                 Button(onClick = {
                     setClipboard(context, context.getUUID())
                 }) {

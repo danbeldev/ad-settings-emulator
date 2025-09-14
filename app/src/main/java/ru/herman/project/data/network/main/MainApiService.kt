@@ -52,8 +52,16 @@ interface MainApiService {
         @Query("adClickedDate") adClickedDate: String?,
         @Query("returnedToDate") returnedToDate: String?,
         @Query("changedCountApp") changedCountApp: Boolean = false,
+        @Query("countApp") countApp: Int,
+        @Query("key") key: String,
         @Header("Authorization") token: String
     ): Response<Double>
+
+    @POST("/ad-settings-api/users/generation-balance-update-key")
+    suspend fun generationBalanceUpdateKey(
+        @Query("advertisingId") advertisingId: String,
+        @Header("Authorization") token: String
+    ): Response<String>
 
     @POST("/ad-settings-api/users/increment-ad-captcha-count")
     suspend fun incrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
@@ -95,12 +103,6 @@ interface MainApiService {
     @GET("/ad-settings-api/settings")
     suspend fun getAppSettings(): Response<AppSettingEntityDto>
 
-    @POST("/ad-settings-api/users/update-daily-ad-view-count")
-    suspend fun updateDailyAdViewCount(
-        @Query("count") count: Long,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
-
     @POST("/ad-settings-api/users/enable-is-bot")
     suspend fun userEnableIsBot(
         @Header("Authorization") token: String
@@ -119,7 +121,7 @@ interface MainApiService {
 
     @POST("/ad-settings-api/users/update-daily-ad-view-limit")
     suspend fun updateDailyAdLimit(
-        @Query("limit") limit: Long,
+        @Query("limit") limit: Long?,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
     ): Response<Unit?>
@@ -160,6 +162,13 @@ interface MainApiService {
 
     @POST("/ad-settings-api/users/update-is-vpn-blocked")
     suspend fun updateIsVpnBlocked(
+        @Query("value") value: Boolean,
+        @Query("userId") userId: Int,
+        @Header("Authorization") token: String
+    ): Response<Unit>
+
+    @POST("/ad-settings-api/users/update-is-emulator-blocked")
+    suspend fun updateIsEmulatorBlocked(
         @Query("value") value: Boolean,
         @Query("userId") userId: Int,
         @Header("Authorization") token: String
@@ -271,7 +280,8 @@ data class UserEntityDto(
     val vpnBlocked: Boolean,
     val username: String?,
     val blockedUntil: String?,
-    val isBlocked: Boolean
+    val isBlocked: Boolean,
+    val isEmulatorBlocked: Boolean
 )
 
 data class AppSettingEntityDto(
@@ -279,7 +289,7 @@ data class AppSettingEntityDto(
     val referralPercent: Int,
     val isCaptchaEnabled: Boolean,
     val isIpBlockingEnabled: Boolean,
-    val adViewDaysCount: Int,
+    val adViewDaysCount: Long,
     val hintDelayMs: Long,
     val banDurationMs: Long,
     val virtualCurrencyRate: Double,
@@ -350,11 +360,12 @@ data class UserAdminEntityDto(
     val deviceId: String,
     val username: String,
     val balance: Double,
-    val dailyAdLimit: Long,
+    val dailyAdLimit: Long?,
     val dailyAdViewCount: Long,
     val isAdmin: Boolean,
     val isMacroDroidBlocked: Boolean,
-    val isVpnBlocked: Boolean
+    val isVpnBlocked: Boolean,
+    val isEmulatorBlocked: Boolean
 )
 
 data class SettingDetailsAdminDto(
@@ -376,7 +387,7 @@ data class AppSettingDetailsAdminEntityDto(
     val isIpBlockingEnabled: Boolean,
     val maxDailyRequestSum: Double,
     val maxAutoRequestSum: Double,
-    val adViewDaysCount: Int,
+    val adViewDaysCount: Long,
     val hintDelayMs: Long,
     val banDurationMs: Long,
     val virtualCurrencyRate: Double,

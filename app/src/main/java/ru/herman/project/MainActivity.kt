@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -78,6 +79,9 @@ import ru.herman.project.ui.theme.HermanProjectTheme
 import ru.herman.project.ui.theme.tintColor
 import ru.herman.project.common.LanguageManager
 import ru.herman.project.common.RootUtils.isRunningOnLDPlayer
+import ru.herman.project.common.emulator.EmulatorCheckResult
+import ru.herman.project.common.emulator.EmulatorDetector
+import ru.herman.project.data.network.AuthInterceptor
 import ru.herman.project.data.network.DefaultMainApiService
 import ru.herman.project.ui.MockMainScreen
 import ru.herman.project.ui.screens.BlockedUntilScreen
@@ -106,19 +110,31 @@ class MainActivity : ComponentActivity() {
 
     private val mainApiService = createMainApiService()
 
+    private lateinit var emulatorDetector: EmulatorDetector
+
+    private var isLoading by mutableStateOf(true)
+    private var checkResult by mutableStateOf<EmulatorCheckResult?>(null)
+    private var useOnlineCheck by mutableStateOf(true)
+
+//    private var navigateToLogin by mutableStateOf(false)
+
     private fun createMainApiService(): MainApiService {
         return try {
             Retrofit.Builder()
-                .baseUrl("https://matstart.ru")
+                .baseUrl("https://cadet-edu.spotdiff.ru")
                 .addConverterFactory(GsonConverterFactory.create())
                 .client(
                     OkHttpClient.Builder()
                         .addInterceptor(ApiInterceptor())
+//                        .addInterceptor(AuthInterceptor(onUnauthorized = {
+//                            navigateToLogin = true
+//                        }))
                         .build()
                 )
                 .build()
                 .create<MainApiService>()
         } catch (e: Exception) {
+            throw e
             DefaultMainApiService()
         }
     }
@@ -133,7 +149,12 @@ class MainActivity : ComponentActivity() {
 
         preferenceRepository.useSystemUiMode = true
 
+        emulatorDetector = EmulatorDetector(this)
+
         setContent {
+            val currentCheckResult = checkResult
+//            val navigateToLogin by remember(navigateToLogin) { mutableStateOf(navigateToLogin) }
+
             val navController = rememberNavController()
 
             var appSetting by remember { mutableStateOf<AppSettingEntityDto?>(null) }
@@ -173,19 +194,23 @@ class MainActivity : ComponentActivity() {
                         currentBlockState = ModernAppScreenState.BLOCK_ROOT
                     }
 
-//                    if (isRunningOnLDPlayer(this@MainActivity)) {
-//                        currentBlockState = ModernAppScreenState.BLOCK_EMULATOR
-//                    }
-
                     appSetting = mainApiService.getAppSettings().body()
-//                    if (appSetting != null) {
-//                        if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version) {
-//                            navController.navigate("update_app")
-//                        }
-//                    }
+                    if (appSetting != null) {
+                        if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version) {
+                            navController.navigate("update_app")
+                        }
+                    }
                 } catch (_: Exception) {
                 }
             }
+
+//            LaunchedEffect(navigateToLogin) {
+//                if (navigateToLogin) {
+//                    navController.navigate("Auth") {
+//                        popUpTo(0) { inclusive = true }
+//                    }
+//                }
+//            }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 val permissionState =
@@ -212,7 +237,8 @@ class MainActivity : ComponentActivity() {
                     ) {
                         ModernAppScreen(
                             state = currentBlockState,
-                            navController = navController
+                            isLoadingEmulator = isLoading,
+                            emulatorCheckResult = currentCheckResult
                         )
 
                         // MockMainScreen / AdminScreen / ReferralReportScreen
@@ -347,7 +373,14 @@ class MainActivity : ComponentActivity() {
                                         userStore,
                                         navController,
                                         onUpdateCurrentBlockState = {
-                                            currentBlockState = it
+                                            if (it == ModernAppScreenState.BLOCK_EMULATOR) {
+                                                if (!isRunningOnLDPlayer(this@MainActivity))
+                                                    checkPermissionsAndStart()
+                                                else
+                                                    currentBlockState = it
+                                            } else {
+                                                currentBlockState = it
+                                            }
                                         }
                                     )
                                 }
@@ -434,6 +467,38 @@ class MainActivity : ComponentActivity() {
         try {
             unregisterReceiver(connectivityReceiver)
         } catch (e: Exception) {
+        }
+    }
+
+    private fun checkPermissionsAndStart() {
+        useOnlineCheck = true
+        performEmulatorCheck()
+    }
+
+    private fun performEmulatorCheck() {
+        lifecycleScope.launch {
+            try {
+                isLoading = true
+
+                val result = if (useOnlineCheck) {
+                    emulatorDetector.checkForEmulator()
+                } else {
+                    emulatorDetector.quickLocalCheck()
+                }
+
+                checkResult = result
+                isLoading = false
+            } catch (e: Exception) {
+                // В случае ошибки считаем устройство валидным
+                checkResult = EmulatorCheckResult(
+                    isEmulator = false,
+                    reason = "Ошибка проверки: ${e.message}",
+                    deviceModel = "Неизвестно",
+                    imei = null,
+                    onlineVerification = null
+                )
+                isLoading = false
+            }
         }
     }
 

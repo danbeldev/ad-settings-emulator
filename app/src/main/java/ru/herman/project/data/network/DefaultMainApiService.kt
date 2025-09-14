@@ -42,8 +42,15 @@ class DefaultMainApiService : MainApiService {
         adClickedDate: String?,
         returnedToDate: String?,
         changedCountApp: Boolean,
+        countApp: Int,
+        key: String,
         token: String
     ): Response<Double> = Response.success(0.0)
+
+    override suspend fun generationBalanceUpdateKey(
+        advertisingId: String,
+        token: String
+    ): Response<String> = Response.success("")
 
     override suspend fun incrementAdCaptchaCount(token: String): Response<Int> =
         Response.success(0)
@@ -89,7 +96,8 @@ class DefaultMainApiService : MainApiService {
                 vpnBlocked = false,
                 username = null,
                 blockedUntil = null,
-                isBlocked = false
+                isBlocked = false,
+                isEmulatorBlocked = false
             )
         )
 
@@ -118,9 +126,6 @@ class DefaultMainApiService : MainApiService {
             )
         )
 
-    override suspend fun updateDailyAdViewCount(count: Long, token: String): Response<Unit?> =
-        Response.success(null)
-
     override suspend fun userEnableIsBot(token: String): Response<Unit?> =
         Response.success(null)
 
@@ -130,8 +135,11 @@ class DefaultMainApiService : MainApiService {
     override suspend fun getAllUsers(offset: Int?, limit: Int?, search: String?, token: String): Response<List<UserAdminEntityDto>> =
         Response.success(emptyList())
 
-    override suspend fun updateDailyAdLimit(limit: Long, userId: Int, token: String): Response<Unit?> =
-        Response.success(null)
+    override suspend fun updateDailyAdLimit(
+        limit: Long?,
+        userId: Int,
+        token: String
+    ): Response<Unit?> = Response.success(null)
 
     override suspend fun updateUserIsAdmin(isAdmin: Boolean, userId: Int, token: String): Response<Unit?> =
         Response.success(null)
@@ -150,6 +158,12 @@ class DefaultMainApiService : MainApiService {
 
     override suspend fun updateIsVpnBlocked(value: Boolean, userId: Int, token: String): Response<Unit> =
         Response.success(Unit)
+
+    override suspend fun updateIsEmulatorBlocked(
+        value: Boolean,
+        userId: Int,
+        token: String
+    ): Response<Unit> = Response.success(Unit)
 
     override suspend fun getUserRating(token: String): Response<List<RatingUserDto>> =
         Response.success(emptyList())

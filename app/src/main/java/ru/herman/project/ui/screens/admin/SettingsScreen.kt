@@ -260,14 +260,14 @@ fun SettingsScreen(
                             onValueChange = { referralReward = it }
                         )
 
-//                        Divider(color = tintColor)
-//
-//                        BaseOutlinedTextField(
-//                            label = "Количество рекламы в день",
-//                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-//                            value = countDaysAd,
-//                            onValueChange = { countDaysAd = it },
-//                        )
+                        Divider(color = tintColor)
+
+                        BaseOutlinedTextField(
+                            label = "Количество рекламы в день",
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            value = countDaysAd,
+                            onValueChange = { countDaysAd = it },
+                        )
 
                         Divider(color = tintColor)
 
@@ -439,7 +439,7 @@ fun SettingsScreen(
                                     isIpBlockingEnabled = false,
                                     maxDailyRequestSum = maxSumDayRequest.toDoubleOrNull() ?: 0.0,
                                     maxAutoRequestSum = maxSumAutoRequest.toDoubleOrNull() ?: 0.0,
-                                    adViewDaysCount = countDaysAd.toIntOrNull() ?: 0,
+                                    adViewDaysCount = countDaysAd.toLongOrNull() ?: 0L,
                                     hintDelayMs = hintDelay.toLongOrNull() ?: 0,
                                     banDurationMs = rewardedBanDurationMS.toLongOrNull() ?: 0,
                                     virtualCurrencyRate = 1.0,
