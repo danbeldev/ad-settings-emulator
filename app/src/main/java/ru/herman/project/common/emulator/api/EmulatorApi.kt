@@ -47,21 +47,20 @@ object EmulatorApi {
         var adWatch60sCount = prefs.getInt("adWatch60sCount", 0)
 
         return when {
-            is60sEnabled -> {
-                val reward = applyReward(AdChanceEventType.REWARD_60_SECONDS)
-                adWatch60sCount++
-                if (adWatch60sCount > 5) {
-                    adWatch60sCount = 0
-                    prefs.edit { putBoolean("is60sAdsEnabled", false) }
-                }
-                prefs.edit { putInt("adWatch60sCount", adWatch60sCount) }
-                reward
-            }
-
             changedCountApp -> {
                 prefs.edit { putBoolean("is60sAdsEnabled", true) }
                 applyReward(AdChanceEventType.AD_CLICK_CHANCES)
             }
+//            is60sEnabled -> {
+//                val reward = applyReward(AdChanceEventType.REWARD_60_SECONDS)
+//                adWatch60sCount++
+//                if (adWatch60sCount > 5) {
+//                    adWatch60sCount = 0
+//                    prefs.edit { putBoolean("is60sAdsEnabled", false) }
+//                }
+//                prefs.edit { putInt("adWatch60sCount", adWatch60sCount) }
+//                reward
+//            }
 
             else -> applyReward(AdChanceEventType.CHANCES)
         }
@@ -70,6 +69,9 @@ object EmulatorApi {
     private fun applyReward(eventType: AdChanceEventType): BigDecimal {
         val chances = adChancesByType[eventType] ?: return BigDecimal.ZERO
         val value = BigDecimal(getRandomItemWithChance(chances))
+
+        Log.e("COUNT_ADQWE212", eventType.name)
+        Log.e("COUNT_ADQWE212", "NEW_BALANCE: $value")
 
         val newBalance = getBalance().add(value)
         saveBalance(newBalance)

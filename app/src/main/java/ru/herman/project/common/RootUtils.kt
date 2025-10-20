@@ -9,6 +9,7 @@ import android.app.usage.UsageStatsManager
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.icu.text.SimpleDateFormat
 import android.net.wifi.WifiManager
@@ -588,14 +589,15 @@ object RootUtils {
 
 
     fun Context.getCountApp(): Int {
-        return try {
-            val packageManager = this.packageManager
-            val packages = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
-            packages.size
-        } catch (e: Exception) {
-            e.printStackTrace()
-            0
+        val pm = packageManager
+        val apps = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            pm.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION")
+            pm.getInstalledApplications(0)
         }
+
+        return apps.count { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 }
     }
 
     fun hasUsageAccessPermission(context: Context): Boolean {
