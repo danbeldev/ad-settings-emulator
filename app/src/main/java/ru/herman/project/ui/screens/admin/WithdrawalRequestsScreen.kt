@@ -101,9 +101,9 @@ fun WithdrawalRequestsScreen(
     val withdrawalRequests =  viewModel.paymentsFlow.collectAsLazyPagingItems()
 
     LaunchedEffect(Unit, block = {
-        mainApiService.getAdminSettings("Bearer " + userStore.getAccessToken()).body()?.let { settings ->
-            adminSettings = settings
-        }
+//        mainApiService.getAdminSettings("Bearer " + userStore.getAccessToken()).body()?.let { settings ->
+//            adminSettings = settings
+//        }
     })
 
     if (deleteWithdrawalRequest != null) {
@@ -114,28 +114,28 @@ fun WithdrawalRequestsScreen(
             },
             confirm = { status, message ->
                 scope.launch {
-                    val response = mainApiService.updatePaymentStatus(
-                        deleteWithdrawalRequest!!.id,
-                        status,
-                        message,
-                        "Bearer ${userStore.getAccessToken()}"
-                    )
-                    if (response.isSuccessful) {
+//                    val response = mainApiService.updatePaymentStatus(
+//                        deleteWithdrawalRequest!!.id,
+//                        status,
+//                        message,
+//                        "Bearer ${userStore.getAccessToken()}"
+//                    )
+//                    if (response.isSuccessful) {
 //                        if (paymentStatus != status && deleteWithdrawalRequest != null) {
 //                            withdrawalRequests.remove(deleteWithdrawalRequest)
 //                        }
 
-                        deleteWithdrawalRequest = null
-                        Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-                    } else {
-                        withContext(Dispatchers.Main) {
-                            Toast.makeText(
-                                context,
-                                "Ошибка: ${response.code()}",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    }
+//                        deleteWithdrawalRequest = null
+//                        Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
+//                    } else {
+//                        withContext(Dispatchers.Main) {
+//                            Toast.makeText(
+//                                context,
+//                                "Ошибка: ${response.code()}",
+//                                Toast.LENGTH_SHORT
+//                            ).show()
+//                        }
+//                    }
                 }
             }
         )

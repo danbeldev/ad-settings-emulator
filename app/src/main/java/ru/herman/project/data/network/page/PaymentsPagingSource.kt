@@ -21,18 +21,18 @@ class PaymentsPagingSource(
         return try {
             val nextPage = params.key ?: 0 // STARTING_KEY
 
-            val data = mainApiService.getAllPaymentsAdmin(
-                offset = nextPage,
-                limit = 20,
-                token = token,
-                status = status,
-                userId = userId
-            ).body()!!
+//            val data = mainApiService.getAllPaymentsAdmin(
+//                offset = nextPage,
+//                limit = 20,
+//                token = token,
+//                status = status,
+//                userId = userId
+//            ).body()!!
 
             LoadResult.Page(
-                data = data,
+                data = listOf(),
                 prevKey = if (nextPage == 0) null else nextPage - 1,
-                nextKey = if (data.isEmpty()) null else nextPage + 1
+                nextKey = null
             )
 
         } catch (error: Throwable) {

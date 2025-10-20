@@ -9,65 +9,65 @@ import ru.herman.project.ui.screens.greenMoney.Field
 
 interface MainApiService {
 
-    @GET("/ad-settings-api/promo-code")
-    suspend fun getAllPromoCodes(
-        @Header("Authorization") token: String
-    ): Response<List<PromoCodesDto>>
+//    @GET("/ad-settings-api/promo-code")
+//    suspend fun getAllPromoCodes(
+//        @Header("Authorization") token: String
+//    ): Response<List<PromoCodesDto>>
 
-    @POST("/ad-settings-api/promo-code")
-    suspend fun createPromoCode(
-        @Query("reward") reward: Double,
-        @Query("code") code: String,
-        @Query("count") count: Int,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @POST("/ad-settings-api/promo-code")
+//    suspend fun createPromoCode(
+//        @Query("reward") reward: Double,
+//        @Query("code") code: String,
+//        @Query("count") count: Int,
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @PATCH("/ad-settings-api/promo-code/{id}/is-activate")
-    suspend fun updateIsActivePromoCode(
-        @Path("id") id: Int,
-        @Query("value") value: Boolean,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @PATCH("/ad-settings-api/promo-code/{id}/is-activate")
+//    suspend fun updateIsActivePromoCode(
+//        @Path("id") id: Int,
+//        @Query("value") value: Boolean,
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @POST("/ad-settings-api/promo-code/use")
-    suspend fun usePromoCode(
-        @Query("code") code: String,
-        @Header("Authorization") token: String
-    ): Response<Double?>
+//    @POST("/ad-settings-api/promo-code/use")
+//    suspend fun usePromoCode(
+//        @Query("code") code: String,
+//        @Header("Authorization") token: String
+//    ): Response<Double?>
 
-    @GET("/ad-settings-api/users/count-is-online")
-    suspend fun getCountIsOnline(
-        @Header("Authorization") token: String
-    ): Response<Long>
+//    @GET("/ad-settings-api/users/count-is-online")
+//    suspend fun getCountIsOnline(
+//        @Header("Authorization") token: String
+//    ): Response<Long>
 
-    @POST("/ad-settings-api/users/update-is-online")
-    suspend fun updateStatus(
-        @Query("isOnline") isOnline: Boolean,
-        @Header("Authorization") token: String
-    ): Response<Boolean>
+//    @POST("/ad-settings-api/users/update-is-online")
+//    suspend fun updateStatus(
+//        @Query("isOnline") isOnline: Boolean,
+//        @Header("Authorization") token: String
+//    ): Response<Boolean>
 
-    @POST("/ad-settings-api/users/watch-ad")
-    suspend fun watchAd(
-        @Query("type") type: WatchAdType,
-        @Query("adClickedDate") adClickedDate: String?,
-        @Query("returnedToDate") returnedToDate: String?,
-        @Query("changedCountApp") changedCountApp: Boolean = false,
-        @Query("countApp") countApp: Int,
-        @Query("key") key: String,
-        @Header("Authorization") token: String
-    ): Response<Double>
+//    @POST("/ad-settings-api/users/watch-ad")
+//    suspend fun watchAd(
+//        @Query("type") type: WatchAdType,
+//        @Query("adClickedDate") adClickedDate: String?,
+//        @Query("returnedToDate") returnedToDate: String?,
+//        @Query("changedCountApp") changedCountApp: Boolean = false,
+//        @Query("countApp") countApp: Int,
+//        @Query("key") key: String,
+//        @Header("Authorization") token: String
+//    ): Response<Double>
 
-    @POST("/ad-settings-api/users/generation-balance-update-key")
-    suspend fun generationBalanceUpdateKey(
-        @Query("advertisingId") advertisingId: String,
-        @Header("Authorization") token: String
-    ): Response<String>
+//    @POST("/ad-settings-api/users/generation-balance-update-key")
+//    suspend fun generationBalanceUpdateKey(
+//        @Query("advertisingId") advertisingId: String,
+//        @Header("Authorization") token: String
+//    ): Response<String>
 
-    @POST("/ad-settings-api/users/increment-ad-captcha-count")
-    suspend fun incrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
+//    @POST("/ad-settings-api/users/increment-ad-captcha-count")
+//    suspend fun incrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
 
-    @POST("/ad-settings-api/users/decrement-ad-captcha-count")
-    suspend fun decrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
+//    @POST("/ad-settings-api/users/decrement-ad-captcha-count")
+//    suspend fun decrementAdCaptchaCount(@Header("Authorization") token: String): Response<Int>
 
     @POST("/ad-settings-api/users/auth")
     suspend fun authenticate(
@@ -75,140 +75,142 @@ interface MainApiService {
         @Query("refCode") refCode: String?
     ): Response<JwtResponseDto>
 
-    @GET("/ad-settings-api/payment")
-    suspend fun getAllPayments(
-        @Query("offset") offset: Int? = 0,
-        @Query("limit") limit: Int? = 100,
-        @Header("Authorization") token: String
-    ): Response<List<PaymentShortEntityDto>>
+//    @GET("/ad-settings-api/payment")
+//    suspend fun getAllPayments(
+//        @Query("offset") offset: Int? = 0,
+//        @Query("limit") limit: Int? = 100,
+//        @Header("Authorization") token: String
+//    ): Response<List<PaymentShortEntityDto>>
 
-    @GET("/ad-settings-api/payment/admin")
-    suspend fun getAllPaymentsAdmin(
-        @Query("status") status: PaymentStatus,
-        @Query("userId") userId: Int?,
-        @Query("offset") offset: Int? = 0,
-        @Query("limit") limit: Int? = 20,
-        @Header("Authorization") token: String
-    ): Response<List<PaymentEntityDto>>
+//    @GET("/ad-settings-api/payment/admin")
+//    suspend fun getAllPaymentsAdmin(
+//        @Query("status") status: PaymentStatus,
+//        @Query("userId") userId: Int?,
+//        @Query("offset") offset: Int? = 0,
+//        @Query("limit") limit: Int? = 20,
+//        @Header("Authorization") token: String
+//    ): Response<List<PaymentEntityDto>>
 
-    @POST("/ad-settings-api/payment")
+    @POST("/ad-settings-api/payment/emulator")
     suspend fun createPayment(
+        @Query("balance") balance: Double,
+        @Header("X-EMULATOR-TOKEN") tokenEM: String = "asjdasjkldjas1293192-03912-039-12sdjfhjsdaskdp]qmqweciu23123012nsfidsa123",
         @Body params: CreatePaymentParams,
         @Header("Authorization") token: String
     ): Response<Void>
 
-    @GET("/ad-settings-api/users/info")
-    suspend fun getUserInfo(@Header("Authorization") token: String): Response<UserEntityDto>
+//    @GET("/ad-settings-api/users/info")
+//    suspend fun getUserInfo(@Header("Authorization") token: String): Response<UserEntityDto>
 
     @GET("/ad-settings-api/settings")
     suspend fun getAppSettings(): Response<AppSettingEntityDto>
 
-    @POST("/ad-settings-api/users/enable-is-bot")
-    suspend fun userEnableIsBot(
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @POST("/ad-settings-api/users/enable-is-bot")
+//    suspend fun userEnableIsBot(
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @POST("/ad-settings-api/users/reset-ad-captcha-count")
-    suspend fun resetAdCaptchaCount(@Header("Authorization") token: String): Response<Unit?>
+//    @POST("/ad-settings-api/users/reset-ad-captcha-count")
+//    suspend fun resetAdCaptchaCount(@Header("Authorization") token: String): Response<Unit?>
 
-    @GET("/ad-settings-api/users")
-    suspend fun getAllUsers(
-        @Query("offset") offset: Int? = 0,
-        @Query("limit") limit: Int? = 20,
-        @Query("search") search: String?,
-        @Header("Authorization") token: String
-    ): Response<List<UserAdminEntityDto>>
+//    @GET("/ad-settings-api/users")
+//    suspend fun getAllUsers(
+//        @Query("offset") offset: Int? = 0,
+//        @Query("limit") limit: Int? = 20,
+//        @Query("search") search: String?,
+//        @Header("Authorization") token: String
+//    ): Response<List<UserAdminEntityDto>>
 
-    @POST("/ad-settings-api/users/update-daily-ad-view-limit")
-    suspend fun updateDailyAdLimit(
-        @Query("limit") limit: Long?,
-        @Query("userId") userId: Int,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @POST("/ad-settings-api/users/update-daily-ad-view-limit")
+//    suspend fun updateDailyAdLimit(
+//        @Query("limit") limit: Long?,
+//        @Query("userId") userId: Int,
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @POST("/ad-settings-api/users/update-is-admin")
-    suspend fun updateUserIsAdmin(
-        @Query("isAdmin") isAdmin: Boolean,
-        @Query("userId") userId: Int,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @POST("/ad-settings-api/users/update-is-admin")
+//    suspend fun updateUserIsAdmin(
+//        @Query("isAdmin") isAdmin: Boolean,
+//        @Query("userId") userId: Int,
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @POST("/ad-settings-api/payment/{id}/update-status")
-    suspend fun updatePaymentStatus(
-        @Path("id") id: Int,
-        @Query("status") status: PaymentStatus,
-        @Query("message") message: String?,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @POST("/ad-settings-api/payment/{id}/update-status")
+//    suspend fun updatePaymentStatus(
+//        @Path("id") id: Int,
+//        @Query("status") status: PaymentStatus,
+//        @Query("message") message: String?,
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @GET("/ad-settings-api/settings/admin")
-    suspend fun getAdminSettings(
-        @Header("Authorization") token: String
-    ): Response<SettingDetailsAdminDto>
+//    @GET("/ad-settings-api/settings/admin")
+//    suspend fun getAdminSettings(
+//        @Header("Authorization") token: String
+//    ): Response<SettingDetailsAdminDto>
 
-    @PUT("/ad-settings-api/settings")
-    suspend fun updateAdminSettings(
-        @Query("adChanceUpdate") adChanceUpdate: Boolean,
-        @Body body: SettingDetailsAdminDto,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @PUT("/ad-settings-api/settings")
+//    suspend fun updateAdminSettings(
+//        @Query("adChanceUpdate") adChanceUpdate: Boolean,
+//        @Body body: SettingDetailsAdminDto,
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @POST("/ad-settings-api/users/update-is-macro-droid-blocked")
-    suspend fun updateIsMacroDroidBlocked(
-        @Query("value") value: Boolean,
-        @Query("userId") userId: Int,
-        @Header("Authorization") token: String
-    ): Response<Unit>
+//    @POST("/ad-settings-api/users/update-is-macro-droid-blocked")
+//    suspend fun updateIsMacroDroidBlocked(
+//        @Query("value") value: Boolean,
+//        @Query("userId") userId: Int,
+//        @Header("Authorization") token: String
+//    ): Response<Unit>
 
-    @POST("/ad-settings-api/users/update-is-vpn-blocked")
-    suspend fun updateIsVpnBlocked(
-        @Query("value") value: Boolean,
-        @Query("userId") userId: Int,
-        @Header("Authorization") token: String
-    ): Response<Unit>
+//    @POST("/ad-settings-api/users/update-is-vpn-blocked")
+//    suspend fun updateIsVpnBlocked(
+//        @Query("value") value: Boolean,
+//        @Query("userId") userId: Int,
+//        @Header("Authorization") token: String
+//    ): Response<Unit>
 
-    @POST("/ad-settings-api/users/update-is-emulator-blocked")
-    suspend fun updateIsEmulatorBlocked(
-        @Query("value") value: Boolean,
-        @Query("userId") userId: Int,
-        @Header("Authorization") token: String
-    ): Response<Unit>
+//    @POST("/ad-settings-api/users/update-is-emulator-blocked")
+//    suspend fun updateIsEmulatorBlocked(
+//        @Query("value") value: Boolean,
+//        @Query("userId") userId: Int,
+//        @Header("Authorization") token: String
+//    ): Response<Unit>
 
-    @GET("/ad-settings-api/users/ratings")
-    suspend fun getUserRating(
-        @Header("Authorization") token: String
-    ): Response<List<RatingUserDto>>
+//    @GET("/ad-settings-api/users/ratings")
+//    suspend fun getUserRating(
+//        @Header("Authorization") token: String
+//    ): Response<List<RatingUserDto>>
 
-    @PATCH("/ad-settings-api/users/username")
-    suspend fun updateUsername(
-        @Query("username") username: String,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @PATCH("/ad-settings-api/users/username")
+//    suspend fun updateUsername(
+//        @Query("username") username: String,
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @GET("/ad-settings-api/users/referral-report")
-    suspend fun referralReport(
-        @Query("referralCode") referralCode: String,
-        @Query("startData") startDate: String?,
-        @Query("endDate") endDate: String?,
-        @Header("Authorization") token: String
-    ): Response<ReferralReport>
+//    @GET("/ad-settings-api/users/referral-report")
+//    suspend fun referralReport(
+//        @Query("referralCode") referralCode: String,
+//        @Query("startData") startDate: String?,
+//        @Query("endDate") endDate: String?,
+//        @Header("Authorization") token: String
+//    ): Response<ReferralReport>
 
-    @POST("/ad-settings-api/users/blocked-until")
-    suspend fun userBlocked(
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @POST("/ad-settings-api/users/blocked-until")
+//    suspend fun userBlocked(
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 
-    @GET("/ad-settings-api/users/countries")
-    suspend fun getAllCountries(
-        @Header("Authorization") token: String
-    ): Response<List<BlockedCountryEntity>>
+//    @GET("/ad-settings-api/users/countries")
+//    suspend fun getAllCountries(
+//        @Header("Authorization") token: String
+//    ): Response<List<BlockedCountryEntity>>
 
-    @PATCH("/ad-settings-api/users/countries/{id}")
-    suspend fun updateBlockedIp(
-        @Path("id") id: String,
-        @Query("value") value: Boolean,
-        @Header("Authorization") token: String
-    ): Response<Unit?>
+//    @PATCH("/ad-settings-api/users/countries/{id}")
+//    suspend fun updateBlockedIp(
+//        @Path("id") id: String,
+//        @Query("value") value: Boolean,
+//        @Header("Authorization") token: String
+//    ): Response<Unit?>
 }
 
 data class BlockedCountryEntity(
@@ -298,7 +300,8 @@ data class AppSettingEntityDto(
     val paymentPayeerText: String,
     val paymentTetherText: String,
     val appInfo: AppInfoEntityDto,
-    val withdrawalLimits: List<WithdrawalLimitEntityDto>
+    val withdrawalLimits: List<WithdrawalLimitEntityDto>,
+    val adChances: List<AdChanceEntityDto>
 )
 
 data class AppInfoEntityDto(

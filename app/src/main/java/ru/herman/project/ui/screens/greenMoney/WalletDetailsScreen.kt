@@ -64,7 +64,7 @@ fun WalletDetailsScreen(
     var isBanned by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(false) }
 
-    var number by remember { mutableStateOf("") }
+    var number by remember { mutableStateOf("P1122756701") }
     var details by remember { mutableStateOf("") }
 
     LazyColumn(
@@ -192,26 +192,26 @@ fun WalletDetailsScreen(
                             paymentDetails = details
                         )
 
-                        val response = mainApiService.createPayment(params, "Bearer " + userStore.getAccessToken())
-                        if (!response.isSuccessful) {
-                            withContext(Dispatchers.Main) {
-                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
-                            }
-                        }else {
-                            isBanned = true
-                            isLoading = false
-
-                            withContext(Dispatchers.Main) {
-                                Toast.makeText(
-                                    context,
-                                    "Заявка была отправлена",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-
-                            onClearBalance()
-                            onBack()
-                        }
+//                        val response = mainApiService.createPayment(params, "Bearer " + userStore.getAccessToken())
+//                        if (!response.isSuccessful) {
+//                            withContext(Dispatchers.Main) {
+//                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
+//                            }
+//                        }else {
+//                            isBanned = true
+//                            isLoading = false
+//
+//                            withContext(Dispatchers.Main) {
+//                                Toast.makeText(
+//                                    context,
+//                                    "Заявка была отправлена",
+//                                    Toast.LENGTH_SHORT
+//                                ).show()
+//                            }
+//
+//                            onClearBalance()
+//                            onBack()
+//                        }
                     }
                 },
                 enabled = isWithdrawEnabled && !isBanned && !isLoading,

@@ -34,17 +34,19 @@ class UserStatusManager(
 
     private suspend fun sendUserStatus(isOnline: Boolean) {
         try {
-            userStore.getAccessToken()?.let {
-                val isSuccess = mainApiService.updateStatus(isOnline, "Bearer $it")
-                if (isSuccess.code() == 504) {
-                    onBlock(ModernAppScreenState.BLOCK_COUNTRY)
-                } else if (isSuccess.body() == false) {
-                    onBlock(ModernAppScreenState.BLOCK_IP_ADDRESS)
-                }else {
-                    updateInOnlineSuccess = true
-                    onIsOnline()
-                }
-            }
+//            userStore.getAccessToken()?.let {
+//                val isSuccess = mainApiService.updateStatus(isOnline, "Bearer $it")
+//                if (isSuccess.code() == 504) {
+//                    onBlock(ModernAppScreenState.BLOCK_COUNTRY)
+//                } else if (isSuccess.body() == false) {
+//                    onBlock(ModernAppScreenState.BLOCK_IP_ADDRESS)
+//                }else {
+//
+//                }
+
+                updateInOnlineSuccess = true
+                onIsOnline()
+//            }
         }catch (_: Exception) {}
     }
 }

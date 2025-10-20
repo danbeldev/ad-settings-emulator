@@ -118,57 +118,57 @@ fun SettingsScreen(
     var telegram by remember { mutableStateOf("") } //
     var timer by remember { mutableStateOf("") } //
 
-    LaunchedEffect(key1 = Unit, block = {
-        mainApiService.getAdminSettings("Bearer " + userStore.getAccessToken()).body()?.let { settings ->
-            withdrawalLimits.addAll(settings.withdrawalLimits)
-            settings.withdrawalLimits.forEach {
-                when (it.withdrawalMethod) {
-                    PaymentType.Yoomoney -> min_price_withdrawal_request_yoomoney = it.minWithdrawalAmount.toString()
-                    PaymentType.Payeer -> min_price_withdrawal_request_payeer = it.minWithdrawalAmount.toString()
-                    PaymentType.SBP -> min_price_withdrawal_request_sbp = it.minWithdrawalAmount.toString()
-                    PaymentType.PhoneNumber -> min_price_withdrawal_request_phone_number = it.minWithdrawalAmount.toString()
-                    PaymentType.Tether -> min_price_withdrawal_request_tether = it.minWithdrawalAmount.toString()
-                    else -> Unit
-                }
-            }
-
-            settings.main?.let { main ->
-                supportUrl = main.supportUrl
-                refLinkPercent = main.referralPercent.toString()
-                rate = main.exchangeRate.toString()
-                countDaysAd = main.adViewDaysCount.toString()
-                referralReward = main.referralReward.toString()
-                payeer_transfer_enable = main.payeerTransferEnabled
-                enableCaptcha = main.isCaptchaEnabled
-                hintDelay = main.hintDelayMs.toString()
-                maxSumDayRequest = main.maxDailyRequestSum.toString()
-                rewardedBanDurationMS = main.banDurationMs.toString()
-                maxSumAutoRequest = main.maxAutoRequestSum.toString()
-                timer = main.timerMs.toString()
-                paymentText = main.paymentText
-                paymentPayeerText = main.paymentPayeerText
-                paymentTetherText = main.paymentTetherText
-            }
-
-            settings.appInfo?.let { appInfo ->
-                appVersion = appInfo.version.toString()
-                appUrl = appInfo.downloadUrl.toString()
-                appApplicationId = appInfo.applicationId.toString()
-                telegram = appInfo.telegramChannel.toString()
-            }
-
-            val adChances = settings.adChances.groupBy { it.eventType }
-            adChances.forEach { entry ->
-                when(entry.key) {
-                    AD_BY_NEXT_CLICK_CHANCES -> adBtNextClickChances.addAll(entry.value)
-                    AT_BT_NEXT_CHANCES -> adBtNextChances.addAll(entry.value)
-                    REWARD_60_SECONDS -> reward60Seconds.addAll(entry.value)
-                    CHANCES -> chanceItems.addAll(entry.value)
-                    AD_CLICK_CHANCES -> adClickChances.addAll(entry.value)
-                }
-            }
-        }
-    })
+//    LaunchedEffect(key1 = Unit, block = {
+//        mainApiService.getAdminSettings("Bearer " + userStore.getAccessToken()).body()?.let { settings ->
+//            withdrawalLimits.addAll(settings.withdrawalLimits)
+//            settings.withdrawalLimits.forEach {
+//                when (it.withdrawalMethod) {
+//                    PaymentType.Yoomoney -> min_price_withdrawal_request_yoomoney = it.minWithdrawalAmount.toString()
+//                    PaymentType.Payeer -> min_price_withdrawal_request_payeer = it.minWithdrawalAmount.toString()
+//                    PaymentType.SBP -> min_price_withdrawal_request_sbp = it.minWithdrawalAmount.toString()
+//                    PaymentType.PhoneNumber -> min_price_withdrawal_request_phone_number = it.minWithdrawalAmount.toString()
+//                    PaymentType.Tether -> min_price_withdrawal_request_tether = it.minWithdrawalAmount.toString()
+//                    else -> Unit
+//                }
+//            }
+//
+//            settings.main?.let { main ->
+//                supportUrl = main.supportUrl
+//                refLinkPercent = main.referralPercent.toString()
+//                rate = main.exchangeRate.toString()
+//                countDaysAd = main.adViewDaysCount.toString()
+//                referralReward = main.referralReward.toString()
+//                payeer_transfer_enable = main.payeerTransferEnabled
+//                enableCaptcha = main.isCaptchaEnabled
+//                hintDelay = main.hintDelayMs.toString()
+//                maxSumDayRequest = main.maxDailyRequestSum.toString()
+//                rewardedBanDurationMS = main.banDurationMs.toString()
+//                maxSumAutoRequest = main.maxAutoRequestSum.toString()
+//                timer = main.timerMs.toString()
+//                paymentText = main.paymentText
+//                paymentPayeerText = main.paymentPayeerText
+//                paymentTetherText = main.paymentTetherText
+//            }
+//
+//            settings.appInfo?.let { appInfo ->
+//                appVersion = appInfo.version.toString()
+//                appUrl = appInfo.downloadUrl.toString()
+//                appApplicationId = appInfo.applicationId.toString()
+//                telegram = appInfo.telegramChannel.toString()
+//            }
+//
+//            val adChances = settings.adChances.groupBy { it.eventType }
+//            adChances.forEach { entry ->
+//                when(entry.key) {
+//                    AD_BY_NEXT_CLICK_CHANCES -> adBtNextClickChances.addAll(entry.value)
+//                    AT_BT_NEXT_CHANCES -> adBtNextChances.addAll(entry.value)
+//                    REWARD_60_SECONDS -> reward60Seconds.addAll(entry.value)
+//                    CHANCES -> chanceItems.addAll(entry.value)
+//                    AD_CLICK_CHANCES -> adClickChances.addAll(entry.value)
+//                }
+//            }
+//        }
+//    })
 
     Surface(
         color = Color(0xFF4479af)
@@ -467,18 +467,18 @@ fun SettingsScreen(
                                 adChances = chanceItems + adClickChances + adBtNextChances + adBtNextClickChances + reward60Seconds
                             )
 
-                            val response = mainApiService.updateAdminSettings(
-                                body = body,
-                                token = "Bearer " + userStore.getAccessToken(),
-                                adChanceUpdate = type != SettingsType.OTHER
-                            )
+//                            val response = mainApiService.updateAdminSettings(
+//                                body = body,
+//                                token = "Bearer " + userStore.getAccessToken(),
+//                                adChanceUpdate = type != SettingsType.OTHER
+//                            )
 
-                            if (response.isSuccessful) {
-                                Toast.makeText(context, "Успещно", Toast.LENGTH_SHORT).show()
-                                navController.navigateUp()
-                            }else {
-                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
-                            }
+//                            if (response.isSuccessful) {
+//                                Toast.makeText(context, "Успещно", Toast.LENGTH_SHORT).show()
+//                                navController.navigateUp()
+//                            }else {
+//                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
+//                            }
                         }
                     },
                     colors = ButtonDefaults.buttonColors(backgroundColor = tintColor)

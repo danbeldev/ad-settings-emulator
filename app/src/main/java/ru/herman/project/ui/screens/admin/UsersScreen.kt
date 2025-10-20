@@ -97,54 +97,8 @@ fun UsersScreen(
                 .background(MaterialTheme.colors.background)
         ) {
             items(users, key = { it.id }) { user ->
-                user?.let { user ->
-                    UserCard(user = user, updateMaxCountAdInDays = { count ->
-                        scope.launch {
-                            val response = mainApiService.updateDailyAdLimit(if (count == -1L) null else count, user.id, "Bearer " + userStore.getAccessToken())
-                            if (response.isSuccessful) {
-                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-                            } else {
-                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }, updateAdminStatus = {
-                        scope.launch {
-                            val response = mainApiService.updateUserIsAdmin(it, user.id, "Bearer " + userStore.getAccessToken())
-                            if (response.isSuccessful) {
-                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-                            } else {
-                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }, updateIsMacroDroidBlocked = {
-                        scope.launch {
-                            val response = mainApiService.updateIsMacroDroidBlocked(it, user.id, "Bearer " + userStore.getAccessToken())
-                            if (response.isSuccessful) {
-                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-                            } else {
-                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }, updateIsVpnBlocked = {
-                        scope.launch {
-                            val response = mainApiService.updateIsVpnBlocked(it, user.id, "Bearer " + userStore.getAccessToken())
-                            if (response.isSuccessful) {
-                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-                            } else {
-                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }, updateIsEmulatorBlocked = {
-                        scope.launch {
-                            val response = mainApiService.updateIsEmulatorBlocked(it, user.id, "Bearer " + userStore.getAccessToken())
-                            if (response.isSuccessful) {
-                                Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-                            } else {
-                                Toast.makeText(context, "Ошибка: ${response.code()}", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    })
-                }
+
+
             }
 
             if (users.loadState.append is LoadState.Loading) {

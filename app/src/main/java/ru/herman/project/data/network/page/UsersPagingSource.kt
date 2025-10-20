@@ -15,12 +15,7 @@ class UsersPagingSource(
         return try {
             val nextPage = params.key ?: 0 // STARTING_KEY
 
-            val data = mainApiService.getAllUsers(
-                offset = nextPage,
-                limit = 20,
-                token = token,
-                search = searchQuery
-            ).body()!!
+            val data = listOf<UserAdminEntityDto>()
 
             LoadResult.Page(
                 data = data,

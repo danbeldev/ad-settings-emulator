@@ -113,21 +113,21 @@ fun ReferralReportScreen(
                     errorMessage = null
 
                     try {
-                        val response = mainApiService.referralReport(
-                            referralCode = extractReferrerId(referralCode)!!,
-                            startDate = formattedStart,
-                            endDate = formattedEnd,
-                            token = "Bearer ${userStore.getAccessToken()}"
-                        )
+//                        val response = mainApiService.referralReport(
+//                            referralCode = extractReferrerId(referralCode)!!,
+//                            startDate = formattedStart,
+//                            endDate = formattedEnd,
+//                            token = "Bearer ${userStore.getAccessToken()}"
+//                        )
 
-                        withContext(Dispatchers.Main) {
-                            if (response.isSuccessful) {
-                                referralReport = response.body()
-                            } else {
-                                errorMessage = response.message() ?: "Unknown error occurred"
-                            }
-                            isLoading = false
-                        }
+//                        withContext(Dispatchers.Main) {
+//                            if (response.isSuccessful) {
+//                                referralReport = response.body()
+//                            } else {
+//                                errorMessage = response.message() ?: "Unknown error occurred"
+//                            }
+//                            isLoading = false
+//                        }
                     } catch (e: Exception) {
                         withContext(Dispatchers.Main) {
                             errorMessage = e.localizedMessage ?: "Network error occurred"

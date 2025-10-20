@@ -67,12 +67,6 @@ fun RefLinkScreen(
 
     var user by remember { mutableStateOf<UserEntityDto?>(null) }
 
-    LaunchedEffect(Unit) {
-        mainApiService.getUserInfo("Bearer ${userStore.getAccessToken()}").body()?.let {
-            user = it
-        }
-    }
-
     Box {
         Image(
             bitmap = Bitmap.createScaledBitmap(

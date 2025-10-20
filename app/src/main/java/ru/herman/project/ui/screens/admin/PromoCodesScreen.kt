@@ -36,12 +36,12 @@ fun PromoCodesScreen(
 
     // Загрузка данных при первом запуске
     LaunchedEffect(Unit) {
-        userStorage.getAccessToken()?.let { token ->
-            mainApiService.getAllPromoCodes("Bearer $token").body()?.let { response ->
-                promoCodes.clear()
-                promoCodes.addAll(response.sortedBy { it.id })
-            }
-        }
+//        userStorage.getAccessToken()?.let { token ->
+//            mainApiService.getAllPromoCodes("Bearer $token").body()?.let { response ->
+//                promoCodes.clear()
+//                promoCodes.addAll(response.sortedBy { it.id })
+//            }
+//        }
     }
 
     // UI
@@ -66,22 +66,22 @@ fun PromoCodesScreen(
                     onToggleActive = { isActive ->
                         scope.launch {
                             userStorage.getAccessToken()?.let { token ->
-                                val response = mainApiService.updateIsActivePromoCode(
-                                    id = promoCode.id,
-                                    value = isActive,
-                                    token = "Bearer $token"
-                                )
+//                                val response = mainApiService.updateIsActivePromoCode(
+//                                    id = promoCode.id,
+//                                    value = isActive,
+//                                    token = "Bearer $token"
+//                                )
 
-                                if (response.isSuccessful) {
-                                    Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-
-                                    val index = promoCodes.indexOfFirst { it.id == promoCode.id }
-                                    if (index != -1) {
-                                        promoCodes[index] = promoCodes[index].copy(isActive = isActive)
-                                    }
-                                }else {
-                                    Toast.makeText(context, response.code().toString(), Toast.LENGTH_SHORT).show()
-                                }
+//                                if (response.isSuccessful) {
+//                                    Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
+//
+//                                    val index = promoCodes.indexOfFirst { it.id == promoCode.id }
+//                                    if (index != -1) {
+//                                        promoCodes[index] = promoCodes[index].copy(isActive = isActive)
+//                                    }
+//                                }else {
+//                                    Toast.makeText(context, response.code().toString(), Toast.LENGTH_SHORT).show()
+//                                }
                             }
                         }
                     }
@@ -96,17 +96,17 @@ fun PromoCodesScreen(
             onDismiss = { showAddDialog = false },
             onConfirm = { code, reward, count ->
                 scope.launch {
-                    userStorage.getAccessToken()?.let { token ->
-                        val response = mainApiService.createPromoCode(reward, code, count, "Bearer $token")
-                        if (
-                            response.isSuccessful
-                        ) {
-                            Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
-                        }else {
-                            Toast.makeText(context, response.code().toString(), Toast.LENGTH_SHORT).show()
-                        }
-                        showAddDialog = false
-                    }
+//                    userStorage.getAccessToken()?.let { token ->
+//                        val response = mainApiService.createPromoCode(reward, code, count, "Bearer $token")
+//                        if (
+//                            response.isSuccessful
+//                        ) {
+//                            Toast.makeText(context, "Успешно", Toast.LENGTH_SHORT).show()
+//                        }else {
+//                            Toast.makeText(context, response.code().toString(), Toast.LENGTH_SHORT).show()
+//                        }
+//                        showAddDialog = false
+//                    }
                 }
             }
         )

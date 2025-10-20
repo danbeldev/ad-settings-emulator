@@ -73,12 +73,12 @@ fun HistoryScreen(
 
     LaunchedEffect(Unit) {
         try {
-            val response = mainApiService.getAllPayments(token = "Bearer ${userStore.getAccessToken()}")
-            if (response.isSuccessful) {
-                withdrawalRequests = response.body()
-            } else {
-                errorMessage = "Ошибка загрузки данных ${response.code()}"
-            }
+//            val response = mainApiService.getAllPayments(token = "Bearer ${userStore.getAccessToken()}")
+//            if (response.isSuccessful) {
+//                withdrawalRequests = response.body()
+//            } else {
+//                errorMessage = "Ошибка загрузки данных ${response.code()}"
+//            }
         } catch (e: Exception) {
             errorMessage = e.localizedMessage ?: "Произошла ошибка"
         } finally {

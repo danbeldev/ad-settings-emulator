@@ -586,11 +586,16 @@ object RootUtils {
 //        return false
 //    }
 
-    fun Context.getCountApp(): Int {
-        val intent = Intent(Intent.ACTION_MAIN, null)
-        intent.addCategory(Intent.CATEGORY_LAUNCHER)
 
-        return packageManager.queryIntentActivities(intent, 0).size
+    fun Context.getCountApp(): Int {
+        return try {
+            val packageManager = this.packageManager
+            val packages = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
+            packages.size
+        } catch (e: Exception) {
+            e.printStackTrace()
+            0
+        }
     }
 
     fun hasUsageAccessPermission(context: Context): Boolean {

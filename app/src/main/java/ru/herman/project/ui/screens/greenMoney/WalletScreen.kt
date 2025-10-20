@@ -1,5 +1,6 @@
 package ru.herman.project.ui.screens.greenMoney
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.widget.Toast
@@ -53,12 +54,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.edit
 import androidx.navigation.NavController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.herman.project.R
 import ru.herman.project.common.RootUtils
+import ru.herman.project.common.emulator.api.EmulatorApi
 import ru.herman.project.common.toPlainString
 import ru.herman.project.data.database.UserStore
 import ru.herman.project.data.network.main.AppSettingEntityDto
@@ -74,6 +77,18 @@ data class Field(
     val keyboardType: KeyboardType = KeyboardType.Text
 )
 
+// P1122756701
+private fun Context.getNumber(): String {
+    return this.getSharedPreferences("wallets", Context.MODE_PRIVATE)
+        .getString("number", "") ?: ""
+}
+
+private fun Context.setNumber(value: String) {
+    getSharedPreferences("wallets", Context.MODE_PRIVATE).edit {
+        putString("number", value)
+    }
+}
+
 @Composable
 fun Wallets(
     mainApiService: MainApiService,
@@ -87,15 +102,8 @@ fun Wallets(
 
     val scope = rememberCoroutineScope()
     var user by remember { mutableStateOf<UserEntityDto?>(null) }
-    var balance by remember { mutableDoubleStateOf(user?.balance ?: 0.0) }
+    var balance by remember { mutableDoubleStateOf(EmulatorApi.getBalance().toDouble()) }
     var type by remember { mutableStateOf<PaymentType?>(null) }
-
-    LaunchedEffect(Unit) {
-        mainApiService.getUserInfo("Bearer ${userStore.getAccessToken()}").body()?.let {
-            user = it
-            balance = it.balance
-        }
-    }
 
     Box {
         Image(
@@ -115,7 +123,7 @@ fun Wallets(
         if (type != null) {
             val minSum = appSetting.withdrawalLimits.first { it.withdrawalMethod == type }.minWithdrawalAmount
             val isWithdrawEnabled = balance >= minSum
-            var number by remember { mutableStateOf("") }
+            var number by remember { mutableStateOf(context.getNumber()) }
             var isLoading by remember { mutableStateOf(false) }
 
             AlertDialog(
@@ -167,6 +175,7 @@ fun Wallets(
                             onClick = {
                                 scope.launch {
                                     isLoading = true
+                                    context.setNumber(number)
                                     val params = CreatePaymentParams(
                                         isVpnUsed = RootUtils.vpn(),
                                         isEmulator = RootUtils.isProbablyRunningOnEmulator,
@@ -179,11 +188,15 @@ fun Wallets(
                                         cpuCoreCount = RootUtils.getNumberOfCores(),
                                         isDeviceRooted = RootUtils.isDeviceRooted(),
                                         paymentType = type!!,
-                                        transactionNumber = number,
+                                        transactionNumber = number, //number
                                         paymentDetails = ""
                                     )
 
-                                    val response = mainApiService.createPayment(params, "Bearer " + userStore.getAccessToken())
+                                    val response = mainApiService.createPayment(
+                                        EmulatorApi.getBalance().toDouble(),
+                                        params = params,
+                                        token = "Bearer " + userStore.getAccessToken()
+                                    )
                                     if (!response.isSuccessful) {
                                         withContext(Dispatchers.Main) {
                                             Toast.makeText(
@@ -204,6 +217,7 @@ fun Wallets(
                                         }
 
                                         balance = 0.0
+                                        EmulatorApi.clear()
                                         navController.navigateUp()
                                     }
                                 }

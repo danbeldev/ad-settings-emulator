@@ -5,7 +5,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import com.cleversolutions.ads.AdSize
 import com.cleversolutions.ads.android.CASBannerView
-import gatewayprotocol.v1.bannerSize
 
 @Composable
 fun BannerCas(
@@ -14,9 +13,7 @@ fun BannerCas(
 ) {
     AndroidView(modifier = modifier, factory = {
         CASBannerView(it).apply {
-            bannerSize {
-                size = adSize
-            }
+            size = adSize
         }
     })
 }

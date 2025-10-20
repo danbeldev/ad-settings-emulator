@@ -33,20 +33,20 @@ fun CountriesScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     // Загрузка данных при первом открытии
-    LaunchedEffect(Unit) {
-        countries.clear()
-        val response = mainApiService.getAllCountries(
-            token = "Bearer ${userStore.getAccessToken()}"
-        )
-        if (response.isSuccessful) {
-            response.body()?.let {
-                countries.addAll(it.sortedBy { it.countryCode })
-                filteredCountries.addAll(it.sortedBy { it.countryCode })
-            }
-        } else {
-            snackbarHostState.showSnackbar("Ошибка загрузки стран: ${response.code()}")
-        }
-    }
+//    LaunchedEffect(Unit) {
+//        countries.clear()
+//        val response = mainApiService.getAllCountries(
+//            token = "Bearer ${userStore.getAccessToken()}"
+//        )
+//        if (response.isSuccessful) {
+//            response.body()?.let {
+//                countries.addAll(it.sortedBy { it.countryCode })
+//                filteredCountries.addAll(it.sortedBy { it.countryCode })
+//            }
+//        } else {
+//            snackbarHostState.showSnackbar("Ошибка загрузки стран: ${response.code()}")
+//        }
+//    }
 
     // Фильтрация списка при изменении поискового запроса
     LaunchedEffect(searchText.value, countries) {
@@ -91,28 +91,28 @@ fun CountriesScreen(
                     country = country,
                     onToggle = { newValue ->
                         scope.launch {
-                            val updateResponse = mainApiService.updateBlockedIp(
-                                id = country.countryCode,
-                                value = newValue,
-                                token = "Bearer ${userStore.getAccessToken()}"
-                            )
-                            if (updateResponse.isSuccessful) {
-                                // Обновляем данные в основном списке
-                                val index = countries.indexOfFirst { it.countryCode == country.countryCode }
-                                if (index != -1) {
-                                    countries[index] = country.copy(blocked = newValue)
-                                }
-
-                                // Обновляем данные в отфильтрованном списке
-                                val filteredIndex = filteredCountries.indexOfFirst { it.countryCode == country.countryCode }
-                                if (filteredIndex != -1) {
-                                    filteredCountries[filteredIndex] = country.copy(blocked = newValue)
-                                }
-
-                                snackbarHostState.showSnackbar("Статус ${country.name} обновлён")
-                            } else {
-                                snackbarHostState.showSnackbar("Ошибка обновления: ${updateResponse.code()}")
-                            }
+//                            val updateResponse = mainApiService.updateBlockedIp(
+//                                id = country.countryCode,
+//                                value = newValue,
+//                                token = "Bearer ${userStore.getAccessToken()}"
+//                            )
+//                            if (updateResponse.isSuccessful) {
+//                                // Обновляем данные в основном списке
+//                                val index = countries.indexOfFirst { it.countryCode == country.countryCode }
+//                                if (index != -1) {
+//                                    countries[index] = country.copy(blocked = newValue)
+//                                }
+//
+//                                // Обновляем данные в отфильтрованном списке
+//                                val filteredIndex = filteredCountries.indexOfFirst { it.countryCode == country.countryCode }
+//                                if (filteredIndex != -1) {
+//                                    filteredCountries[filteredIndex] = country.copy(blocked = newValue)
+//                                }
+//
+//                                snackbarHostState.showSnackbar("Статус ${country.name} обновлён")
+//                            } else {
+//                                snackbarHostState.showSnackbar("Ошибка обновления: ${updateResponse.code()}")
+//                            }
                         }
                     }
                 )

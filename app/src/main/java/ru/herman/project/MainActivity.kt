@@ -50,7 +50,6 @@ import com.forntoh.twofoureight.ui.GameApp
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
-import com.ironsource.mediationsdk.IronSource
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
@@ -81,8 +80,10 @@ import ru.herman.project.common.LanguageManager
 import ru.herman.project.common.RootUtils.isRunningOnLDPlayer
 import ru.herman.project.common.emulator.EmulatorCheckResult
 import ru.herman.project.common.emulator.EmulatorDetector
+import ru.herman.project.common.emulator.api.EmulatorApi
 import ru.herman.project.data.network.AuthInterceptor
 import ru.herman.project.data.network.DefaultMainApiService
+import ru.herman.project.data.network.main.AdChanceEntityDto
 import ru.herman.project.ui.MockMainScreen
 import ru.herman.project.ui.screens.BlockedUntilScreen
 import ru.herman.project.ui.screens.ReferralReportScreen
@@ -92,6 +93,7 @@ import ru.herman.project.ui.screens.greenMoney.RatingScreen
 import ru.herman.project.ui.screens.greenMoney.RefLinkScreen
 import ru.herman.project.ui.screens.greenMoney.Wallets
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 /**
  * Payeer, Perfect money
@@ -121,11 +123,15 @@ class MainActivity : ComponentActivity() {
     private fun createMainApiService(): MainApiService {
         return try {
             Retrofit.Builder()
-                .baseUrl("https://cadet-edu.spotdiff.ru")
+                .baseUrl("https://skill.matstart.ru")
                 .addConverterFactory(GsonConverterFactory.create())
                 .client(
                     OkHttpClient.Builder()
                         .addInterceptor(ApiInterceptor())
+                        .connectTimeout(60, TimeUnit.SECONDS)
+                        .readTimeout(60, TimeUnit.SECONDS)
+                        .writeTimeout(60, TimeUnit.SECONDS)
+                        .retryOnConnectionFailure(true)
 //                        .addInterceptor(AuthInterceptor(onUnauthorized = {
 //                            navigateToLogin = true
 //                        }))
@@ -190,17 +196,24 @@ class MainActivity : ComponentActivity() {
                         )
                     )
 
-                    if (checkAdIdAndBan(this@MainActivity, adIdManager)) {
-                        currentBlockState = ModernAppScreenState.BLOCK_ROOT
-                    }
+//                    if (checkAdIdAndBan(this@MainActivity, adIdManager)) {
+//                        currentBlockState = ModernAppScreenState.BLOCK_ROOT
+//                    }
 
                     appSetting = mainApiService.getAppSettings().body()
                     if (appSetting != null) {
+                        Log.e("adChances", appSetting!!.adChances.toString())
+                        EmulatorApi.init(
+                            this@MainActivity,
+                            appSetting!!.adChances
+                        )
+
                         if (BuildConfig.VERSION_CODE < appSetting!!.appInfo.version) {
                             navController.navigate("update_app")
                         }
                     }
-                } catch (_: Exception) {
+                } catch (e: Exception) {
+                    throw e
                 }
             }
 
@@ -241,10 +254,10 @@ class MainActivity : ComponentActivity() {
                             emulatorCheckResult = currentCheckResult
                         )
 
-                        // MockMainScreen / AdminScreen / ReferralReportScreen
+                        // MockMainScreen / AdminScreen / ReferralReportScreen / Main
                         NavHost(
                             navController = navController,
-                            startDestination = if (userStore.getAccessToken() == null) "Auth" else "MockMainScreen"
+                            startDestination = if (userStore.getAccessToken() == null) "Auth" else "Main"
                         ) {
                             composable("MockMainScreen") {
                                 MockMainScreen(
@@ -348,6 +361,8 @@ class MainActivity : ComponentActivity() {
                             }
 
                             composable("Main") {
+                                BackHandler { }
+
                                 Box(
                                     modifier = Modifier
                                         .fillMaxSize()
@@ -451,16 +466,16 @@ class MainActivity : ComponentActivity() {
         super.attachBaseContext(context)
     }
 
-    override fun onResume() {
-        super.onResume()
-        IronSource.onResume(this)
-        preferenceRepository.paused = true
-    }
-
-    override fun onPause() {
-        super.onPause()
-        IronSource.onPause(this)
-    }
+//    override fun onResume() {
+//        super.onResume()
+//        IronSource.onResume(this)
+//        preferenceRepository.paused = true
+//    }
+//
+//    override fun onPause() {
+//        super.onPause()
+//        IronSource.onPause(this)
+//    }
 
     override fun onDestroy() {
         super.onDestroy()

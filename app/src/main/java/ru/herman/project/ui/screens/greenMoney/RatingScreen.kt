@@ -61,15 +61,6 @@ fun RatingScreen(
 
     val userRating = remember { mutableStateListOf<RatingUserDto>() }
 
-    LaunchedEffect(Unit) {
-        val response = mainApiService.getUserRating("Bearer " + userStore.getAccessToken())
-        Log.e("UserRatingResponse", response.code().toString())
-        response.body()?.let {
-            userRating.clear()
-            userRating.addAll(it)
-        }
-    }
-
     Image(
         bitmap = Bitmap.createScaledBitmap(
             BitmapFactory.decodeResource(context.resources, R.drawable.main_background),
