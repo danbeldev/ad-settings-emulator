@@ -19,8 +19,8 @@ android {
         applicationId "ru.inovategames.extraball" // .referral .admin // ru.inovategames.extraball // ru.ars.adsettings
         minSdk 24
         targetSdk 35
-        versionCode 117
-        versionName "10.7"
+        versionCode 118
+        versionName "10.8"
 
         buildConfigField "String", "API_KEY", "\"aP3!fT7&^Qb9^dR5#Gk2@zM1*Lw8&cJ4%Vx0\""
         buildConfigField "String", "BASE_API_KEY", "\"B7nF3kL9qR2T5vG8wJ4dX6zY1cV0mP9A8xQpD5JhM2W6rK4LqXKP1N0bS3TfZ7\""
@@ -129,7 +129,7 @@ cas {
         inMobi = false
         kidoz = false
         mintegral = false
-        appLovin = false
+        appLovin = true
         audienceNetwork = false
         pangle = false
         yandexAds = false

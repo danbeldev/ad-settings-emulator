@@ -104,6 +104,7 @@ import java.util.concurrent.TimeUnit
  * Примеры случайной сложности, внизу панель с кнопками кошелек, меню, реферальная ссылка, поддержка, опросы.
  * опросы
  * валюта
+ * Hc2LTrXG
  * */
 class MainActivity : ComponentActivity() {
 
